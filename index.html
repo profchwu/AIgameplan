@@ -101,6 +101,13 @@ div.f{display:flex;flex-direction:column;gap:4px;font-weight:700;font-size:15px}
 .burst{position:absolute;left:50%;top:40px;width:0;height:0}.burst i{position:absolute;width:10px;height:10px;background:var(--c);transform:rotate(var(--a)) translateY(0);animation:burst .8s ease-out forwards}
 @keyframes burst{to{transform:rotate(var(--a)) translateY(-120px);opacity:0}}@keyframes pop{from{transform:scale(.6);opacity:0}}@keyframes rise{from{transform:translateY(16px);opacity:0}}@keyframes blink{50%{opacity:.2}}@keyframes fadein{from{opacity:0}}
 @media (prefers-reduced-motion:reduce){.clear-box,.clear-box *,.burst i{animation:none!important}.xpbar i{transition:none}}
+.blk{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}.blk .bn{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--bg);font-weight:900;align-self:center}.blk h3{margin:0}
+.mechs{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px}.mech{display:flex;flex-direction:column;gap:3px;padding:10px;border:1.5px solid var(--line);border-radius:14px;background:var(--bg);cursor:pointer;text-align:left;font:inherit;color:inherit;min-height:0}
+.mech .mi svg{display:block;width:100%;height:auto;max-height:56px;border-radius:8px}.mech b{font-size:15px}.mech small{font-size:12.5px;color:var(--muted);line-height:1.4}.mech em{font-style:normal;font-size:12px;color:var(--c)}
+.mech.on{border-color:var(--c);box-shadow:0 0 0 2px var(--c);background:color-mix(in srgb,var(--c) 8%,var(--bg))}
+.mechsel{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:12px;font-size:14px}
+.pbtns{display:flex;gap:6px;flex-wrap:wrap}.edtag{font-style:normal;margin-left:8px;font-size:12px;padding:1px 8px;border-radius:999px;background:#ffcf3a;color:#1d1b2e}
+.pedit{display:block;width:100%;min-height:220px;resize:vertical;border:0;padding:14px 16px;font:14px/1.7 ui-monospace,Menlo,Consolas,'Noto Sans TC',monospace;background:#fffbea;color:#1d1b2e;box-sizing:border-box}
 .ckhead{margin:22px 0 8px;padding:10px 14px;border-left:5px solid var(--coral,#e8473b);background:var(--panel);border-radius:0 12px 12px 0}.ckhead h3{margin:0 0 2px;font-size:18px}.ckhead span{font-size:13.5px;color:var(--muted)}
 .toolrow{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px;margin:10px 0 2px;padding:8px;border:2px dashed var(--bandink,#1d1b2e);border-radius:14px;background:rgba(255,255,255,.35)}
 .toolrow .tl{align-self:center;font-size:13px;font-weight:900;padding:0 6px}
@@ -157,8 +164,8 @@ nav a.wstab{font-weight:700}
 .devline{margin:0 0 4px;font-size:14px;font-weight:700}
 html body header .devline,html body header .headlinks{grid-column:1/-1}
 .headlinks{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 0}
-.hbtn{display:inline-flex;align-items:center;min-height:38px;padding:4px 14px;border-radius:999px;border:2px solid var(--bandink,#1d1b2e);color:var(--bandink,#1d1b2e);text-decoration:none;font-weight:700;font-size:14px;background:rgba(255,255,255,.55)}
-.hbtn.pri{background:var(--bandink,#1d1b2e);color:#fff}
+.hbtn{display:inline-flex;align-items:center;min-height:38px;padding:4px 14px;border-radius:999px;border:2px solid var(--bandink,#1d1b2e);color:var(--bandink,#1d1b2e);text-decoration:none;font-weight:700;font-size:14px;background:transparent;cursor:pointer;font-family:inherit}
+.hbtn.pri{background:var(--bandink,#1d1b2e);color:var(--sun,#ffcf3a)}
 
 .devline span{margin-left:10px;padding:1px 8px;border-radius:999px;background:rgba(0,0,0,.08);font-weight:600}
 .mp{margin-top:14px;padding:16px;border:2px solid currentColor;border-radius:16px;background:var(--panel)}
@@ -277,7 +284,7 @@ footer a{color:var(--teal)}
 <body>
 <header class="band">
  <div class="wrap">
-  <p class="devline"><b>國立清華大學數理教育研究所 吳智鴻教授開發</b><span>版本 v4.4</span><span>更新 2026-11-30</span></p>
+  <p class="devline"><b>國立清華大學數理教育研究所 吳智鴻教授開發</b><span>版本 v4.5</span><span>更新 2026-11-30</span></p>
   <h1>AI 教育遊戲開發任務地圖</h1>
   <p class="headlinks"><a class="hbtn pri" href="#s1">▶ 從第 1 關開始</a><a class="hbtn" href="course.html">🎓 課程教材</a><a class="hbtn" href="course.html#36">▶ 教學影片</a><a class="hbtn" href="examples/finance/">🎮 範例遊戲</a><button class="hbtn" id="loadEx" type="button">載入理財範例</button><button class="hbtn" id="tourBtn" type="button">新手導覽</button></p>
   <div class="toolrow"><span class="tl">獨立工具</span><a class="tool-a" href="#ws"><b>📝 課堂學習單</b><small>一鍵產生上課用學習單</small></a><a class="tool-a" href="#an"><b>📊 成效分析</b><small>上傳 CSV 算前後測</small></a><a class="tool-a" href="#rand"><b>🎲 隨機遊戲</b><small>只填單元，隨機產生提示詞</small></a></div>
@@ -334,7 +341,7 @@ footer a{color:var(--teal)}
 <footer class="band">
  <div class="wrap">
   <p>填寫內容只存在你這台裝置的瀏覽器中；換裝置請到「匯出／列印」頁下載備份檔。　<a href="course.html">課程教材：這個網站是怎麼用 AI 做出來的</a>　<a href="https://github.com/profchwu/AIgameplan">GitHub 原始碼與開發紀錄</a></p>
-  <p><b>國立清華大學數理教育研究所 吳智鴻教授開發</b>　版本 v4.4　開發日期 2026-11-22　最後更新 2026-11-30</p>
+  <p><b>國立清華大學數理教育研究所 吳智鴻教授開發</b>　版本 v4.5　開發日期 2026-11-22　最後更新 2026-11-30</p>
   <p>Copyright (c) 2026~  National Tsing Hua University, Professor Chih-Hung Wu. All rights reserved. 教學使用請註明出處。</p>
  </div>
 </footer>
@@ -418,10 +425,10 @@ const STEPS=[
 {id:'s2',short:'遊戲類型',title:'選擇遊戲類型',lead:'依學習目標層次選類型：記憶類目標適合問答配對，應用與分析類目標適合模擬或解謎。初次製作建議從 ★ 或 ★★ 開始；3D 類型可請 AI 用 Three.js 或 Babylon.js 製作，屬 ★★★。',custom:'games',
  checks:['遊戲類型和學習目標層次相符','製作難度在可用時間內可完成','已找 1–2 個參考遊戲並記下想借鏡的地方'],
  prompts:[['請 AI 推薦遊戲類型',()=>`你是教育遊戲設計師。我的教學資訊如下：\n- 對象：${v('grade','年級')}\n- 單元：${v('unit','單元')}\n- 學習目標：${v('goals','學習目標')}\n- 遊玩時間：${v('time','10 分鐘')}，設備：${v('device','平板')}\n- 我目前考慮的類型：${v('gametype','遊戲類型')}\n請推薦 3 種最適合的遊戲類型，用表格比較：類型、為什麼適合這個學習目標、玩法簡述、製作難度、可能的缺點。最後告訴我最推薦哪一種。`]]},
-{id:'s3',short:'玩法',title:'規劃玩法',lead:'玩法的核心是重複的循環：挑戰 → 作答或操作 → 即時回饋 → 獎勵或下一關。每格寫清楚，AI 寫程式時才精確。',
- fields:[['story','故事／情境','例：幫助小種子長成大樹'],['role','玩家角色與任務','玩家是誰？要達成什麼？'],['control','操作方式','點選／拖曳／鍵盤／觸控'],['levels','關卡數與難度遞進','例：3 關，辨認 → 分類 → 應用'],['score','計分規則','答對幾分？連擊加分？'],['limit','限制條件','生命值／倒數計時／不限時'],['right','答對的回饋','音效、動畫、稱讚語'],['wrong','答錯的回饋','給提示或解析，不只是「錯了」'],['reward','過關條件與獎勵','徽章、星等、解鎖角色'],['ending','結束畫面','分數、錯題回顧、再玩一次']],
- checks:['每個關卡都對應到至少一個學習目標','答錯時有學習型回饋','一般學生能在預計時間內玩完','已畫出流程：開始 → 前測 → 關卡 → 後測 → 結束','已用紙上原型跟同學試玩一次'],
- prompts:[['產生遊戲設計文件（GDD）',()=>`你是教育遊戲企劃。請根據以下資訊寫一份遊戲設計文件（GDD）：\n- 對象：${v('grade','年級')}，單元：${v('unit','單元')}\n- 學習目標：${v('goals','學習目標')}\n- 遊戲類型：${v('gametype','遊戲類型')}，遊玩時間：${v('time','10 分鐘')}\n- 我的初步規劃：\n  ${play()}\n內容要包含：故事與任務、核心循環、各關卡設計（對應目標、難度、題數）、計分與限制、答對答錯回饋文字（答錯給提示不直接給答案）、結束畫面、可能讓學生卡關或無聊的地方與改善建議。請用表格與條列呈現。`]]},
+{id:'s3',short:'玩法',title:'規劃玩法',lead:'分兩塊：先選一種「主要玩法」（教育遊戲最常見的 19 種核心循環，也可以請 AI 建議），再填細部設計。玩法的核心是重複的循環：挑戰 → 作答或操作 → 即時回饋 → 獎勵或下一關。',custom:'mech',
+ fields:[['mechrule','主要玩法的規則（一句話，可編修）','例：每關 5 題，答對前進、答錯扣血','w'],['story','故事／情境','例：幫助小種子長成大樹'],['role','玩家角色與任務','玩家是誰？要達成什麼？'],['control','操作方式','點選／拖曳／鍵盤／觸控'],['levels','關卡數與難度遞進','例：3 關，辨認 → 分類 → 應用'],['score','計分規則','答對幾分？連擊加分？'],['limit','限制條件','生命值／倒數計時／不限時'],['right','答對的回饋','音效、動畫、稱讚語'],['wrong','答錯的回饋','給提示或解析，不只是「錯了」'],['reward','過關條件與獎勵','徽章、星等、解鎖角色'],['ending','結束畫面','分數、錯題回顧、再玩一次']],
+ checks:['已選定一種主要玩法，並寫出一句話的規則','每個關卡都對應到至少一個學習目標','答錯時有學習型回饋','一般學生能在預計時間內玩完','已畫出流程：開始 → 前測 → 關卡 → 後測 → 結束','已用紙上原型跟同學試玩一次'],
+ prompts:[['產生遊戲設計文件（GDD）',()=>`你是教育遊戲企劃。請根據以下資訊寫一份遊戲設計文件（GDD）：\n- 對象：${v('grade','年級')}，單元：${v('unit','單元')}\n- 學習目標：${v('goals','學習目標')}\n- 遊戲類型：${v('gametype','遊戲類型')}，遊玩時間：${v('time','10 分鐘')}\n- 主要玩法：${v('mech','主要玩法')}；規則：${v('mechrule','一句話規則')}\n- 我的初步規劃：\n  ${play()}\n內容要包含：故事與任務、核心循環、各關卡設計（對應目標、難度、題數）、計分與限制、答對答錯回饋文字（答錯給提示不直接給答案）、結束畫面、可能讓學生卡關或無聊的地方與改善建議。請用表格與條列呈現。`],['請 AI 建議主要玩法',()=>`我在規劃一個教育遊戲：對象 ${v('grade','年級')}，單元「${v('unit','單元')}」，學習目標：${v('goals','學習目標')}，遊戲類型：${v('gametype','遊戲類型')}，遊玩時間 ${v('time','10 分鐘')}。\n以下是教育遊戲常見的 19 種主要玩法：${MECH.map(m=>m[1]).join('、')}。\n請從中推薦最適合的 3 種（可以組合兩種），每一種說明：為什麼適合這些學習目標、核心循環一句話、一個具體的關卡例子、製作難度。最後直接給我你最推薦那一種的「一句話規則」。`]]},
 {id:'s4',short:'前後測後台',title:'遊戲內評量設計：前後測與記錄變數',lead:'學習評量不只是前後測。依「證據中心設計」（ECD）想清楚：要證明學生學會什麼（目標）→ 遊戲中看到什麼行為才算證據 → 記錄哪些變數 → 用什麼指標判斷。再規劃前後測與資料怎麼回到老師手上。',
  fields:[['preN','前測題數','例：10'],['postN','後測題數','例：10'],['qtype','題型','選擇／是非／配對／簡答'],['bank','題庫來源','課本習作、自編、AI 生成後核對'],['ecd','評量設計表（每個學習目標一行：目標 → 可觀察行為 → 記錄變數 → 衡量指標）','','w'],['logvars','遊戲要記錄的變數（結果／歷程／投入）','每個變數都要能對應學習目標或成效指標','w']],custom:'ecdstore',
  checks:['每個學習目標都寫出遊戲中可觀察的行為','已列出記錄變數（結果、歷程、投入），並對應到目標','每個變數都有衡量指標或達成標準','前後測題目不完全相同但難度相當','AI 生成的題目已逐題核對','後台只收座號或代碼，不收真實姓名','已用 2–3 筆測試資料確認後台有收到'],
@@ -488,7 +495,7 @@ const OPTS={
  analysis:[1,['成對樣本 t 檢定（前後測）','效果量 Cohen’s d','標準化學習增益 g（Hake, 1998）','各學習目標答對率比較','迷思錯誤率前後變化','問卷構面平均數與信度（Cronbach’s α）','遊戲歷程變數與後測相關分析','獨立樣本 t 檢定／ANCOVA（有對照組時）']]
 };
 const DEF={subject:'自然科學',grade:'國小五年級，28 人',unit:'植物的構造與功能',time:'5–10 分鐘',goals:'學生能說出根、莖、葉的主要功能。\n學生能依特徵將植物器官正確分類。',prior:'已認識常見植物；常把地下莖誤認為根，以為葉子只負責呼吸。',context:'課中練習',device:'平板',
- story:'幫助小種子長成大樹',role:'玩家是小園丁，每答對一題，種子就長大一點',control:'點選、拖曳',levels:'3 關（辨認 → 分類 → 應用）',score:'答對加分、連擊加分',limit:'生命值',right:'音效、動畫、稱讚語',wrong:'給提示、顯示解析',reward:'星等、徽章',ending:'總分、錯題回顧、再玩一次',
+ mech:'答題闖關',mechrule:'每關 5 題，答對前進、答錯扣一顆愛心並顯示解析',story:'幫助小種子長成大樹',role:'玩家是小園丁，每答對一題，種子就長大一點',control:'點選、拖曳',levels:'3 關（辨認 → 分類 → 應用）',score:'答對加分、連擊加分',limit:'生命值',right:'音效、動畫、稱讚語',wrong:'給提示、顯示解析',reward:'星等、徽章',ending:'總分、錯題回顧、再玩一次',
  preN:'10',postN:'10',qtype:'選擇題、是非題',bank:'課本習作、AI 生成後人工核對',
  keywords:'flat vector illustration, clean shapes',palette:'#4CAF50、#FFF8E1、#FF7043',font:'思源黑體 Noto Sans TC',hero:'戴草帽的小園丁，個性樂觀，口頭禪「一起長大吧！」',ratio:'橫向 16:9',ui:'開始按鈕、分數列、對話框、過關畫面',
  tCode:'Claude',tImg:'ChatGPT 圖像',tSound:'Suno',tVoice:'ElevenLabs',url:'https://你的帳號.github.io/遊戲名稱/',
@@ -498,7 +505,7 @@ const DEF={subject:'自然科學',grade:'國小五年級，28 人',unit:'植物�
  ecd:'目標 1 說出根、莖、葉的功能 → 在配對關卡把功能拖到正確器官 → 各題對錯、作答時間、嘗試次數 → 該目標答對率 ≥ 80%，平均嘗試 ≤ 1.5 次\n目標 2 依特徵分類植物器官 → 在分類關卡把圖片放進正確籃子 → 錯誤選項（迷思代碼）、提示使用次數 → 迷思錯誤率由前測到後測下降',
  svdim:'情意（動機、態度、自我效能）、介面 UI／UX（可用性）',svwhy:'研究問題是「遊戲能否提升學習動機」，所以用 ARCS 動機模式（IMMS）；同時用 SUS 確認介面好用，避免介面問題影響學習。',design:'單組前後測設計',analysis:'成對樣本 t 檢定（前後測）、效果量 Cohen’s d、標準化學習增益 g（Hake, 1998）、各學習目標答對率比較',why:'這個類型能讓學生反覆練習，符合學習目標的層次'};
 const defPh=k=>DEF[k]?`按 Tab 帶入：${DEF[k].split('\n')[0]}`:'';
-const IDEA_DEF={s1:'國小六年級數學，單元是百分率；目標是能算利潤、折扣與利息',s2:'選「經營模擬」，因為經營攤位時賺錢的過程就是在練習計算',s3:'擺攤三天，每天 3 題；答對賺錢、答錯扣愛心並看解析',
+const IDEA_DEF={s1:'國小六年級數學，單元是百分率；目標是能算利潤、折扣與利息',s2:'選「經營模擬」，因為經營攤位時賺錢的過程就是在練習計算',s3:'主要玩法是經營／建造：擺攤三天，答對賺錢、答錯扣愛心並看解析',
  s4:'每個目標都對應一個任務；記錄各題對錯、作答時間、提示次數、迷思選項',s5:'情意構面選 ARCS 動機（IMMS）；介面構面選 SUS，理由是想知道動機與好不好用',s6:'扁平向量風；夜空藍、燈籠黃、攤位紅；主角是夜市小老闆',
  s7:'程式用 Claude、圖片用 ChatGPT 圖像、音效用 Suno；記下每個提示詞',s8:'放上 GitHub Pages，網址貼到 Google Classroom',s9:'找 4 位同學試玩，記錄卡關與錯誤，再請 AI 修正',s10:'用 Kirkpatrick 架構；比較前後測、算學習增益，看 ARCS 問卷結果'};
 const CFG_DEF={t:'AI 教育遊戲開發學習單',tc:'吳智鴻 教授',grp:'1'};
@@ -562,7 +569,7 @@ const wsF=W=>{const f={};STEPS.forEach(s=>wsItems(s).forEach(([k,,t])=>{if(t==='
  const st=STYLES.find(x=>x[1]===f.style);if(st)f.keywords=st[2];return f;};
 const wsState=W=>({f:wsF(W),sv:W.sv||[]});
 /* 產生學習單文件 HTML（空白或含作答），Word 與列印共用 */
-const WSC={s1:['學科與年級','單元','1–3 個學習目標','先備知識／迷思','使用情境與設備'],s2:['遊戲大類','具體類型','符合目標層次','製作難度可行'],s3:['故事與角色','操作方式','關卡與難度','計分與限制','對錯回饋','獎勵與結束畫面'],
+const WSC={s1:['學科與年級','單元','1–3 個學習目標','先備知識／迷思','使用情境與設備'],s2:['遊戲大類','具體類型','符合目標層次','製作難度可行'],s3:['主要玩法','一句話規則','故事與角色','操作方式','關卡與難度','計分與限制','對錯回饋','獎勵與結束畫面'],
  s4:['目標 → 可觀察行為','記錄變數（結果／歷程／投入）','衡量指標與標準','前後測對應目標','資料儲存方式'],s5:['評量構面（認知／情意／技能／UI）','依據的理論','對應的量表','選擇理由','施測時機'],s6:['主風格','色票與字型','主角設定','畫面比例'],
  s7:['程式工具','圖片','音效／音樂','語音','授權與提示詞紀錄'],s8:['發布平台','網址','學生如何進入'],s9:['找 3–5 人試玩','記錄問題','交給 AI 修正'],s10:['理論架構（Kirkpatrick 等）','理論問卷（ARCS、SUS…）','前後測＋遊戲紀錄變數','研究設計與分析方法','反思與改進']};
 const wsDecide=(s,f)=>wsItems(s).map(([k,l,t])=>t==='survey'?'':(f[k]||'').trim()?`${l.replace(/（.*?）/g,'')}：${f[k].split('\n')[0]}`:'').filter(Boolean);
@@ -765,7 +772,7 @@ const randState=(topic,grade)=>{topic=(topic||'').trim()||'百分率的應用';
   goals:`學生能說出「${topic}」的重要概念與名詞。\n學生能運用「${topic}」解決生活情境中的問題。\n學生能辨認關於「${topic}」的常見錯誤想法。`,
   prior:`請依「${topic}」判斷學生的先備知識，並把常見迷思設計成錯誤選項與解析。`,context:multi('context'),device:pick(OPTS.device[1]),
   gametype:g[1],why:`「${g[1]}」適合${g[2]}，可以讓學生反覆練習「${topic}」。`,
-  story:`在${place}裡，玩家要運用「${topic}」的知識${goal}`,role:`玩家是${hero}，每完成一個挑戰就離目標更近一步`,
+  mech:pick(MECH)[1],story:`在${place}裡，玩家要運用「${topic}」的知識${goal}`,role:`玩家是${hero}，每完成一個挑戰就離目標更近一步`,
   control:multi('control'),levels:pick(OPTS.levels[1]),score:multi('score'),limit:pick(OPTS.limit[1]),right:multi('right'),wrong:'給提示、顯示解析',reward:multi('reward'),ending:'總分、錯題回顧、再玩一次',
   preN:pick(['5','10']),postN:'',qtype:multi('qtype'),bank:'AI 生成後人工核對',storage:pick(STORE.map(x=>x[1])),
   ecd:`目標 1 說出「${topic}」的概念 → 第 1 關辨認任務 → 各題對錯、作答時間 → 後測答對率 ≥ 80%\n目標 2 運用「${topic}」解決問題 → 後段關卡應用任務 → 各題對錯、嘗試次數、提示次數 → 平均嘗試 ≤ 1.5 次\n目標 3 辨認常見錯誤 → 迷思選項設計 → 錯誤選項（迷思代碼） → 迷思錯誤率由前測到後測下降`,
@@ -775,7 +782,7 @@ const randState=(topic,grade)=>{topic=(topic||'').trim()||'百分率的應用';
   tCode:pick(OPTS.tCode[1]),tImg:pick(OPTS.tImg[1]),tSound:pick(OPTS.tSound[1]),tVoice:'',platform:pick(PLAT.map(x=>x[0])),
   theory:'Kirkpatrick 四層次評鑑模式、'+pick(['ARCS 動機模式','心流理論（EGameFlow）','認知負荷理論','科技接受模式 TAM']),design:'單組前後測設計',
   analysis:'成對樣本 t 檢定（前後測）、效果量 Cohen’s d、標準化學習增益 g（Hake, 1998）、各學習目標答對率比較'};
- f.postN=f.preN;
+ f.postN=f.preN;f.mechrule=MECH.find(m=>m[1]===f.mech)[5];
  const sv=[pick(INST.filter(I=>['aff','game'].includes(I.cat))).id,pick(INST.filter(I=>I.cat==='ui'&&I.id!=='nielsen'&&I.id!=='cvi')||INST).id].filter(Boolean);
  f.svdim=[...new Set(sv.map(id=>({ui:'介面 UI／UX（可用性）',aff:'情意（動機、態度、自我效能）',game:'遊戲體驗（心流、沉浸）'})[INST.find(I=>I.id===id).cat]))].join('、');
  f.svwhy=`想了解遊戲是否提升學生學習「${topic}」的${f.svdim.includes('情意')?'動機':'投入程度'}，以及介面是否好用。`;
@@ -833,7 +840,7 @@ const renderWsFill=()=>{const c=wsCfg;const tasks=STEPS.filter(s=>c.s.includes(s
   <table class="wtab"><thead><tr><th>座號</th><th>姓名</th><th>分工</th></tr></thead><tbody>${Array.from({length:c.n},(_,i)=>{const m=WS.meta.mem[i]||{};return `<tr><td><input type="text" data-wmem="${i}-no" value="${esc(m.no||'')}" aria-label="第 ${i+1} 位座號"></td><td><input type="text" data-wmem="${i}-name" value="${esc(m.name||'')}" aria-label="第 ${i+1} 位姓名"></td><td><select data-wmem="${i}-role" aria-label="第 ${i+1} 位分工"><option value="">— 分工 —</option>${ROLES.map(r=>`<option ${m.role===r?'selected':''}>${r}</option>`).join('')}</select></td></tr>`}).join('')}</tbody></table></div>`
   :`<div class="grid"><label class="f">座號<input type="text" data-wmem="0-no" value="${esc((WS.meta.mem[0]||{}).no||'')}"></label><label class="f">姓名<input type="text" data-wmem="0-name" value="${esc((WS.meta.mem[0]||{}).name||'')}"></label></div>`;
  $('#wsfill').innerHTML=`<div class="wrap">
-  <div class="wshead"><p class="devline">國立清華大學數理教育研究所 吳智鴻教授開發<span>AI 教育遊戲開發任務地圖 ${'v4.4'}</span></p><h1>${esc(c.t)}</h1><p class="meta">授課教師：${esc(c.tc||'—')}　日期：${esc(c.d)}　作答方式：${c.m==='g'?`分組（每組 ${c.n} 人）`:'個人'}　<span id="wsSaved"></span></p></div>
+  <div class="wshead"><p class="devline">國立清華大學數理教育研究所 吳智鴻教授開發<span>AI 教育遊戲開發任務地圖 ${'v4.5'}</span></p><h1>${esc(c.t)}</h1><p class="meta">授課教師：${esc(c.tc||'—')}　日期：${esc(c.d)}　作答方式：${c.m==='g'?`分組（每組 ${c.n} 人）`:'個人'}　<span id="wsSaved"></span></p></div>
   <section class="wcard"><h2>${c.m==='g'?'小組資料':'個人資料'}</h2>${mem}</section>
   ${c.lock?`<section class="wcard"><h2>本次指定</h2><table class="wtab">${LOCKK.filter(([k])=>c.lock[k]).map(([k,l])=>`<tr><th>${l}</th><td>${esc(c.lock[k]).replace(/\n/g,'<br>')}</td></tr>`).join('')}</table></section>`:''}
   <p class="wsintro">每個任務：<b>先討論</b> → 想過的項目<b>打勾</b> → 寫下構想。需要產生 AI 提示詞時，再展開「詳細選項」勾選。</p>
@@ -1052,6 +1059,38 @@ const palStr=p=>`${p[0]}（主）、${p[1]}（輔）、${p[2]}（強調）`;
 const renderPal=()=>{const box=$('#palBox');if(!box)return;const P=genPals();const cur=state.f.palette||'';
  box.innerHTML=`<div class="pals">${P.map((p,i)=>{const ok=contrast(p[0],p[1])>=4.5;return `<button type="button" class="pal" data-pal="${i}" aria-pressed="${cur===palStr(p)}" title="${esc(palStr(p))}"><span class="sw">${p.slice(0,3).map((c,j)=>`<i style="background:${c}">${['主','輔','強'][j]}</i>`).join('')}</span><b>${esc(p[3])}</b><small>${esc(p[4])}${ok?'':'・主輔對比偏低'}</small></button>`}).join('')}</div>
  <div class="mpbtns"><button type="button" id="palMore">換一組色彩學配色</button><small class="optnote">${state.f.style?`上排依「${esc(state.f.style)}」風格建議；`:'先在上方選風格，會出現對應的建議色票；'}點色票即可帶入，也可直接修改色碼。</small></div>`;box._P=P;};
+/* ===== 教育遊戲常見玩法（核心循環）===== */
+const MECH=[
+ ['quiz','答題闖關','每關幾道題，答對前進、答錯扣血或看解析。最快做、最穩。','記憶、理解','#137a7f','出 3 關題目，每關 5 題，答對前進、答錯顯示解析並扣一顆愛心'],
+ ['timed','限時搶答／連擊','倒數計時內連續答對累積連擊倍率，比速度與熟練度。','熟練度、快速提取','#e8590c','60 秒內連續作答，連續答對連擊倍率加分，答錯連擊歸零'],
+ ['catch','接物／打地鼠','正確答案會掉下來或冒出來，點到就得分，錯的要避開。','快速辨識、分類','#e8590c','畫面上方掉落 4 個選項，玩家左右移動籃子接住正確答案，接到錯的扣分'],
+ ['match','配對／連連看','把兩組卡片配成對：名詞對定義、圖片對名稱、題目對答案。','記憶、概念連結','#137a7f','翻牌配對 8 組卡片，配對成功卡片消失並顯示解釋'],
+ ['sort','分類拖曳','把物件拖進正確的籃子或區域，可以多籃子、多輪。','分類、辨別特徵','#137a7f','12 張圖片拖進 3 個分類籃，全部放對才過關，放錯會彈回並給提示'],
+ ['order','排序／流程重組','把打亂的步驟、事件、數字拖成正確順序。','程序、因果、時間序','#3b5bdb','把 6 個步驟卡片拖成正確順序，按確認檢查，錯的卡片會閃紅'],
+ ['fill','填空／組句','從字庫拖字填入句子或算式的空格。','語言、算式、關鍵字','#3b5bdb','句子留 2 個空格，下方給 5 個候選詞，拖進空格後自動判斷'],
+ ['puzzle','解謎／密室逃脫','每個謎題都是一道題，解開拿到鑰匙或線索，全部解開才能逃出。','推理、綜合應用','#3b5bdb','房間裡有 4 個上鎖物件，每個鎖對應一題，全部解開拿到最後密碼'],
+ ['branch','故事選擇（互動小說）','劇情走到關鍵點讓玩家做選擇，選擇影響結局；答案決定劇情分支。','情境判斷、價值、閱讀','#d6336c','每個劇情段落結尾給 2–3 個選擇，正確的選擇推進主線，錯的進入補救支線'],
+ ['rpg','RPG 戰鬥答題','遇到怪物就出題，答對攻擊、答錯被攻擊；升級、裝備、技能靠答題累積。','長期動機、反覆練習','#d6336c','玩家與怪物各 100 血，答對扣怪物 20 血，答錯扣自己 15 血，3 隻怪後打 Boss'],
+ ['build','經營／建造（用答題換資源）','答題或完成任務獲得金幣、材料，用來蓋建築、養角色、擴展城市或島嶼。','決策、計算、長期任務','#2b8a3e','每答對一題得 10 金幣，金幣可以蓋 5 種建築，建築升級會解鎖更難的題'],
+ ['sim','模擬實驗／參數調整','調整變數（溫度、角度、價格），觀察結果變化，再回答觀察題。','因果關係、系統思考','#2b8a3e','用滑桿調整 2 個參數，畫面即時顯示結果，完成 3 個實驗任務並回答觀察題'],
+ ['explore','地圖探索／尋寶','在地圖上移動，到達地點觸發題目或事件，收集所有寶物才完成。','知識累積、空間','#7048e8','地圖上 8 個地點各藏一題，答對拿到寶物碎片，集滿 8 片開啟寶箱'],
+ ['platform','平台跳躍／跑酷答題','角色一路前進，遇到岔路或障礙時出題，選對的路才能繼續。','反應、複習','#e8590c','角色自動往右跑，每 10 秒出現 3 條路各標一個答案，跳到正確的那條'],
+ ['board','桌遊／擲骰走格','擲骰前進，停在格子就出題或觸發事件，先到終點的贏。','複習、多人競賽','#3b5bdb','20 格棋盤，擲骰前進，停在問題格出題，答錯退 2 格，先到終點的組獲勝'],
+ ['pet','養成／蒐集','答題餵養寵物或植物，看著它成長；蒐集圖鑑、徽章。','持續練習、情意','#2b8a3e','每答對一題寵物成長一格，連續 5 天完成任務解鎖新造型，錯題進入圖鑑複習'],
+ ['team','全班競賽／小組合作','老師投影題目，各組用平板搶答或合作完成任務，即時排行榜。','課堂互動、合作','#c2255c','老師端投影題目，各組手機作答，答對速度換算分數，每 5 題顯示排行榜'],
+ ['create','創作／設計任務','玩家自己出題、畫圖、設計關卡，給同學玩並互評。','高層次思考、創造','#c2255c','玩家先完成 5 題，然後自己設計 3 題給同學，系統依同學答對率給分'],
+ ['aichat','AI 角色對話','跟 AI 扮演的角色對話完成任務（問診、談判、訪問歷史人物），AI 依內容給回饋。','表達、情境應用','#1d1b2e','AI 扮演一位商店老闆，玩家要用百分率算出折扣跟他議價，AI 判斷是否正確並回應']];
+const mechOf=()=>MECH.find(m=>m[1]===state.f.mech);
+const renderMech=()=>{const box=$('#mechBox');if(!box)return;const cur=state.f.mech||'';const g=GAMES.find(x=>x[1]===state.f.gametype);
+ box.innerHTML=`<div class="mechs">${MECH.map((m,i)=>`<button type="button" class="mech${cur===m[1]?' on':''}" data-mech="${esc(m[1])}" style="--c:${m[4]}"><span class="mi">${gIcon?mechIcon(i,m[4]):''}</span><b>${esc(m[1])}</b><small>${esc(m[2])}</small><em>適合：${esc(m[3])}</em></button>`).join('')}</div>
+ <div class="mechsel">${cur?`<span>已選主要玩法：<b>${esc(cur)}</b></span>`:'<span>還沒選主要玩法</span>'}<label class="f" style="flex:1;min-width:220px">也可以自己寫主要玩法<input type="text" id="f-mech" data-k="mech" value="${esc(cur)}" placeholder="例：答題闖關＋養成，或自己描述"></label></div>`;};
+const mechIcon=(i,c)=>{const d=['M20 32h30M20 40h22M60 26h40v22H60z','M60 36m-14 0a14 14 0 1 0 28 0a14 14 0 1 0-28 0M60 36v-9M60 36l6 4','M30 50h60M52 12l-6 14M70 12l6 14M40 26h40','M22 20h24v14H22zM74 20h24v14H74zM46 27h28','M20 44h26v12H20zM74 44h26v12H74zM50 14l-18 30M70 14l18 30','M20 46h20M50 46h20M80 46h20M30 20v26M60 20v26M90 20v26','M18 34h30M58 34h44M30 24v20','M26 16h68v40H26zM50 28h20v16H50zM60 44v6','M60 14v16M60 30l-26 24M60 30l26 24','M30 20l20 16-20 16M70 20l20 16-20 16','M24 50h72M36 50V28h14v22M64 50V18h20v32','M22 46h76M30 46V26M50 46V18M70 46V34M90 46V22','M20 40q20-24 40 0t40 0M60 18v10','M20 46h20l10-16 10 16h40M38 30l10-14','M20 24h80v30H20zM40 24v30M60 24v30M80 24v30','M60 50q-24-8-24-26a24 24 0 0 1 48 0q0 18-24 26z','M20 50h20V26H20zM50 50h20V18H50zM80 50h20V34H80z','M28 48l24-32 14 20 10-10 16 22z','M24 18h72v34H24zM40 30h40M40 40h24'][i]||'M30 36h60';return `<svg viewBox="0 0 120 64" aria-hidden="true"><rect width="120" height="64" rx="8" fill="${c}" opacity=".1"/><path d="${d}" fill="none" stroke="${c}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>`;};
+const mechSuggest=()=>{const g=GAMES.find(x=>x[1]===state.f.gametype);const goals=(state.f.goals||'');const hits=[];
+ if(/說出|記住|認識|辨認|名稱/.test(goals))hits.push('答題闖關','配對／連連看');if(/分類|區分|比較/.test(goals))hits.push('分類拖曳');if(/步驟|順序|流程|過程/.test(goals))hits.push('排序／流程重組');
+ if(/計算|算出|運用|解決|應用/.test(goals))hits.push('經營／建造（用答題換資源）','RPG 戰鬥答題');if(/判斷|選擇|態度|價值/.test(goals))hits.push('故事選擇（互動小說）');if(/觀察|實驗|關係|影響/.test(goals))hits.push('模擬實驗／參數調整');
+ if(g){if(/經營|建造|島|農場|城市/.test(g[1]))hits.push('經營／建造（用答題換資源）');if(/RPG|角色/.test(g[1]))hits.push('RPG 戰鬥答題');if(/密室|解謎/.test(g[1]))hits.push('解謎／密室逃脫');if(/接物|打地鼠|射擊/.test(g[1]))hits.push('接物／打地鼠');if(/配對/.test(g[1]))hits.push('配對／連連看');if(/排序|分類/.test(g[1]))hits.push('分類拖曳');if(/小說|敘事|偵探/.test(g[1]))hits.push('故事選擇（互動小說）');if(/桌遊|棋/.test(g[1]))hits.push('桌遊／擲骰走格');if(/探索|地圖|尋寶/.test(g[1]))hits.push('地圖探索／尋寶');if(/跑酷|平台/.test(g[1]))hits.push('平台跳躍／跑酷答題');if(/AI/.test(g[1]))hits.push('AI 角色對話');if(/多人|競賽|合作/.test(g[1]))hits.push('全班競賽／小組合作');if(/養成|寵物/.test(g[1]))hits.push('養成／蒐集');}
+ const u=[...new Set(hits)];return u.length?u.slice(0,3):['答題闖關','配對／連連看','經營／建造（用答題換資源）'];};
+
 const fieldHTML=s=>s.fields?`<div class="grid">${s.fields.map(([k,l,h,w])=>{const ph=DEF[k]?defPh(k):h;const tag=w?`<textarea id="f-${k}" data-k="${k}" placeholder="${esc(ph)}" title="${esc(h)}">${esc(state.f[k])}</textarea>`:`<input type="text" id="f-${k}" data-k="${k}" placeholder="${esc(ph)}" title="${esc(h)}" value="${esc(state.f[k])}">`;return `<div class="f${w||OPTS[k]||k==='palette'?' wide':''}"><label for="f-${k}">${l}</label>${tag}${chipsHTML(k)}${k==='palette'?'<div id="palBox"></div>':''}</div>`}).join('')}</div>`:'';
 const SUPER=[['教學互動型','問答、配對、分類、文字，製作最快，適合記憶與理解','#137a7f',['問答','配對','分類排序','文字']],
  ['動作反應型','反應、射擊、平台跳躍、運動，適合熟練度與快速辨識','#e8590c',['反應動作','射擊','動作冒險','運動競速','休閒']],
@@ -1067,6 +1106,9 @@ let gSuper=null,gCat='全部',sCat='全部',inst='';
 const custom={
  games:()=>`<h3>先選大類，再選類型（共 ${SUPER.length} 大類、${GAMES.length} 種）</h3><div id="gBox"></div><p class="pick">已選：<em id="gPick"></em></p>`,
  styles:()=>`<h3>視覺風格總表（${STYLES.length} 種）</h3><div class="chips" id="sChips"></div><div class="cards" id="sCards"></div><p class="pick">已選：<em id="sPick"></em></p><h3>風格細節</h3>`,
+ mech:()=>`<div class="guide"><div class="blk"><span class="bn">①</span><h3>選擇主要玩法</h3><span class="optnote">點一張卡片；不確定就按「AI 建議」，或複製下方「請 AI 建議主要玩法」提示詞問 AI。</span></div>
+ <div class="mpbtns" style="margin:6px 0 10px"><button type="button" id="mechAI">✨ AI 建議（依目標與類型）</button><span id="mechHint" class="optnote"></span></div><div id="mechBox"></div></div>
+ <div class="blk" style="margin-top:18px"><span class="bn">②</span><h3>細部遊戲設計</h3><span class="optnote">下面每一格都會帶進提示詞；空白欄位按 Tab 帶入預設值。</span></div>`,
  ecdstore:()=>`<div class="guide"><h3>遊戲內評量設計（證據中心設計 ECD）</h3>
  <div class="ecdflow"><div><b>① 能力模型</b>要證明學生<br>學會什麼？<small>學習目標</small></div><span>→</span><div><b>② 任務模型</b>遊戲中哪個任務<br>能引出這個能力？<small>關卡、題目、操作</small></div><span>→</span><div><b>③ 證據模型</b>看到什麼行為、<br>記錄什麼變數？<small>變數與計分規則</small></div><span>→</span><div><b>④ 指標</b>怎樣算學會？<small>達成標準、前後測比較</small></div></div>
  <div class="scroll"><table class="stack"><thead><tr><th>變數類型</th><th>例子（可在下方勾選）</th><th>衡量什麼</th></tr></thead><tbody>
@@ -1099,13 +1141,16 @@ $('#steps').innerHTML=STEPS.map((s,i)=>`<section class="step band" id="${s.id}">
  ${s.custom?custom[s.custom]():''}${s.fields?`<div class="fillbar"><span>⌨️ <b>不用打字：</b>點進空白欄位按 <kbd>Tab</kbd>，就會帶入灰色的預設值並跳到下一欄；有選項的欄位直接點選。</span><button type="button" data-fillall="${s.id}">本關全部帶入預設值</button></div>`:''}${fieldHTML(s)}
  <div class="ckhead"><h3>✅ 檢核：是否已考慮這些因素？</h3><span>每一項都想過、確認了就打勾；全部打勾才算過關（<b id="ckn-${s.id}">${s.checks.filter((c,j)=>state.c[s.id+'-'+j]).length}</b> / ${s.checks.length}）</span></div>
  <ul class="checks">${s.checks.map((c,j)=>`<li><label><input type="checkbox" data-c="${s.id}-${j}" ${state.c[s.id+'-'+j]?'checked':''}><span>${c}</span></label></li>`).join('')}</ul>
- ${s.prompts.map((p,j)=>`<div class="prompt"><div class="ph"><span>AI 提示詞：${p[0]}</span><button data-copy="${s.id}-${j}">複製</button></div><pre id="p-${s.id}-${j}"></pre></div>`).join('')}
+ ${s.prompts.map((p,j)=>`<div class="prompt" id="pw-${s.id}-${j}"><div class="ph"><span>AI 提示詞：${p[0]}<em class="edtag" hidden>已編修</em></span><span class="pbtns"><button data-pedit="${s.id}-${j}">✏️ 編修</button><button data-preset="${s.id}-${j}" hidden>還原自動產生</button><button data-copy="${s.id}-${j}">複製</button></span></div><pre id="p-${s.id}-${j}"></pre><textarea class="pedit" id="pe-${s.id}-${j}" data-pe="${s.id}-${j}" hidden aria-label="編修提示詞"></textarea></div>`).join('')}
  <div class="pager">${i?`<a class="btn" href="#${STEPS[i-1].id}">← 上一關：${STEPS[i-1].short}</a>`:'<span></span>'}<a class="btn pri" href="#${i<STEPS.length-1?STEPS[i+1].id:'finish'}">${i<STEPS.length-1?'下一關：'+STEPS[i+1].short+' →':'前往匯出 →'}</a></div>
 </div></section>`).join('');
 $('#tabs').innerHTML=STEPS.map((s,i)=>`<a href="#${s.id}" id="t-${s.id}">${i+1} ${s.short}</a>`).join('')+'<a href="#finish">匯出／列印</a>';
 
-const promptText=(sid,j)=>STEPS.find(s=>s.id===sid).prompts[j][1]().replace(/⟦([^⟧]*)⟧/g,'【$1】');
-const renderPrompts=()=>STEPS.forEach(s=>s.prompts.forEach((p,j)=>{$('#p-'+s.id+'-'+j).innerHTML=esc(p[1]()).replace(/⟦([^⟧]*)⟧/g,'<mark>【$1】</mark>')}));
+const autoText=(sid,j)=>STEPS.find(s=>s.id===sid).prompts[j][1]().replace(/⟦([^⟧]*)⟧/g,'【$1】');
+const promptText=(sid,j)=>{const e=(state.pe||{})[sid+'-'+j];return typeof e==='string'?e:autoText(sid,j);};
+const renderPrompts=()=>STEPS.forEach(s=>s.prompts.forEach((p,j)=>{const id=s.id+'-'+j,ed=typeof (state.pe||{})[id]==='string';const pre=$('#p-'+id),ta=$('#pe-'+id),w=$('#pw-'+id);if(!pre)return;
+ pre.innerHTML=esc(p[1]()).replace(/⟦([^⟧]*)⟧/g,'<mark>【$1】</mark>');pre.hidden=ed;ta.hidden=!ed;if(ed&&document.activeElement!==ta)ta.value=state.pe[id];
+ w.querySelector('.edtag').hidden=!ed;w.querySelector('[data-preset]').hidden=!ed;w.querySelector('[data-pedit]').hidden=ed;}));
 const renderGames=()=>{const box=$('#gBox');const pick=state.f.gametype;const pickSup=pick?superOf((GAMES.find(g=>g[1]===pick)||[])[0]):null;
  if(gSuper===null){box.innerHTML=`<div class="supers">${SUPER.map((x,i)=>{const list=GAMES.filter(g=>x[3].includes(g[0]));return `<button class="super${pickSup===x?' has':''}" data-sup="${i}" style="--c:${x[2]}"><span class="n">${list.length} 種</span><b>${x[0]}</b><span>${x[1]}</span><span>例：${list.slice(0,3).map(g=>g[1].split('（')[0]).join('、')}</span></button>`}).join('')}</div>`;}
  else{const x=SUPER[gSuper];const subs=['全部',...x[3]];box.innerHTML=`<div class="crumb"><button data-sup="back">← 全部大類</button><b style="color:${x[2]}">${x[0]}</b></div><div class="chips">${subs.map(c=>`<button aria-pressed="${c===gCat}" data-gc="${c}">${c}</button>`).join('')}</div><div class="cards">${GAMES.filter(g=>x[3].includes(g[0])&&(gCat==='全部'||g[0]===gCat)).map(g=>`<button class="card" data-g="${esc(g[1])}" aria-pressed="${pick===g[1]}">${gIcon(GAMES.indexOf(g),x[2])}<b>${g[1]}</b><span>${g[2]}</span><span class="stars">${'★'.repeat(g[3])}</span></button>`).join('')}</div>`;}
@@ -1166,7 +1211,7 @@ const allText=()=>{let o=`# AI 教育遊戲開發規劃\n完成度：${$('#pct')
  if(s.id==='s2')o+=`- 遊戲類型：${state.f.gametype||'未選'}\n`;if(s.id==='s4')o+=`- 後台：${state.f.storage||'未選'}\n`;if(s.id==='s5')o+=`- 問卷量表：${state.sv.length?svNames():'未選'}\n`;if(s.id==='s6')o+=`- 主風格：${state.f.style||'未選'}\n`;if(s.id==='s8')o+=`- 平台：${state.f.platform||'未選'}\n`;
  s.checks.forEach((c,j)=>o+=`- [${state.c[s.id+'-'+j]?'x':' '}] ${c}\n`)});if(state.sv.length)o+=`\n## 問卷題目\n${surveyText()}\n\n## 參考文獻（APA 7）\n${selRefs().map(r=>'- '+r).join('\n')}\n`;return o;};
 const F=(k,hint)=>{const x=(state.f[k]||'').trim();return x||`【待填：${hint}】`;};
-const MP_REQ=[['subject','s1','學科'],['grade','s1','年級／對象'],['unit','s1','單元'],['goals','s1','學習目標'],['gametype','s2','遊戲類型'],['story','s3','故事情境'],['control','s3','操作方式'],['levels','s3','關卡與難度'],['score','s3','計分規則'],['storage','s4','後台儲存'],['style','s6','視覺風格'],['platform','s8','發布平台']];
+const MP_REQ=[['subject','s1','學科'],['grade','s1','年級／對象'],['unit','s1','單元'],['goals','s1','學習目標'],['gametype','s2','遊戲類型'],['mech','s3','主要玩法'],['story','s3','故事情境'],['control','s3','操作方式'],['levels','s3','關卡與難度'],['score','s3','計分規則'],['storage','s4','後台儲存'],['style','s6','視覺風格'],['platform','s8','發布平台']];
 const mpMissing=(S=state)=>MP_REQ.filter(([k])=>!(S.f[k]||'').trim());
 const masterPrompt=(S=state)=>{const F=(k,hint)=>{const x=(S.f[k]||'').trim();return x||`【待填：${hint}】`;};const g=GAMES.find(x=>x[1]===S.f.gametype),st=STYLES.find(x=>x[1]===S.f.style),sel=INST.filter(i=>(S.sv||[]).includes(i.id));
  const opt=(k,def)=>(S.f[k]||'').trim()||def;
@@ -1196,7 +1241,9 @@ const masterPrompt=(S=state)=>{const F=(k,hint)=>{const x=(S.f[k]||'').trim();re
 - 使用情境：${opt('context','課中練習')}
 `;
  o+=H('遊戲類型')+gt+'\n';
- o+=H('玩法設計')+`- 故事／情境：${F('story','故事情境')}
+ o+=H('玩法設計')+`- 主要玩法：${F('mech','主要玩法')}
+- 主要玩法規則：${opt('mechrule','依主要玩法設計')}
+- 故事／情境：${F('story','故事情境')}
 - 玩家角色與任務：${opt('role','依故事設計')}
 - 操作方式：${F('control','點選／拖曳／鍵盤')}
 - 關卡數與難度遞進：${F('levels','例：3 關，辨認 → 分類 → 應用')}
@@ -1245,7 +1292,7 @@ ${opt('ecd','請依學習目標，為每個目標設計能觀察到的遊戲行�
 `;
  return o;};
 const updMaster=()=>{const t=$('#mpText');if(!t)return;t.value=masterPrompt();const m=mpMissing();$('#mpStat').textContent=`${t.value.length.toLocaleString()} 字・`+(m.length?`還有 ${m.length} 項必填未完成（提示詞中標為【待填】）`:'必填項目都已完成，可直接交給 AI');$('#mpMiss').innerHTML=m.length?'尚未填寫（點一下前往）：'+m.map(([k,sid,l])=>`<a href="#${sid}">${esc(l)}</a>`).join(''):'';};
-const DEVNOTE='國立清華大學數理教育研究所 吳智鴻教授開發｜AI 教育遊戲開發任務地圖 v4.4｜Copyright (c) 2026~  National Tsing Hua University, Professor Chih-Hung Wu';
+const DEVNOTE='國立清華大學數理教育研究所 吳智鴻教授開發｜AI 教育遊戲開發任務地圖 v4.5｜Copyright (c) 2026~  National Tsing Hua University, Professor Chih-Hung Wu';
 const selRefs=()=>[...new Set(INST.filter(i=>state.sv.includes(i.id)).flatMap(refsOf))].sort();
 const stamp=()=>{const d=new Date();const z=n=>String(n).padStart(2,'0');return `${d.getFullYear()}${z(d.getMonth()+1)}${z(d.getDate())}`;};
 const fileBase=()=>'AI教育遊戲規劃'+(state.f.unit?'_'+state.f.unit.replace(/[\\/:*?"<>|\s]+/g,''):'')+'_'+stamp();
@@ -1270,16 +1317,20 @@ const pv=()=>(printMode==='ws'?printHTML():printMP())+`<p class="pfoot">${esc(DE
 const doPrint=(m='mp')=>{printMode=m;$('#printView').innerHTML=pv();try{window.print();}catch(e){toast('請用瀏覽器選單的「列印」');}};
 addEventListener('beforeprint',()=>{if(printDoc!==null)return;$('#printView').innerHTML=pv();});
 
-document.addEventListener('input',e=>{const k=e.target.dataset.k;if(k){state.f[k]=e.target.value;save();renderPrompts();if(OPTS[k])syncChips();}});
+document.addEventListener('input',e=>{if(e.target.dataset.pe){state.pe=state.pe||{};state.pe[e.target.dataset.pe]=e.target.value;save();return;}const k=e.target.dataset.k;if(k){state.f[k]=e.target.value;save();renderPrompts();if(OPTS[k])syncChips();if(k==='mech')document.querySelectorAll('.mech').forEach(x=>x.classList.toggle('on',x.dataset.mech===e.target.value));}});
 document.addEventListener('change',e=>{const t=e.target;if(t.dataset.c){const sid0=t.dataset.c.split('-')[0],st0=STEPS.find(x=>x.id===sid0),was=st0&&done(st0);state.c[t.dataset.c]=t.checked;save();progress();if(st0&&!was&&done(st0))celebrate(st0,STEPS.indexOf(st0));const sid=t.dataset.c.split('-')[0],st=STEPS.find(x=>x.id===sid),el=$('#ckn-'+sid);if(el&&st)el.textContent=st.checks.filter((c,j)=>state.c[sid+'-'+j]).length;}if(t.name==='storage'||t.name==='platform'){state.f[t.name]=t.value;save();renderPrompts();}});
 document.addEventListener('click',e=>{const b=e.target.closest('button,[data-go]');if(!b)return;const d=b.dataset;
- if(d.ok){toggleOpt(d.ok,d.ov);}
+ if(d.mech!==undefined){const m=MECH.find(x=>x[1]===d.mech);state.f.mech=d.mech;if(m&&!(state.f.mechrule||'').trim()){state.f.mechrule=m[5];const r=$('#f-mechrule');if(r)r.value=m[5];}save();renderMech();renderPrompts();syncChips();}
+ else if(b.id==='mechAI'){const sug=mechSuggest();$('#mechHint').innerHTML='建議：'+sug.map(n=>`<button type="button" class="mini" data-mech="${esc(n)}">${esc(n)}</button>`).join(' ')+'（依你的學習目標與遊戲類型）';}
+ else if(d.ok){toggleOpt(d.ok,d.ov);}
  else if(d.pal!==undefined){const p=$('#palBox')._P[+d.pal];state.f.palette=palStr(p);const el=$('#f-palette');if(el)el.value=state.f.palette;save();renderPrompts();renderPal();}
  else if(b.id==='palMore'){palSeed=((palSeed||0)+47+Math.floor(Math.random()*90))%360;renderPal();}
  else if(d.copytext){copy(d.copytext);}
  else if(d.fillall){let n=0;STEPS.find(x=>x.id===d.fillall).fields.forEach(([k])=>{if(DEF[k]&&!(state.f[k]||'').trim()){state.f[k]=DEF[k];const el=$('#f-'+k);if(el)el.value=DEF[k];n++;}});save();renderPrompts();syncChips();toast(n?`已帶入 ${n} 個預設值`:'這一關都已填寫');}
  else if(d.go){location.hash=d.go;}
  else if(d.copy){const [sid,j]=d.copy.split('-');copy(promptText(sid,+j));}
+ else if(d.pedit){const [sid,j]=d.pedit.split('-');state.pe=state.pe||{};state.pe[d.pedit]=autoText(sid,+j);save();renderPrompts();const ta=$('#pe-'+d.pedit);ta.value=state.pe[d.pedit];ta.focus();ta.style.height=Math.min(600,ta.scrollHeight+4)+'px';}
+ else if(d.preset){if(!b.dataset.armed){b.dataset.armed='1';b.textContent='會清除你的修改，再按一次';setTimeout(()=>{delete b.dataset.armed;b.textContent='還原自動產生'},3000);}else{delete b.dataset.armed;b.textContent='還原自動產生';delete state.pe[d.preset];save();renderPrompts();toast('已還原為自動產生的提示詞');}}
  else if(d.sup){if(d.sup==='back'){gSuper=null;}else{gSuper=+d.sup;gCat='全部';}renderGames();}
  else if(d.gc){gCat=d.gc;renderGames();}
  else if(d.g){state.f.gametype=d.g;save();renderGames();renderPrompts();}
@@ -1304,7 +1355,7 @@ document.addEventListener('change',async e=>{if(e.target.id==='anFile'){const fs
 document.addEventListener('keydown',e=>{const g=e.target.closest&&e.target.closest('[data-go]');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();location.hash=g.dataset.go;}});
 
 addEventListener('hashchange',()=>{show();scrollTo(0,0);});
-renderGames();renderStyles();renderInst();renderPrompts();progress();show();renderPal();
+renderGames();renderStyles();renderInst();renderMech();renderPrompts();progress();show();renderPal();
 const WSP=new URLSearchParams(location.search).get('ws');
 if(WSP){try{wsCfg=Object.assign({t:'AI 教育遊戲開發學習單',tc:'',d:'',m:'i',n:4,s:STEPS.map(s=>s.id),lock:null},b64d(WSP));}catch(e){wsCfg=null;}
  document.body.classList.add('wsmode');
