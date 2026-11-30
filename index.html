@@ -387,7 +387,7 @@ body.qmode{overflow:hidden}
 <footer class="band">
  <div class="wrap">
   <p>填寫內容只存在你這台裝置的瀏覽器中；換裝置請到「匯出／列印」頁下載備份檔。　<a href="course.html">課程教材：這個網站是怎麼用 AI 做出來的</a>　<a href="https://github.com/profchwu/AIgameplan">GitHub 原始碼與開發紀錄</a></p>
-  <p><b>國立清華大學數理教育研究所 吳智鴻教授開發</b>　版本 v4.7　開發日期 2026-11-22　最後更新 2026-11-30</p>
+  <p><b>國立清華大學數理教育研究所 吳智鴻教授開發</b>　版本 v4.7.1　開發日期 2026-11-22　最後更新 2026-11-30</p>
   <p>Copyright (c) 2026~  National Tsing Hua University, Professor Chih-Hung Wu. All rights reserved. 教學使用請註明出處。</p>
  </div>
 </footer>
@@ -913,7 +913,7 @@ const renderWsFill=()=>{const c=wsCfg;const tasks=STEPS.filter(s=>c.s.includes(s
   <table class="wtab"><thead><tr><th>座號</th><th>姓名</th><th>分工</th></tr></thead><tbody>${Array.from({length:c.n},(_,i)=>{const m=WS.meta.mem[i]||{};return `<tr><td><input type="text" data-wmem="${i}-no" value="${esc(m.no||'')}" aria-label="第 ${i+1} 位座號"></td><td><input type="text" data-wmem="${i}-name" value="${esc(m.name||'')}" aria-label="第 ${i+1} 位姓名"></td><td><select data-wmem="${i}-role" aria-label="第 ${i+1} 位分工"><option value="">— 分工 —</option>${ROLES.map(r=>`<option ${m.role===r?'selected':''}>${r}</option>`).join('')}</select></td></tr>`}).join('')}</tbody></table></div>`
   :`<div class="grid"><label class="f">座號<input type="text" data-wmem="0-no" value="${esc((WS.meta.mem[0]||{}).no||'')}"></label><label class="f">姓名<input type="text" data-wmem="0-name" value="${esc((WS.meta.mem[0]||{}).name||'')}"></label></div>`;
  $('#wsfill').innerHTML=`<div class="wrap">
-  <div class="wshead"><p class="devline">國立清華大學數理教育研究所 吳智鴻教授開發<span>AI 教育遊戲開發任務地圖 ${'v4.7'}</span></p><h1>${esc(c.t)}</h1><p class="meta">授課教師：${esc(c.tc||'—')}　日期：${esc(c.d)}　作答方式：${c.m==='g'?`分組（每組 ${c.n} 人）`:'個人'}　<span id="wsSaved"></span></p></div>
+  <div class="wshead"><p class="devline">國立清華大學數理教育研究所 吳智鴻教授開發<span>AI 教育遊戲開發任務地圖 ${'v4.7.1'}</span></p><h1>${esc(c.t)}</h1><p class="meta">授課教師：${esc(c.tc||'—')}　日期：${esc(c.d)}　作答方式：${c.m==='g'?`分組（每組 ${c.n} 人）`:'個人'}　<span id="wsSaved"></span></p></div>
   <section class="wcard"><h2>${c.m==='g'?'小組資料':'個人資料'}</h2>${mem}</section>
   ${c.lock?`<section class="wcard"><h2>本次指定</h2><table class="wtab">${LOCKK.filter(([k])=>c.lock[k]).map(([k,l])=>`<tr><th>${l}</th><td>${esc(c.lock[k]).replace(/\n/g,'<br>')}</td></tr>`).join('')}</table></section>`:''}
   <p class="wsintro">每個任務：<b>先討論</b> → 想過的項目<b>打勾</b> → 寫下構想。需要產生 AI 提示詞時，再展開「詳細選項」勾選。</p>
@@ -1401,7 +1401,7 @@ ${opt('ecd','請依學習目標，為每個目標設計能觀察到的遊戲行�
 `;
  return o;};
 const updMaster=()=>{const t=$('#mpText');if(!t)return;t.value=masterPrompt();const m=mpMissing();$('#mpStat').textContent=`${t.value.length.toLocaleString()} 字・`+(m.length?`還有 ${m.length} 項必填未完成（提示詞中標為【待填】）`:'必填項目都已完成，可直接交給 AI');$('#mpMiss').innerHTML=m.length?'尚未填寫（點一下前往）：'+m.map(([k,sid,l])=>`<a href="#${sid}">${esc(l)}</a>`).join(''):'';};
-const DEVNOTE='國立清華大學數理教育研究所 吳智鴻教授開發｜AI 教育遊戲開發任務地圖 v4.7｜Copyright (c) 2026~  National Tsing Hua University, Professor Chih-Hung Wu';
+const DEVNOTE='國立清華大學數理教育研究所 吳智鴻教授開發｜AI 教育遊戲開發任務地圖 v4.7.1｜Copyright (c) 2026~  National Tsing Hua University, Professor Chih-Hung Wu';
 const selRefs=()=>[...new Set(INST.filter(i=>state.sv.includes(i.id)).flatMap(refsOf))].sort();
 const stamp=()=>{const d=new Date();const z=n=>String(n).padStart(2,'0');return `${d.getFullYear()}${z(d.getMonth()+1)}${z(d.getDate())}`;};
 const fileBase=()=>'AI教育遊戲規劃'+(state.f.unit?'_'+state.f.unit.replace(/[\\/:*?"<>|\s]+/g,''):'')+'_'+stamp();
