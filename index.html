@@ -8,6 +8,7 @@
 <meta name="description" content="十個關卡帶你規劃一個 AI 教育遊戲：勾選選項、自動產生給 AI 的完整開發提示詞、一鍵產生課堂學習單、成效分析工具。國立清華大學數理教育研究所 吳智鴻教授開發。">
 <meta name="author" content="吳智鴻（國立清華大學數理教育研究所）">
 <meta property="og:type" content="website"><meta property="og:title" content="AI 教育遊戲開發任務地圖"><meta property="og:description" content="十個關卡規劃 AI 教育遊戲，自動產生給 AI 的完整開發提示詞與課堂學習單。吳智鴻教授開發。"><meta property="og:image" content="https://profchwu.github.io/AIgameplan/og.png"><meta property="og:url" content="https://profchwu.github.io/AIgameplan/"><meta name="twitter:card" content="summary_large_image">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
 <link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -89,6 +90,26 @@ div.f{display:flex;flex-direction:column;gap:4px;font-weight:700;font-size:15px}
 #ws,#wsfill,#an{display:none}#ws.cur,#an.cur{display:block}
 .gasbox{margin-top:14px;padding:12px 14px;border:1.5px solid var(--line);border-radius:14px;background:var(--panel)}.gasbox summary{cursor:pointer;font-weight:700}.gasbox .tag{margin-left:8px;font-size:12px;padding:1px 8px;border-radius:999px;background:var(--line)}.gasbox .tag.on{background:#2fb344;color:#fff}.gassteps{font-size:14px;line-height:1.8;padding-left:1.3em}.gassteps button{min-height:32px;padding:2px 10px;font-size:13px;margin-left:6px}
 .subst{font-size:14px;margin:6px 0}.subst.ok{color:#2f9e44;font-weight:700}.subst.no{color:var(--coral,#e8473b);font-weight:700}
+.hudexp{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:14px}.hudexp .pf,.clear-box .pf{font-family:"Press Start 2P",ui-monospace,monospace;font-size:10px}
+.hxp{display:inline-block;width:140px;height:12px;border:2px solid #1d1b2e;background:#fff;vertical-align:middle}.hxp i{display:block;height:100%;background:repeating-linear-gradient(90deg,#2fb344 0 8px,#1f8a33 8px 9px);transition:width .6s}
+.clear-ov{position:fixed;inset:0;z-index:60;background:rgba(29,27,46,.78);display:grid;place-items:center;padding:20px;animation:fadein .25s}
+.clear-box{position:relative;background:#fff;color:#1d1b2e;border:4px solid #1d1b2e;box-shadow:8px 8px 0 #1d1b2e;padding:26px 30px;max-width:560px;width:100%;text-align:center;animation:pop .45s cubic-bezier(.2,1.6,.4,1)}
+.clear-box .clr{font-size:18px!important;color:#e8473b;margin:0;animation:blink 1s steps(2) 3}.clear-box h3{margin:8px 0 4px;font-size:22px}
+.clear-box .gain{font:900 34px/1 "Baloo 2",sans-serif;color:#2f9e44;margin:6px 0 12px;animation:rise .9s ease-out}
+.xpbar{height:18px;border:3px solid #1d1b2e;background:repeating-linear-gradient(90deg,#fff 0 12px,#eee 12px 13px)}.xpbar i{display:block;height:100%;background:repeating-linear-gradient(90deg,#2fb344 0 12px,#1f8a33 12px 13px);transition:width 1s ease-out}
+.xpinfo{font-size:14px;margin:8px 0}.dots{display:flex;justify-content:center;gap:5px;margin:8px 0 14px}.dots span{width:28px;height:28px;display:grid;place-items:center;border:2px solid #1d1b2e;font-weight:900;font-size:13px;background:#f3f1ea}.dots span.on{background:#ffcf3a}.dots span.now{background:#e8473b;color:#fff;transform:scale(1.18)}
+.burst{position:absolute;left:50%;top:40px;width:0;height:0}.burst i{position:absolute;width:10px;height:10px;background:var(--c);transform:rotate(var(--a)) translateY(0);animation:burst .8s ease-out forwards}
+@keyframes burst{to{transform:rotate(var(--a)) translateY(-120px);opacity:0}}@keyframes pop{from{transform:scale(.6);opacity:0}}@keyframes rise{from{transform:translateY(16px);opacity:0}}@keyframes blink{50%{opacity:.2}}@keyframes fadein{from{opacity:0}}
+@media (prefers-reduced-motion:reduce){.clear-box,.clear-box *,.burst i{animation:none!important}.xpbar i{transition:none}}
+.ckhead{margin:22px 0 8px;padding:10px 14px;border-left:5px solid var(--coral,#e8473b);background:var(--panel);border-radius:0 12px 12px 0}.ckhead h3{margin:0 0 2px;font-size:18px}.ckhead span{font-size:13.5px;color:var(--muted)}
+.toolrow{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px;margin:10px 0 2px;padding:8px;border:2px dashed var(--bandink,#1d1b2e);border-radius:14px;background:rgba(255,255,255,.35)}
+.toolrow .tl{align-self:center;font-size:13px;font-weight:900;padding:0 6px}
+.tool-a{display:flex;flex-direction:column;padding:6px 14px;border-radius:12px;background:#fff;color:#1d1b2e;text-decoration:none;border:2px solid #1d1b2e;box-shadow:3px 3px 0 #1d1b2e;min-height:44px;justify-content:center}
+.tool-a b{font-size:15px}.tool-a small{font-size:12px;color:#5d5a6e}.tool-a.on{background:#1d1b2e;color:#fff}.tool-a.on small{color:#ffcf3a}
+body.toolmode nav.tabs,body.toolmode header .sub,body.toolmode header .hud,body.toolmode header #map{display:none}
+#rand{display:none}#rand.cur{display:block}.back{margin:0 0 6px;font-size:14px}.back a{color:inherit;font-weight:700}
+.rgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;margin-top:16px}.rc{padding:12px;border:1.5px solid var(--line);border-radius:14px;background:var(--panel);display:flex;flex-direction:column;gap:3px}.rc b{font-size:13px;color:var(--muted)}.rc span{font-size:15px;font-weight:700}.rc small{font-size:12px;color:var(--muted)}.rc.big{grid-row:span 2}
+#randMP{width:100%;min-height:300px;resize:vertical;font:13px/1.6 ui-monospace,Menlo,Consolas,monospace;padding:12px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:inherit;box-sizing:border-box}
 .qrov{position:fixed;inset:0;z-index:50;background:rgba(29,27,46,.86);display:grid;place-items:center;padding:20px}.qrbox{background:#fff;color:#1d1b2e;border-radius:22px;padding:28px 32px;text-align:center;max-width:620px;width:100%}.qrbox img{width:min(60vh,420px);height:auto;display:block;margin:10px auto}.qrt{font-size:28px;font-weight:900;margin:0}.qrs{font-size:16px;color:#5d5a6e;margin:4px 0 0}.qru{font-size:13px;color:#5d5a6e;word-break:break-all}.qrbox.tour{text-align:left}.qrbox.tour h3{font-size:24px;margin:6px 0}.qrbox.tour p{font-size:17px;line-height:1.6}
 .stat{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:12px 0}.stat div{padding:12px;border-radius:12px;background:var(--panel);border:1.5px solid var(--line)}.stat b{display:block;font-size:26px}.stat span{font-size:13px;color:var(--muted)}
 .abar{display:grid;grid-template-columns:140px 1fr;gap:4px 10px;align-items:center;margin:6px 0;font-size:14px}.abar span{grid-row:span 2;font-weight:700}.abar i{display:block;height:20px;border-radius:6px;background:#b9b4a5;min-width:60px;position:relative}.abar i.po{background:var(--coral,#e8473b)}.abar b{position:absolute;left:8px;top:1px;color:#fff;font-size:12px;white-space:nowrap}
@@ -138,7 +159,7 @@ html body header .devline,html body header .headlinks{grid-column:1/-1}
 .headlinks{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 0}
 .hbtn{display:inline-flex;align-items:center;min-height:38px;padding:4px 14px;border-radius:999px;border:2px solid var(--bandink,#1d1b2e);color:var(--bandink,#1d1b2e);text-decoration:none;font-weight:700;font-size:14px;background:rgba(255,255,255,.55)}
 .hbtn.pri{background:var(--bandink,#1d1b2e);color:#fff}
-nav a.wstab{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+
 .devline span{margin-left:10px;padding:1px 8px;border-radius:999px;background:rgba(0,0,0,.08);font-weight:600}
 .mp{margin-top:14px;padding:16px;border:2px solid currentColor;border-radius:16px;background:var(--panel)}
 .mphead{display:flex;flex-wrap:wrap;gap:10px;align-items:baseline;justify-content:space-between;margin-bottom:8px}
@@ -256,11 +277,12 @@ footer a{color:var(--teal)}
 <body>
 <header class="band">
  <div class="wrap">
-  <p class="devline"><b>國立清華大學數理教育研究所 吳智鴻教授開發</b><span>版本 v4.3</span><span>更新 2026-11-30</span></p>
+  <p class="devline"><b>國立清華大學數理教育研究所 吳智鴻教授開發</b><span>版本 v4.4</span><span>更新 2026-11-30</span></p>
   <h1>AI 教育遊戲開發任務地圖</h1>
-  <p class="headlinks"><a class="hbtn pri" href="#ws">📝 一鍵產生課堂學習單</a><a class="hbtn" href="course.html">🎓 課程教材</a><a class="hbtn" href="course.html#36">▶ 教學影片</a><a class="hbtn" href="course.html#35">▶ 教學影片</a><a class="hbtn" href="examples/finance/">🎮 範例遊戲</a><button class="hbtn" id="loadEx" type="button">載入理財範例</button><button class="hbtn" id="tourBtn" type="button">新手導覽</button></p>
+  <p class="headlinks"><a class="hbtn pri" href="#s1">▶ 從第 1 關開始</a><a class="hbtn" href="course.html">🎓 課程教材</a><a class="hbtn" href="course.html#36">▶ 教學影片</a><a class="hbtn" href="examples/finance/">🎮 範例遊戲</a><button class="hbtn" id="loadEx" type="button">載入理財範例</button><button class="hbtn" id="tourBtn" type="button">新手導覽</button></p>
+  <div class="toolrow"><span class="tl">獨立工具</span><a class="tool-a" href="#ws"><b>📝 課堂學習單</b><small>一鍵產生上課用學習單</small></a><a class="tool-a" href="#an"><b>📊 成效分析</b><small>上傳 CSV 算前後測</small></a><a class="tool-a" href="#rand"><b>🎲 隨機遊戲</b><small>只填單元，隨機產生提示詞</small></a></div>
   <p class="sub">十個關卡帶你從選單元走到上線與成效分析，一關一頁。勾完一關的檢核項目就算過關；你填的資料會自動帶進每一關的 AI 提示詞。</p>
-  <div class="hud"><span class="big" id="pct">0%</span><span id="cleared">已過 0 / 10 關</span><span id="saveNote"></span></div>
+  <div class="hud"><span class="big" id="pct">0%</span><span id="cleared">已過 0 / 10 關</span><span id="hudExp" class="hudexp"></span><span id="saveNote"></span></div>
   <div class="fig" id="map"><svg id="mapSvg" role="img" aria-label="十個關卡的進度地圖"></svg></div>
  </div>
 </header>
@@ -290,20 +312,29 @@ footer a{color:var(--teal)}
 </section>
 <section class="band" id="ws">
  <div class="wrap">
-  <h2>一鍵產生課堂學習單</h2>
+  <p class="back"><a href="#s1">← 回到 10 個關卡</a></p>
+  <h2>📝 一鍵產生課堂學習單</h2>
   <p class="lead">設定好本次上課的學習單，學生可以<b>個人或分組</b>依十個任務逐步勾選、填寫，最後產生「給 AI 的完整開發提示詞」。學習單可以線上填寫，也可以下載成 Word 或列印成 PDF。</p>
   <div id="wsGen"></div>
  </div>
 </section>
 <section class="band" id="an">
- <div class="wrap"><h2>成效分析小工具</h2><div id="anBox"></div>
+ <div class="wrap"><p class="back"><a href="#s1">← 回到 10 個關卡</a></p><h2>📊 成效分析小工具</h2><div id="anBox"></div>
  <p class="optnote" style="margin-top:12px">資料只在你的瀏覽器中計算，不會上傳。</p></div>
+</section>
+<section class="band" id="rand">
+ <div class="wrap"><p class="back"><a href="#s1">← 回到 10 個關卡</a></p><h2>🎲 隨機遊戲</h2>
+ <p class="lead">只要設定一個單元主題，遊戲類型、玩法、故事、評量、問卷、風格、色票、發布平台都會隨機產生，組成一則完整的開發提示詞。不滿意就再抽一次；喜歡的話可以套用到 10 個關卡再細修。</p>
+ <div class="grid"><label class="f">單元主題<input type="text" id="randTopic" data-def="分數的加減" placeholder="例：分數的加減、光合作用、台灣的地形"></label>
+  <label class="f">年級（選填）<select id="randGrade"><option value="">隨機</option>${['國小三年級','國小四年級','國小五年級','國小六年級','國中一年級','國中二年級','國中三年級','高中'].map(g=>`<option>${g}</option>`).join('')}</select></label></div>
+ <div class="mpbtns" style="margin-top:10px"><button class="pri" id="randGo">🎲 隨機產生</button><button id="randAgain" hidden>再抽一次</button></div>
+ <div id="randOut"></div></div>
 </section>
 <section id="wsfill"></section>
 <footer class="band">
  <div class="wrap">
   <p>填寫內容只存在你這台裝置的瀏覽器中；換裝置請到「匯出／列印」頁下載備份檔。　<a href="course.html">課程教材：這個網站是怎麼用 AI 做出來的</a>　<a href="https://github.com/profchwu/AIgameplan">GitHub 原始碼與開發紀錄</a></p>
-  <p><b>國立清華大學數理教育研究所 吳智鴻教授開發</b>　版本 v4.3　開發日期 2026-11-22　最後更新 2026-11-30</p>
+  <p><b>國立清華大學數理教育研究所 吳智鴻教授開發</b>　版本 v4.4　開發日期 2026-11-22　最後更新 2026-11-30</p>
   <p>Copyright (c) 2026~  National Tsing Hua University, Professor Chih-Hung Wu. All rights reserved. 教學使用請註明出處。</p>
  </div>
 </footer>
@@ -695,7 +726,7 @@ const runAnalysis=txt=>{try{const rows=parseCSV(txt);if(!rows.length)throw 0;con
 /* ===== 11. 新手導覽與載入範例 ===== */
 const EXAMPLE={"f": {"subject": "數學", "grade": "國小六年級，26 人", "unit": "小學生理財：百分率、折扣、利息與投資風險", "time": "10–15 分鐘", "goals": "學生能用百分率計算利潤與售價。\n學生能計算打折後的價格並比較不同方案。\n學生能分辨並計算單利與複利。\n學生能說出存款與投資的差別，以及分散風險的意義。", "prior": "已學過小數乘法與百分率的意義；常把「打八折」誤以為減去 80%，也常忘記把利潤加回成本。", "context": "課中練習、分組競賽", "device": "平板", "gametype": "經營模擬（商店、農場、餐廳）", "story": "在夜市擺攤三天，從開攤定價、週年慶打折，到把賺到的錢存進銀行或投資", "role": "玩家是夜市攤位的小老闆，答對題目就能賺錢", "control": "點選", "levels": "3 天（定價 → 折扣 → 存錢與投資），共 10 題", "score": "答對加分、星等評分", "limit": "生命值", "right": "音效、加分特效、稱讚語", "wrong": "給提示、顯示解析", "reward": "星等", "ending": "總分、錯題回顧、再玩一次", "preN": "5", "postN": "5", "qtype": "選擇題", "bank": "自編題目、AI 生成後人工核對", "storage": "不儲存，截圖繳交", "style": "扁平向量", "keywords": "flat vector illustration, clean shapes", "palette": "#1F2340（夜空）、#FFCF3A（燈籠）、#E8473B（攤位）", "font": "思源黑體 Noto Sans TC", "hero": "綁頭巾的夜市小老闆，熱情、愛算數，口頭禪「算清楚才不會虧本！」", "ratio": "自適應", "ui": "開始按鈕、分數列、生命值、進度條、過關畫面", "tCode": "Claude", "tImg": "ChatGPT 圖像", "tSound": "Suno", "tVoice": "", "platform": "GitHub Pages", "url": "https://profchwu.github.io/AIgameplan/examples/finance/", "bug1": "第 2 天比較兩種折扣的題目，AI 給的正確答案錯了（應該是 B 方案 63 元較便宜）", "bug2": "手機直向時攤位插圖太大，選項被擠到畫面下方", "bug3": "", "ecd": "目標 1 用百分率算利潤與售價 → 第 1 天定價任務 → 各題對錯、作答時間、提示次數 → 後測利潤題答對率 ≥ 80%\n目標 2 計算折扣並比較方案 → 第 2 天折扣任務 → 各題對錯、是否選「減去 80%」迷思選項 → 迷思選項比例由前測到後測下降\n目標 3 計算單利與複利 → 第 3 天存錢任務 → 各題對錯、嘗試次數 → 後測利息題答對率 ≥ 75%\n目標 4 說出分散風險的意義 → 第 3 天投資題 → 是否選分散投資、作答時間 → 答對率 ≥ 90%", "logvars": "座號／組別、前測總分、後測總分、各題對錯（對應學習目標）、遊戲得分／星等、每題作答時間、提示使用次數、錯誤選項（對應迷思）、總遊玩時間、問卷各題分數", "svdim": "情意（動機、態度、自我效能）、介面 UI／UX（可用性）", "svwhy": "研究問題一「遊戲能否提升理財學習動機」→ 情意構面，依 ARCS 動機模式選 IMMS；研究問題二「國小六年級能否順利操作」→ 介面構面，用 SUS。", "theory": "Kirkpatrick 四層次評鑑模式、ARCS 動機模式", "design": "單組前後測設計", "analysis": "成對樣本 t 檢定（前後測）、效果量 Cohen’s d、標準化學習增益 g（Hake, 1998）、迷思錯誤率前後變化、問卷構面平均數與信度（Cronbach’s α）", "r1": "10 分鐘就有可玩的原型，題目、解析與插圖一次產生", "r2": "逐題驗算時發現 1 題答案錯誤，題目數值也要符合六年級課本", "r3": "加入全班排行榜，並把成績自動送到 Google 試算表"}, "c": {}, "sv": ["arcs", "sus"]};
 const loadExample=()=>{state={f:{...EXAMPLE.f},c:{},sv:[...EXAMPLE.sv]};STEPS.forEach(s=>s.checks.forEach((c,j)=>state.c[s.id+'-'+j]=true));save();location.hash='#s1';location.reload();};
-const TOUR=[['① 一關一關填','十個關卡，一關一頁。多數選項直接<b>勾選</b>；空白欄位按 <kbd>Tab</kbd> 帶入預設值，不用打字。'],['② 自動變成提示詞','你填的內容會帶進每一關的 AI 提示詞；最後「匯出」頁會整合成<b>一則完整開發提示詞</b>，貼給 AI 就能做出遊戲。'],['③ 上課用學習單','「課堂學習單」可一鍵產生個人或分組的學習單，線上填寫或下載 Word／PDF；「成效分析」可上傳遊戲 CSV 自動算前後測。']];
+const TOUR=[['① 從第 1 關走到第 10 關','先依序完成十個關卡，一關一頁。多數選項直接<b>勾選</b>；空白欄位按 <kbd>Tab</kbd> 帶入預設值，不用打字。'],['② 自動變成提示詞','你填的內容會帶進每一關的 AI 提示詞；最後「匯出」頁會整合成<b>一則完整開發提示詞</b>，貼給 AI 就能做出遊戲。'],['③ 三個獨立工具','頁首「獨立工具」：<b>課堂學習單</b>（上課用，個人或分組）、<b>成效分析</b>（上傳遊戲 CSV 算前後測）、<b>隨機遊戲</b>（只填單元，隨機產生完整提示詞）。建議先從第 1 關走到第 10 關。']];
 const showTour=()=>{let i=0;const ov=document.createElement('div');ov.className='qrov';const draw=()=>{ov.innerHTML=`<div class="qrbox tour"><p class="qrs">新手導覽 ${i+1} / ${TOUR.length}</p><h3>${TOUR[i][0]}</h3><p>${TOUR[i][1]}</p><div class="mpbtns" style="justify-content:center"><button id="tEx">載入理財範例看看</button>${i<TOUR.length-1?'<button class="pri" id="tNext">下一步</button>':'<button class="pri" id="tDone">開始使用</button>'}<button id="tSkip">略過</button></div></div>`;};draw();document.body.appendChild(ov);
  ov.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='tNext'){i++;draw();}else if(b.id==='tEx'){localStorage.setItem('aiEduTour','1');loadExample();}else{localStorage.setItem('aiEduTour','1');ov.remove();}});};
 
@@ -717,6 +748,49 @@ const wsSubmit=async()=>{const st=$('#wsSubSt');const M=WS.meta||{};
   catch(e2){st.textContent='繳交失敗：請確認網路連線，或改下載 Word 檔繳交。';st.className='subst no';}}};
 const gasTest=async()=>{const u=(wsCfg.gas||'').trim();const st=$('#gasSt');if(!/^https:\/\/script\.google(usercontent)?\.com\//.test(u)){st.textContent='網址格式不對：應以 https://script.google.com/ 開頭、以 /exec 結尾。';st.className='subst no';return;}
  st.textContent='測試中…';st.className='subst';try{const j=await (await fetch(u)).json();st.textContent=j.ok?'✓ 連線成功：'+(j.msg||''):'連線有回應，但程式回報錯誤。';st.className='subst '+(j.ok?'ok':'no');}catch(e){st.textContent='無法連線：請確認已部署為「網頁應用程式」，存取權設為「所有人」，網址以 /exec 結尾。';st.className='subst no';}};
+
+/* ===== 隨機遊戲：只設定單元主題，其餘隨機產生 ===== */
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const pickN=(a,n)=>[...a].sort(()=>Math.random()-.5).slice(0,n);
+const randState=(topic,grade)=>{topic=(topic||'').trim()||'百分率的應用';
+ const g=pick(GAMES),st=pick(STYLES);const H=Math.floor(Math.random()*360);
+ const grd=grade||pick(['國小三年級','國小四年級','國小五年級','國小六年級','國中一年級','國中二年級']);
+ const hero=pick(['小探險家','好奇的小機器人','會說話的貓頭鷹','見習魔法師','太空小隊長','夜市小老闆','森林守護者','小偵探']);
+ const place=pick(['神秘島嶼','未來城市','古代王國','海底基地','魔法學院','熱鬧夜市','太空站','叢林遺跡']);
+ const goal=pick(['收集所有寶石','修好故障的機器','解救被困的夥伴','打開最後一道門','讓城市恢復光明','贏得全國大賽']);
+ const multi=k=>pickN(OPTS[k][1],1+Math.floor(Math.random()*2)).join('、');
+ const SUBJ=[['數學',/分數|小數|百分|乘|除|加|減|幾何|面積|體積|方程|比例|機率|統計|函數|座標|角|三角/],['自然科學',/光|植物|動物|電|磁|力|水|天氣|地球|星|細胞|化學|物質|能量|生態|聲音|熱/],['社會',/台灣|臺灣|歷史|地理|地形|文化|經濟|政治|理財|法律|社區|朝代|世界/],['英語文',/英文|英語|English|單字|文法/i],['國語文',/成語|詩|作文|閱讀|修辭|字|注音|文言/],['科技（資訊）',/程式|運算|資訊|AI|網路|機器人/],['健康與體育',/運動|健康|營養|安全|體育/],['藝術',/音樂|美術|繪畫|色彩|表演/]];
+ const subj=(SUBJ.find(([,r])=>r.test(topic))||['依單元判斷'])[0];
+ const f={subject:subj,grade:`${grd}，約 ${pick([24,26,28,30])} 人`,unit:topic,time:pick(OPTS.time[1]),
+  goals:`學生能說出「${topic}」的重要概念與名詞。\n學生能運用「${topic}」解決生活情境中的問題。\n學生能辨認關於「${topic}」的常見錯誤想法。`,
+  prior:`請依「${topic}」判斷學生的先備知識，並把常見迷思設計成錯誤選項與解析。`,context:multi('context'),device:pick(OPTS.device[1]),
+  gametype:g[1],why:`「${g[1]}」適合${g[2]}，可以讓學生反覆練習「${topic}」。`,
+  story:`在${place}裡，玩家要運用「${topic}」的知識${goal}`,role:`玩家是${hero}，每完成一個挑戰就離目標更近一步`,
+  control:multi('control'),levels:pick(OPTS.levels[1]),score:multi('score'),limit:pick(OPTS.limit[1]),right:multi('right'),wrong:'給提示、顯示解析',reward:multi('reward'),ending:'總分、錯題回顧、再玩一次',
+  preN:pick(['5','10']),postN:'',qtype:multi('qtype'),bank:'AI 生成後人工核對',storage:pick(STORE.map(x=>x[1])),
+  ecd:`目標 1 說出「${topic}」的概念 → 第 1 關辨認任務 → 各題對錯、作答時間 → 後測答對率 ≥ 80%\n目標 2 運用「${topic}」解決問題 → 後段關卡應用任務 → 各題對錯、嘗試次數、提示次數 → 平均嘗試 ≤ 1.5 次\n目標 3 辨認常見錯誤 → 迷思選項設計 → 錯誤選項（迷思代碼） → 迷思錯誤率由前測到後測下降`,
+  logvars:'座號／組別、前測總分、後測總分、各題對錯（對應學習目標）、每題作答時間、'+pickN(['嘗試次數','提示使用次數','錯誤選項（對應迷思）','關卡完成與通關時間','總遊玩時間','重玩次數'],3).join('、'),
+  style:st[1],keywords:st[2],palette:`${hsl2hex(H,60,40)}（主）、${hsl2hex(H+30,40,94)}（輔）、${hsl2hex(H+180,78,55)}（強調）`,font:pick(OPTS.font[1]),
+  hero:`${hero}，個性${pick(['勇敢','樂觀','好奇','冷靜','熱心'])}，口頭禪「${pick(['一起出發吧！','再想一次就對了！','答案就在線索裡！','別放棄！'])}」`,ratio:pick(OPTS.ratio[1]),ui:multi('ui'),
+  tCode:pick(OPTS.tCode[1]),tImg:pick(OPTS.tImg[1]),tSound:pick(OPTS.tSound[1]),tVoice:'',platform:pick(PLAT.map(x=>x[0])),
+  theory:'Kirkpatrick 四層次評鑑模式、'+pick(['ARCS 動機模式','心流理論（EGameFlow）','認知負荷理論','科技接受模式 TAM']),design:'單組前後測設計',
+  analysis:'成對樣本 t 檢定（前後測）、效果量 Cohen’s d、標準化學習增益 g（Hake, 1998）、各學習目標答對率比較'};
+ f.postN=f.preN;
+ const sv=[pick(INST.filter(I=>['aff','game'].includes(I.cat))).id,pick(INST.filter(I=>I.cat==='ui'&&I.id!=='nielsen'&&I.id!=='cvi')||INST).id].filter(Boolean);
+ f.svdim=[...new Set(sv.map(id=>({ui:'介面 UI／UX（可用性）',aff:'情意（動機、態度、自我效能）',game:'遊戲體驗（心流、沉浸）'})[INST.find(I=>I.id===id).cat]))].join('、');
+ f.svwhy=`想了解遊戲是否提升學生學習「${topic}」的${f.svdim.includes('情意')?'動機':'投入程度'}，以及介面是否好用。`;
+ return {f,c:{},sv:[...new Set(sv)]};};
+let RS=null;
+const renderRand=()=>{if(!RS){$('#randOut').innerHTML='';return;}const f=RS.f,g=GAMES.find(x=>x[1]===f.gametype),st=STYLES.findIndex(x=>x[1]===f.style);
+ const card=(t,v,ic='')=>`<div class="rc">${ic}<b>${t}</b><span>${esc(v)}</span></div>`;
+ $('#randOut').innerHTML=`<div class="rgrid">
+  <div class="rc big">${gIcon(GAMES.indexOf(g),'#e8590c')}<b>遊戲類型</b><span>${esc(f.gametype)}</span><small>${esc(g?g[2]:'')}</small></div>
+  <div class="rc big">${sIcon(st,'r')}<b>視覺風格</b><span>${esc(f.style)}</span><small>${esc(f.keywords)}</small></div>
+  ${card('故事',f.story)}${card('玩家角色',f.role)}${card('操作與關卡',`${f.control}｜${f.levels}`)}${card('計分與獎勵',`${f.score}｜${f.reward}`)}
+  ${card('前後測',`各 ${f.preN} 題｜${f.qtype}`)}${card('問卷',RS.sv.map(id=>INST.find(I=>I.id===id).name).join('、'))}
+  ${card('色票',f.palette)}${card('發布',f.platform)}</div>
+  <div class="mp" style="margin-top:14px"><div class="mphead"><b>完整開發提示詞</b><span>${masterPrompt(RS).length.toLocaleString()} 字</span></div><textarea id="randMP" readonly>${esc(masterPrompt(RS))}</textarea>
+  <div class="mpbtns"><button class="pri" id="randCopy">複製提示詞</button><button id="randTxt">下載 .txt</button><button id="randApply">套用到 10 個關卡再修改</button></div></div>`;};
 
 /* 老師端：產生學習單 */
 const renderWsGen=()=>{const c=wsCfg;$('#wsGen').innerHTML=`
@@ -759,7 +833,7 @@ const renderWsFill=()=>{const c=wsCfg;const tasks=STEPS.filter(s=>c.s.includes(s
   <table class="wtab"><thead><tr><th>座號</th><th>姓名</th><th>分工</th></tr></thead><tbody>${Array.from({length:c.n},(_,i)=>{const m=WS.meta.mem[i]||{};return `<tr><td><input type="text" data-wmem="${i}-no" value="${esc(m.no||'')}" aria-label="第 ${i+1} 位座號"></td><td><input type="text" data-wmem="${i}-name" value="${esc(m.name||'')}" aria-label="第 ${i+1} 位姓名"></td><td><select data-wmem="${i}-role" aria-label="第 ${i+1} 位分工"><option value="">— 分工 —</option>${ROLES.map(r=>`<option ${m.role===r?'selected':''}>${r}</option>`).join('')}</select></td></tr>`}).join('')}</tbody></table></div>`
   :`<div class="grid"><label class="f">座號<input type="text" data-wmem="0-no" value="${esc((WS.meta.mem[0]||{}).no||'')}"></label><label class="f">姓名<input type="text" data-wmem="0-name" value="${esc((WS.meta.mem[0]||{}).name||'')}"></label></div>`;
  $('#wsfill').innerHTML=`<div class="wrap">
-  <div class="wshead"><p class="devline">國立清華大學數理教育研究所 吳智鴻教授開發<span>AI 教育遊戲開發任務地圖 ${'v4.3'}</span></p><h1>${esc(c.t)}</h1><p class="meta">授課教師：${esc(c.tc||'—')}　日期：${esc(c.d)}　作答方式：${c.m==='g'?`分組（每組 ${c.n} 人）`:'個人'}　<span id="wsSaved"></span></p></div>
+  <div class="wshead"><p class="devline">國立清華大學數理教育研究所 吳智鴻教授開發<span>AI 教育遊戲開發任務地圖 ${'v4.4'}</span></p><h1>${esc(c.t)}</h1><p class="meta">授課教師：${esc(c.tc||'—')}　日期：${esc(c.d)}　作答方式：${c.m==='g'?`分組（每組 ${c.n} 人）`:'個人'}　<span id="wsSaved"></span></p></div>
   <section class="wcard"><h2>${c.m==='g'?'小組資料':'個人資料'}</h2>${mem}</section>
   ${c.lock?`<section class="wcard"><h2>本次指定</h2><table class="wtab">${LOCKK.filter(([k])=>c.lock[k]).map(([k,l])=>`<tr><th>${l}</th><td>${esc(c.lock[k]).replace(/\n/g,'<br>')}</td></tr>`).join('')}</table></section>`:''}
   <p class="wsintro">每個任務：<b>先討論</b> → 想過的項目<b>打勾</b> → 寫下構想。需要產生 AI 提示詞時，再展開「詳細選項」勾選。</p>
@@ -1006,7 +1080,7 @@ const custom={
  survey:()=>`<div class="likert">${L5.map(x=>`<span>${x}</span>`).join('')}</div>
  <div class="catbar" id="catBar"></div><div class="icards" id="iCards"></div>
  <div class="selbar" id="selBar"></div>
- <div id="instBody"></div><h3>本關檢核</h3>`,
+ <div id="instBody"></div>`,
  plat:()=>`<h3>發布平台</h3><div class="opts">${PLAT.map(([n,d])=>`<label class="opt"><input type="radio" name="platform" value="${n}" ${state.f.platform===n?'checked':''}><span>${n}<small>${d}</small></span></label>`).join('')}</div>`,
  kirk:()=>`<p class="lead" style="margin-top:0"><b>成效分析架構</b>：每一層都要有理論、工具與資料來源；第 2 層的資料就是第 4 關規劃的「遊戲紀錄變數」。</p><div class="scroll"><table class="stack"><thead><tr><th>Kirkpatrick 層次</th><th>問的問題</th><th>理論與量表</th><th>資料來源（遊戲紀錄變數）</th><th>分析方法</th></tr></thead><tbody>
  <tr><td>1 反應 Reaction</td><td>學生喜歡嗎？好用嗎？投入嗎？</td><td>ARCS 動機（IMMS）、SUS 可用性、EGameFlow 心流、GEQ、MEEGA+、TAM</td><td>問卷各題分數、總遊玩時間、中途離開</td><td>構面平均數、Cronbach’s α</td></tr>
@@ -1020,11 +1094,12 @@ const custom={
 $('#steps').innerHTML=STEPS.map((s,i)=>`<section class="step band" id="${s.id}"><div class="wrap">
  <div class="sh"><div class="num">${i+1}</div><h2>${s.title}</h2></div><p class="lead">${s.lead}</p>
  ${s.custom?custom[s.custom]():''}${s.fields?`<div class="fillbar"><span>⌨️ <b>不用打字：</b>點進空白欄位按 <kbd>Tab</kbd>，就會帶入灰色的預設值並跳到下一欄；有選項的欄位直接點選。</span><button type="button" data-fillall="${s.id}">本關全部帶入預設值</button></div>`:''}${fieldHTML(s)}
+ <div class="ckhead"><h3>✅ 檢核：是否已考慮這些因素？</h3><span>每一項都想過、確認了就打勾；全部打勾才算過關（<b id="ckn-${s.id}">${s.checks.filter((c,j)=>state.c[s.id+'-'+j]).length}</b> / ${s.checks.length}）</span></div>
  <ul class="checks">${s.checks.map((c,j)=>`<li><label><input type="checkbox" data-c="${s.id}-${j}" ${state.c[s.id+'-'+j]?'checked':''}><span>${c}</span></label></li>`).join('')}</ul>
  ${s.prompts.map((p,j)=>`<div class="prompt"><div class="ph"><span>AI 提示詞：${p[0]}</span><button data-copy="${s.id}-${j}">複製</button></div><pre id="p-${s.id}-${j}"></pre></div>`).join('')}
  <div class="pager">${i?`<a class="btn" href="#${STEPS[i-1].id}">← 上一關：${STEPS[i-1].short}</a>`:'<span></span>'}<a class="btn pri" href="#${i<STEPS.length-1?STEPS[i+1].id:'finish'}">${i<STEPS.length-1?'下一關：'+STEPS[i+1].short+' →':'前往匯出 →'}</a></div>
 </div></section>`).join('');
-$('#tabs').innerHTML='<a href="#ws" class="wstab">📝 課堂學習單</a><a href="#an" class="wstab">📊 成效分析</a>'+STEPS.map((s,i)=>`<a href="#${s.id}" id="t-${s.id}">${i+1} ${s.short}</a>`).join('')+'<a href="#finish">匯出／列印</a>';
+$('#tabs').innerHTML=STEPS.map((s,i)=>`<a href="#${s.id}" id="t-${s.id}">${i+1} ${s.short}</a>`).join('')+'<a href="#finish">匯出／列印</a>';
 
 const promptText=(sid,j)=>STEPS.find(s=>s.id===sid).prompts[j][1]().replace(/⟦([^⟧]*)⟧/g,'【$1】');
 const renderPrompts=()=>STEPS.forEach(s=>s.prompts.forEach((p,j)=>{$('#p-'+s.id+'-'+j).innerHTML=esc(p[1]()).replace(/⟦([^⟧]*)⟧/g,'<mark>【$1】</mark>')}));
@@ -1049,7 +1124,7 @@ const renderInst=()=>{const sel=INST.filter(i=>state.sv.includes(i.id));
  <div class="row"><button data-allcite="${I.id}">複製本量表全部文獻</button></div></div>`;};
 
 let page='s1';
-const show=()=>{const h=location.hash.slice(1);page=(STEPS.some(s=>s.id===h)||h==='finish'||h==='ws'||h==='an')?h:'s1';document.querySelectorAll('section.step,#finish,#ws,#an').forEach(x=>x.classList.toggle('cur',x.id===page));document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('cur',a.getAttribute('href')==='#'+page));const t=$('#t-'+page)||document.querySelector(`nav a[href="#${page}"]`);t&&t.scrollIntoView&&t.scrollIntoView({block:'nearest',inline:'center'});drawMap();if(page==='finish')updMaster();};
+const show=()=>{const h=location.hash.slice(1);page=(STEPS.some(s=>s.id===h)||['finish','ws','an','rand'].includes(h))?h:'s1';document.body.classList.toggle('toolmode',['ws','an','rand'].includes(page));document.querySelectorAll('.tool-a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+page));document.querySelectorAll('section.step,#finish,#ws,#an,#rand').forEach(x=>x.classList.toggle('cur',x.id===page));document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('cur',a.getAttribute('href')==='#'+page));const t=$('#t-'+page)||document.querySelector(`nav a[href="#${page}"]`);t&&t.scrollIntoView&&t.scrollIntoView({block:'nearest',inline:'center'});drawMap();if(page==='finish')updMaster();};
 const done=s=>s.checks.every((c,j)=>state.c[s.id+'-'+j]);
 const frac=s=>s.checks.filter((c,j)=>state.c[s.id+'-'+j]).length/s.checks.length;
 const svg=$('#mapSvg');
@@ -1064,8 +1139,20 @@ const drawMap=()=>{const W=svg.clientWidth,H=svg.clientHeight;if(!W)return;const
  <text text-anchor="middle" y="${R+24}">${s.short}</text>
  ${i===cur?`<g transform="translate(0,${-R-16})"><path d="M-9 0 L9 0 L0 10Z" fill="var(--coral)"/><circle cy="-8" r="10" fill="var(--coral)"/><circle cy="-9" r="3.5" fill="#fff"/></g>`:''}</g>`}).join('');};
 const mapObs=new ResizeObserver(drawMap);mapObs.observe(svg);
-const progress=()=>{const n=STEPS.filter(done).length,tot=STEPS.reduce((a,s)=>a+s.checks.length,0),got=Object.values(state.c).filter(Boolean).length;
- $('#pct').textContent=Math.round(got/tot*100)+'%';$('#cleared').textContent=`已過 ${n} / ${STEPS.length} 關，勾選 ${got} / ${tot} 項`;
+const LV=['新手見習生','規劃學徒','關卡設計師','評量鍛造師','遊戲建築師','AI 協作大師'];
+const expOf=()=>{const got=STEPS.reduce((a,s)=>a+s.checks.filter((c,j)=>state.c[s.id+'-'+j]).length,0),cl=STEPS.filter(done).length;return {xp:got*10+cl*50,max:STEPS.reduce((a,s)=>a+s.checks.length,0)*10+STEPS.length*50,cl};};
+const lvOf=xp=>{const m=expOf().max;return Math.min(LV.length-1,Math.floor(xp/m*LV.length));};
+const celebrate=(s,i)=>{const e=expOf();const gain=s.checks.length*10+50;const nx=STEPS.find(x=>!done(x));const ov=document.createElement('div');ov.className='clear-ov';
+ ov.innerHTML=`<div class="clear-box"><div class="burst">${Array.from({length:14},(_,k)=>`<i style="--a:${k*360/14}deg;--c:${['#ffcf3a','#e8473b','#137a7f','#7048e8','#2fb344'][k%5]}"></i>`).join('')}</div>
+ <p class="pf clr">STAGE ${i+1} CLEAR!</p><h3>${esc(s.title)}</h3><p class="gain">+${gain} EXP</p>
+ <div class="xpbar"><i style="width:${Math.round((e.xp-gain)/e.max*100)}%"></i></div><p class="xpinfo">${e.xp} / ${e.max} EXP　等級：<b>${LV[lvOf(e.xp)]}</b>　已過 <b>${e.cl}</b> / ${STEPS.length} 關</p>
+ <div class="dots">${STEPS.map((x,k)=>`<span class="${done(x)?'on':''}${k===i?' now':''}">${k+1}</span>`).join('')}</div>
+ <div class="mpbtns" style="justify-content:center">${nx?`<a class="btn pri" href="#${nx.id}" data-close>前往第 ${STEPS.indexOf(nx)+1} 關：${esc(nx.short)} →</a>`:`<a class="btn pri" href="#finish" data-close>全部過關！前往匯出提示詞 →</a>`}<button data-close>留在這一關</button></div></div>`;
+ document.body.appendChild(ov);requestAnimationFrame(()=>setTimeout(()=>{const b=ov.querySelector('.xpbar i');b.style.width=Math.round(e.xp/e.max*100)+'%';},250));
+ try{const ac=new AudioContext();[523,659,784,1047].forEach((f,k)=>{const o=ac.createOscillator(),g=ac.createGain();o.type='square';o.frequency.value=f;g.gain.value=.04;o.connect(g);g.connect(ac.destination);o.start(ac.currentTime+k*.09);o.stop(ac.currentTime+k*.09+.12);});}catch(_){}
+ ov.addEventListener('click',ev=>{if(ev.target===ov||ev.target.closest('[data-close]'))ov.remove();});};
+const progress=()=>{const n=STEPS.filter(done).length,tot=STEPS.reduce((a,s)=>a+s.checks.length,0),got=Object.values(state.c).filter(Boolean).length;const E=expOf();
+ $('#pct').textContent=Math.round(got/tot*100)+'%';$('#cleared').textContent=`已過 ${n} / ${STEPS.length} 關，勾選 ${got} / ${tot} 項`;const xe=$('#hudExp');if(xe)xe.innerHTML=`<span class="pf">LV.${lvOf(E.xp)+1}</span> ${LV[lvOf(E.xp)]}<span class="hxp"><i style="width:${Math.round(E.xp/E.max*100)}%"></i></span><span class="pf">${E.xp}/${E.max} EXP</span>`;
  STEPS.forEach(s=>{$('#t-'+s.id).classList.toggle('done',done(s));$('#'+s.id).classList.toggle('ok',done(s));});drawMap();};
 
 let tt;const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),1600);};
@@ -1155,7 +1242,7 @@ ${opt('ecd','請依學習目標，為每個目標設計能觀察到的遊戲行�
 `;
  return o;};
 const updMaster=()=>{const t=$('#mpText');if(!t)return;t.value=masterPrompt();const m=mpMissing();$('#mpStat').textContent=`${t.value.length.toLocaleString()} 字・`+(m.length?`還有 ${m.length} 項必填未完成（提示詞中標為【待填】）`:'必填項目都已完成，可直接交給 AI');$('#mpMiss').innerHTML=m.length?'尚未填寫（點一下前往）：'+m.map(([k,sid,l])=>`<a href="#${sid}">${esc(l)}</a>`).join(''):'';};
-const DEVNOTE='國立清華大學數理教育研究所 吳智鴻教授開發｜AI 教育遊戲開發任務地圖 v4.3｜Copyright (c) 2026~  National Tsing Hua University, Professor Chih-Hung Wu';
+const DEVNOTE='國立清華大學數理教育研究所 吳智鴻教授開發｜AI 教育遊戲開發任務地圖 v4.4｜Copyright (c) 2026~  National Tsing Hua University, Professor Chih-Hung Wu';
 const selRefs=()=>[...new Set(INST.filter(i=>state.sv.includes(i.id)).flatMap(refsOf))].sort();
 const stamp=()=>{const d=new Date();const z=n=>String(n).padStart(2,'0');return `${d.getFullYear()}${z(d.getMonth()+1)}${z(d.getDate())}`;};
 const fileBase=()=>'AI教育遊戲規劃'+(state.f.unit?'_'+state.f.unit.replace(/[\\/:*?"<>|\s]+/g,''):'')+'_'+stamp();
@@ -1169,7 +1256,7 @@ const printHTML=()=>{const d=new Date();let h=`<h1>AI 教育遊戲開發規劃�
   if(s.id==='s6')rows.unshift(['主風格',state.f.style]);
   if(s.id==='s8')rows.unshift(['發布平台',state.f.platform]);
   if(rows.length)h+=`<table>${rows.map(([l,v])=>`<tr><th>${esc(l)}</th><td${v?'':' class="blank"'}>${ph(v)}</td></tr>`).join('')}</table>`;
-  h+=`<h3>檢核</h3><ul style="list-style:none;padding-left:0">${s.checks.map((c,j)=>`<li>${state.c[s.id+'-'+j]?'☑':'☐'} ${esc(c)}</li>`).join('')}</ul></section>`;});
+  h+=`<h3>檢核：是否已考慮這些因素？</h3><ul style="list-style:none;padding-left:0">${s.checks.map((c,j)=>`<li>${state.c[s.id+'-'+j]?'☑':'☐'} ${esc(c)}</li>`).join('')}</ul></section>`;});
  const sel=INST.filter(i=>state.sv.includes(i.id));
  if(sel.length){h+=`<section><h2>問卷題目（Likert 5 點：1 非常不同意 ～ 5 非常同意）</h2>`;sel.forEach(I=>{h+=`<h3>${esc(I.name)}</h3><table>${I.items.map((r,k)=>`<tr><th>${k+1}. ${esc(r[0])}</th><td>${esc(r[1])}<br><span style="color:#555">${esc(r[2])}</span></td></tr>`).join('')}</table>`});
   h+=`<h2>參考文獻（APA 7）</h2>${selRefs().map(r=>`<p class="ref">${esc(r)}</p>`).join('')}</section>`;}
@@ -1181,7 +1268,7 @@ const doPrint=(m='mp')=>{printMode=m;$('#printView').innerHTML=pv();try{window.p
 addEventListener('beforeprint',()=>{if(printDoc!==null)return;$('#printView').innerHTML=pv();});
 
 document.addEventListener('input',e=>{const k=e.target.dataset.k;if(k){state.f[k]=e.target.value;save();renderPrompts();if(OPTS[k])syncChips();}});
-document.addEventListener('change',e=>{const t=e.target;if(t.dataset.c){state.c[t.dataset.c]=t.checked;save();progress();}if(t.name==='storage'||t.name==='platform'){state.f[t.name]=t.value;save();renderPrompts();}});
+document.addEventListener('change',e=>{const t=e.target;if(t.dataset.c){const sid0=t.dataset.c.split('-')[0],st0=STEPS.find(x=>x.id===sid0),was=st0&&done(st0);state.c[t.dataset.c]=t.checked;save();progress();if(st0&&!was&&done(st0))celebrate(st0,STEPS.indexOf(st0));const sid=t.dataset.c.split('-')[0],st=STEPS.find(x=>x.id===sid),el=$('#ckn-'+sid);if(el&&st)el.textContent=st.checks.filter((c,j)=>state.c[sid+'-'+j]).length;}if(t.name==='storage'||t.name==='platform'){state.f[t.name]=t.value;save();renderPrompts();}});
 document.addEventListener('click',e=>{const b=e.target.closest('button,[data-go]');if(!b)return;const d=b.dataset;
  if(d.ok){toggleOpt(d.ok,d.ov);}
  else if(d.pal!==undefined){const p=$('#palBox')._P[+d.pal];state.f.palette=palStr(p);const el=$('#f-palette');if(el)el.value=state.f.palette;save();renderPrompts();renderPal();}
@@ -1236,6 +1323,10 @@ else{renderWsGen();renderAnalysisPage();if(!localStorage.getItem('aiEduTour')&&!
   else if(b.id==='wsQR'){if(!wsCfg.s.length){toast('請至少選一個任務');return;}showQR();}
   else if(b.id==='loadEx'){if(b.dataset.armed){loadExample();}else{b.dataset.armed='1';b.textContent='會覆蓋目前內容，再按一次確認';setTimeout(()=>{delete b.dataset.armed;b.textContent='載入理財範例'},3000);}}
   else if(b.id==='tourBtn'){showTour();}
+  else if(b.id==='randGo'||b.id==='randAgain'){const tp=$('#randTopic');if(!tp.value.trim())tp.value=tp.dataset.def;RS=randState(tp.value,$('#randGrade').value);renderRand();$('#randAgain').hidden=false;}
+  else if(b.id==='randCopy'){RS&&copy(masterPrompt(RS));}
+  else if(b.id==='randTxt'){RS&&dl('隨機遊戲_'+RS.f.unit.replace(/[\\/:*?"<>|\s]+/g,'')+'_'+stamp()+'.txt',masterPrompt(RS),'text/plain;charset=utf-8');}
+  else if(b.id==='randApply'){if(!RS)return;if(Object.keys(state.f).length&&!b.dataset.armed){b.dataset.armed='1';b.textContent='會覆蓋 10 關的內容，再按一次確認';setTimeout(()=>{delete b.dataset.armed;b.textContent='套用到 10 個關卡再修改'},3000);return;}state={f:{...RS.f},c:{},sv:[...RS.sv]};save();location.hash='#s1';location.reload();}
   else if(b.id==='anRun'){runAnalysis($('#anText').value);}
   else if(b.id==='anDemo'){$('#anText').value=demoCSV();runAnalysis($('#anText').value);}
   else if(b.id==='anClear'){$('#anText').value='';$('#anOut').innerHTML='';lastR=null;}
