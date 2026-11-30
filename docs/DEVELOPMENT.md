@@ -4,7 +4,8 @@
 
 - 網站：https://profchwu.github.io/AIgameplan/
 - 課程教材：https://profchwu.github.io/AIgameplan/course.html
-- 原始碼：網站本體只有一個檔案 `index.html`（HTML＋CSS＋JavaScript，約 60 KB，不需要建置工具）
+- 原始碼：網站本體只有一個檔案 `index.html`（HTML＋CSS＋JavaScript，約 120 KB，不需要建置工具）
+- 範例遊戲：`examples/finance/`；課程圖片與影片：`course/img/`、`course/video/`
 - 對應的提示詞原文：[PROMPTS.md](PROMPTS.md)
 - 交給 ChatGPT 優化的提示詞：[CHATGPT-OPTIMIZE.md](CHATGPT-OPTIMIZE.md)
 
@@ -27,6 +28,9 @@
 | 13 | 檢查可優化之處 | 用桌機與手機寬度逐頁檢測，列出 13 項建議 | 優化清單 |
 | 14 | 列印另存、下載檔案、遊戲類型先分大類、上傳開發紀錄 | 新增 A4 列印版面、下載 .md／.json、匯入備份；遊戲類型改為「8 大類 → 細類 → 類型」三層；新增 docs/ 三份文件 | 網站 v4（本版） |
 | 15–16 | 把開發過程做成上課用的教材，PPT 樣式、每頁圖文並呈、網頁形式 | 做成 16:9 網頁簡報：每頁一張自繪插圖（SVG）＋重點文字，支援方向鍵／滑動換頁、全螢幕、總覽、列印成 PDF；內容涵蓋四階段的提示詞原文、提示詞技巧、查證與倫理、課堂活動與評量規準 | course.html |
+| 17–19 | README 加作者與版權；文獻補 DOI；course.html 404 | 上傳簡報、逐筆查證 DOI 並標示無 DOI 的書籍 | v4.0 |
+| 20–21 | 匯出列印應是能直接給 AI 的提示詞；頁首頁尾加開發者、日期、版本 | 新增 `masterPrompt()` 把十關整合成一則完整開發提示詞（交付要求、教學設定、玩法、前後測與後台、問卷題目、風格、素材、發布、驗收清單），匯出頁可預覽、複製、下載 .txt、列印；未填的必填項標示【待填】並可點回該關；頁首頁尾加入開發者、版本與日期 | v4.1 |
+| 22–27 | 選項改勾選、Tab 帶入預設值；一鍵產生課堂學習單（一頁、分組、Word／PDF）；92 種遊戲類型動態示意圖；課程教材改版，加入小學生理財遊戲範例、實際截圖與教學影片；教材加作者資訊 | 新增共用選項表 `OPTS`（主網站 chips 與學習單共用）與預設值 `DEF`；新增 `#ws` 學習單產生器與 `?ws=` 學生線上填寫頁；新增 `gIcon()` 92 個 SMIL 動畫 SVG；製作 examples/finance 範例遊戲；用無頭 Chrome 截圖、ffmpeg 合成 3 分鐘教學影片；course.html 重寫為 35 頁 | v4.2 |
 
 ## 2. 重要設計決定
 

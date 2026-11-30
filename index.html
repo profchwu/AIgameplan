@@ -79,6 +79,53 @@ button.pri,.btn.pri{background:var(--coral);border-color:var(--coral);color:#fff
 .super.has{border-color:var(--c);box-shadow:inset 0 0 0 1px var(--c)}
 .crumb{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:8px 0}
 .crumb b{font-size:17px}
+.optchips{margin:6px 0 2px}.optchips button{min-height:34px;padding:4px 10px;font-size:13.5px}
+.optnote{font-size:12.5px;color:var(--muted);align-self:center}
+div.f{display:flex;flex-direction:column;gap:4px;font-weight:700;font-size:15px}div.f.wide{grid-column:1/-1}
+#ws,#wsfill{display:none}#ws.cur{display:block}
+body.wsmode header,body.wsmode nav,body.wsmode main,body.wsmode #finish,body.wsmode #ws{display:none!important}
+body.wsmode #wsfill{display:block}
+.opt.mini{padding:8px 12px;align-items:center}.opt.mini select{font:inherit;padding:4px}
+.paper{background:#fff;color:#000;border:1px solid var(--line);border-radius:12px;padding:28px 32px;max-height:640px;overflow:auto;box-shadow:0 4px 14px rgba(0,0,0,.08)}
+.paper h1{font-size:22px;margin:0 0 4px}.paper h2{font-size:17px;margin:18px 0 6px;padding-bottom:3px;border-bottom:2px solid #000}
+.paper table{width:100%;border-collapse:collapse;margin:4px 0 10px}.paper th,.paper td{border:1px solid #888;padding:5px 8px;text-align:left;vertical-align:top;font-size:14px}.paper th{background:#f0f0f0}
+.paper .meta,.paper .lead{font-size:13px;color:#444;margin:0 0 6px}.paper .q{font-weight:700;margin:10px 0 2px}.paper .q2{margin:2px 0 6px}
+.paper .tag,.paper .hint{font-weight:400;font-size:12px;color:#666;margin-left:6px}.paper .ops{margin:2px 0 6px;line-height:1.9;font-size:14px}
+.paper .ln{border-bottom:1px solid #aaa;margin:0;height:24px}.paper .av{background:#f6f6f6;border-left:3px solid #999;padding:4px 8px;margin:2px 0 8px}
+.paper pre.mpp{white-space:pre-wrap;font:13px/1.6 inherit;border:1px solid #999;padding:8px}.paper .pfoot{margin-top:18px;font-size:12px;color:#555;border-top:1px solid #aaa;padding-top:4px}
+.wshead{padding:18px 0 6px}.wshead h1{font-size:26px;margin:4px 0}.wshead .meta{color:var(--muted);font-size:14px}
+.wcard{margin:14px 0;padding:18px;border:1.5px solid var(--line);border-radius:16px;background:var(--panel)}
+.wcard h2{font-size:20px;margin:0 0 6px;display:flex;align-items:center;gap:10px}.wcard h2 .num{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--coral,#e8473b);color:#fff;font-size:16px}
+.wcard .lead{font-size:14px;color:var(--muted);margin:0 0 10px}
+.wq{border:0;margin:12px 0 0;padding:0}.wq legend,.wq.f{font-weight:700;font-size:15px;margin-bottom:6px;padding:0}
+.wq .tag{font-weight:400;font-size:12px;color:var(--muted);margin-left:8px}
+.wopts{display:flex;flex-wrap:wrap;gap:6px}.wo{display:inline-flex;gap:6px;align-items:flex-start;padding:7px 11px;border:1.5px solid var(--line);border-radius:10px;cursor:pointer;background:var(--bg);font-size:14px;min-height:40px;box-sizing:border-box}
+.wo input{accent-color:var(--coral,#e8473b);width:18px;height:18px;margin:2px 0 0;flex:none}.wo small{display:block;font-size:12px;color:var(--muted)}
+.wo:has(input:checked){border-color:var(--coral,#e8473b);background:color-mix(in srgb,var(--coral,#e8473b) 10%,var(--bg))}
+.wo.oth{align-items:center}.wo.oth input{width:150px;height:auto;padding:4px 6px;font:inherit;border:1px solid var(--line);border-radius:6px;accent-color:auto}
+.wq select,.wq input[type=text],.wq textarea,.wmem input,.wmem select,#wsfill .grid input{width:100%;box-sizing:border-box;font:inherit;padding:8px 10px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:inherit}
+.wq textarea{min-height:80px}.wcat{margin:6px 0}.wcat b{display:block;font-size:13px;margin:6px 0 4px}
+.wtab{width:100%;border-collapse:collapse}.wtab th,.wtab td{border:1px solid var(--line);padding:6px;text-align:left}
+#wsMP{width:100%;min-height:320px;margin-top:10px;font:13px/1.6 ui-monospace,Menlo,Consolas,monospace;padding:12px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:inherit;box-sizing:border-box}
+#wsMiss span{display:inline-block;margin:2px 4px;padding:1px 8px;border-radius:999px;background:#fff3c4;color:#5c4400}
+.linkbtn{background:none;border:0;color:var(--coral,#e8473b);text-decoration:underline;cursor:pointer;font:inherit;padding:0 4px;min-height:0}
+nav a.wstab{margin-left:auto;font-weight:700}
+.wsintro{margin:8px 0 0;font-size:14px;color:var(--muted)}
+.wdet{margin-top:10px;border-top:1px dashed var(--line);padding-top:8px}.wdet summary{cursor:pointer;font-weight:700;font-size:14px;color:var(--coral,#e8473b)}
+.paper .onepage h1{font-size:20px}.paper .meta{font-size:13px;margin:0 0 4px}.paper table.one td.ck{line-height:1.8}.paper table.one td.idea{height:52px}.paper table.res td{height:40px}.paper .pb{border-top:2px dashed #aaa;margin:16px 0}
+.gicon{display:block;width:100%;height:auto;max-height:76px;margin:-2px 0 6px;border-radius:8px}
+@media (prefers-reduced-motion:reduce){.gicon *{animation:none!important}}
+.fillbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin:10px 0;padding:8px 12px;border:1.5px dashed var(--line);border-radius:12px;font-size:13.5px;color:var(--muted)}
+.fillbar button{min-height:36px;padding:4px 12px;font-size:14px}kbd{display:inline-block;padding:0 6px;border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;font:12px ui-monospace,monospace;background:var(--bg)}
+.devline{margin:2px 0 6px;font-size:13px;font-weight:700;opacity:.85}
+.devline span{margin-left:10px;padding:1px 8px;border-radius:999px;background:rgba(0,0,0,.08);font-weight:600}
+.mp{margin-top:14px;padding:16px;border:2px solid currentColor;border-radius:16px;background:var(--panel)}
+.mphead{display:flex;flex-wrap:wrap;gap:10px;align-items:baseline;justify-content:space-between;margin-bottom:8px}
+.mphead b{font-size:17px}.mphead span{font-size:13px;color:var(--muted)}
+.mpmiss{font-size:13px;margin-bottom:8px}.mpmiss:empty{display:none}
+.mpmiss a{display:inline-block;margin:2px 4px 2px 0;padding:2px 8px;border-radius:999px;background:#fff3c4;color:#5c4400;text-decoration:none}
+#mpText{width:100%;min-height:340px;resize:vertical;font:13px/1.6 ui-monospace,Menlo,Consolas,monospace;padding:12px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:inherit;box-sizing:border-box}
+.mpbtns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .tools{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;margin-top:14px}
 .tool{display:flex;flex-direction:column;gap:6px;padding:14px;border:1.5px solid var(--line);border-radius:14px;background:var(--panel)}
 .tool b{font-size:16px}
@@ -90,7 +137,7 @@ label.btnlike input{position:absolute;width:1px;height:1px;opacity:0}
 @media print{
  @page{size:A4;margin:14mm 14mm 16mm}
  body{background:#fff;color:#000;font-size:11pt}
- header,nav,main,#finish,footer,.toast{display:none!important}
+ header,nav,main,#finish,#ws,#wsfill,footer,.toast{display:none!important}
  #printView{display:block}
  #printView h1{font-size:20pt;margin:0 0 2mm}
  #printView .pmeta{font-size:9.5pt;color:#444;margin:0 0 6mm}
@@ -100,6 +147,16 @@ label.btnlike input{position:absolute;width:1px;height:1px;opacity:0}
  #printView th,#printView td{border:0.6pt solid #888;padding:1.5mm 2mm;vertical-align:top;text-align:left}
  #printView th{width:32%;background:#f2f2f2;color:#000;font-weight:700}
  #printView td.blank{height:9mm}
+ #printView .wsdocp h1{font-size:15pt;margin:0 0 1mm}#printView .wsdocp .meta{font-size:9pt;margin:0 0 1mm}
+ #printView .wsdocp table.one{font-size:9pt;margin:1.5mm 0}#printView .wsdocp table.one th,#printView .wsdocp table.one td{padding:1.2mm 1.8mm;font-size:9pt}
+ #printView .wsdocp table.one td.ck{line-height:1.6}#printView .wsdocp table.one td.idea{height:15mm}#printView .wsdocp table.res td{height:11mm}#printView .wsdocp .pb{break-before:page}
+ #printView .wsdocp .onepage{max-height:267mm;overflow:hidden}
+ #printView .wsdocp .q{font-weight:700;margin:3mm 0 0.5mm}#printView .wsdocp .ops{margin:0.5mm 0 1.5mm;line-height:1.75;font-size:10pt}
+ #printView .wsdocp .ln{border-bottom:0.6pt solid #999;height:7mm;margin:0}#printView .wsdocp .lead,#printView .wsdocp .meta{font-size:9pt;color:#444;margin:0 0 2mm}
+ #printView .wsdocp .tag,#printView .wsdocp .hint{font-weight:400;font-size:8.5pt;color:#555;margin-left:2mm}#printView .wsdocp .av{background:#f4f4f4;border-left:1.5pt solid #999;padding:1mm 2mm;margin:0.5mm 0 2mm}
+ #printView .wsdocp th{width:auto}#printView .wsdocp .pfoot+.pfoot{display:none}
+ #printView pre.mpp{white-space:pre-wrap;word-break:break-word;font:9.5pt/1.55 'Noto Sans TC',sans-serif;margin:0}
+ #printView .pfoot{margin-top:8mm;padding-top:2mm;border-top:0.6pt solid #888;font-size:8.5pt;color:#444}
  #printView ul{margin:1mm 0;padding-left:5mm}
  #printView li{margin:0.6mm 0;break-inside:avoid}
  #printView .ref{font-size:9pt;padding-left:5mm;text-indent:-5mm;margin:0.8mm 0}
@@ -179,6 +236,7 @@ footer a{color:var(--teal)}
 <header class="band">
  <div class="wrap">
   <h1>AI 教育遊戲開發任務地圖</h1>
+  <p class="devline">國立清華大學數理教育研究所 吳智鴻教授開發<span>版本 v4.2</span><span>更新 2026-11-30</span></p>
   <p class="sub">十個關卡帶你從選單元走到上線與成效分析，一關一頁。勾完一關的檢核項目就算過關；你填的資料會自動帶進每一關的 AI 提示詞。</p>
   <div class="hud"><span class="big" id="pct">0%</span><span id="cleared">已過 0 / 10 關</span><span id="saveNote"></span></div>
   <div class="fig" id="map"><svg id="mapSvg" role="img" aria-label="十個關卡的進度地圖"></svg></div>
@@ -188,22 +246,39 @@ footer a{color:var(--teal)}
 <main id="steps"></main>
 <section class="band" id="finish">
  <div class="wrap">
-  <h2>匯出、列印與備份</h2>
-  <p class="lead">把填寫內容、選擇與勾選狀態列印成學習單、下載成檔案，或備份到另一台裝置。沒填的欄位列印時會留空白線，可直接當紙本學習單使用。</p>
+  <h2>匯出：給 AI 的完整開發提示詞</h2>
+  <p class="lead">十個關卡的內容已整合成<b>一則完整提示詞</b>。整份複製，貼到 Claude、ChatGPT 或 Gemini，AI 就會依你的規劃直接做出遊戲。下載與列印的也是這份提示詞。</p>
+  <div class="mp">
+   <div class="mphead"><b>完整開發提示詞</b><span id="mpStat"></span></div>
+   <div id="mpMiss" class="mpmiss"></div>
+   <textarea id="mpText" readonly aria-label="完整開發提示詞"></textarea>
+   <div class="mpbtns"><button class="pri" id="mpCopy">複製提示詞</button><button id="mpTxt">下載 .txt</button><button id="printBtn">列印／另存 PDF</button></div>
+  </div>
+  <h3 style="margin-top:22px">其他匯出與備份</h3>
   <div class="tools">
-   <div class="tool"><b>列印／另存 PDF</b><span>A4 版面，含十個關卡、已選量表題目與 APA 文獻。在列印視窗選「另存為 PDF」即可存檔。</span><button class="pri" id="printBtn">列印／另存 PDF</button></div>
-   <div class="tool"><b>下載規劃檔（Markdown）</b><span>.md 文字檔，可貼進 Word、Google 文件、Notion 或交給 ChatGPT／Claude 繼續優化。</span><button id="dlMd">下載 .md 檔</button></div>
+   <div class="tool"><b>一鍵產生課堂學習單</b><span>上課用：個人或分組、線上填寫或下載 Word／PDF，學生完成後自動產生 AI 提示詞。</span><a class="btn pri" href="#ws">前往設定</a></div>
+   <div class="tool"><b>列印規劃學習單</b><span>A4 學習單版面（表格＋檢核清單），沒填的欄位留空白，可當紙本作業。</span><button id="printWs">列印學習單</button></div>
+   <div class="tool"><b>下載規劃檔（Markdown）</b><span>.md 文字檔：開頭是完整開發提示詞，後面附十關填寫內容與檢核狀態。</span><button id="dlMd">下載 .md 檔</button></div>
    <div class="tool"><b>下載備份檔（JSON）</b><span>保存全部填寫進度。換電腦或交作業時，對方用「匯入備份」就能完整還原。</span><button id="dlJson">下載備份檔</button></div>
    <div class="tool"><b>匯入備份</b><span>選擇之前下載的 .json 備份檔，會取代這台裝置目前的內容。</span><label class="btnlike" for="importFile">選擇備份檔<input type="file" id="importFile" accept=".json,application/json"></label></div>
-   <div class="tool"><b>複製完整規劃</b><span>整份規劃複製到剪貼簿，直接貼上使用。</span><button id="copyAll">複製文字</button></div>
+   <div class="tool"><b>複製學習單內容</b><span>十關填寫內容與檢核狀態（不含提示詞）複製到剪貼簿。</span><button id="copyAll">複製文字</button></div>
    <div class="tool"><b>清除重來</b><span>清空這台裝置上的所有內容。建議先下載備份。</span><button id="reset">清除重來</button></div>
   </div>
  </div>
 </section>
+<section class="band" id="ws">
+ <div class="wrap">
+  <h2>一鍵產生課堂學習單</h2>
+  <p class="lead">設定好本次上課的學習單，學生可以<b>個人或分組</b>依十個任務逐步勾選、填寫，最後產生「給 AI 的完整開發提示詞」。學習單可以線上填寫，也可以下載成 Word 或列印成 PDF。</p>
+  <div id="wsGen"></div>
+ </div>
+</section>
+<section id="wsfill"></section>
 <footer class="band">
  <div class="wrap">
   <p>填寫內容只存在你這台裝置的瀏覽器中；換裝置請到「匯出／列印」頁下載備份檔。　<a href="course.html">課程教材：這個網站是怎麼用 AI 做出來的</a>　<a href="https://github.com/profchwu/AIgameplan">GitHub 原始碼與開發紀錄</a></p>
-  <p>© 2026 吳智鴻．國立清華大學數理教育研究所．版權所有。教學使用請註明出處。</p>
+  <p><b>國立清華大學數理教育研究所 吳智鴻教授開發</b>　版本 v4.2　開發日期 2026-11-22　最後更新 2026-11-30</p>
+  <p>Copyright (c) 2026~  National Tsing Hua University, Professor Chih-Hung Wu. All rights reserved. 教學使用請註明出處。</p>
  </div>
 </footer>
 <div id="printView" aria-hidden="true"></div>
@@ -322,7 +397,279 @@ const STEPS=[
  checks:['已完成前後測比較','已根據錯題規劃補救教學','已收集學生意見，列入下一版改進'],
  prompts:[['分析後台資料',()=>`附件是學生玩教育遊戲的後台資料（欄位：座號、前測分數、後測分數、錯題題號、遊玩時間），以及問卷結果（${svNames()}）。\n請幫我分析：\n1. 全班前後測平均分、進步幅度與統計檢定結果（附效果量）\n2. 錯誤率最高的 3 題及可能迷思\n3. 需要個別補救的學生座號\n4. 問卷各構面平均與信度（Cronbach's α）\n5. 下一堂課的補強方式（2–3 個具體活動）\n請用表格呈現。`]]}];
 
-const fieldHTML=s=>s.fields?`<div class="grid">${s.fields.map(([k,l,h,w])=>{const tag=w?`<textarea id="f-${k}" data-k="${k}" placeholder="${esc(h)}">${esc(state.f[k])}</textarea>`:`<input type="text" id="f-${k}" data-k="${k}" placeholder="${esc(h)}" value="${esc(state.f[k])}">`;return `<label class="f${w?' wide':''}" for="f-${k}">${l}${tag}</label>`}).join('')}</div>`:'';
+/* ===== 共用選項（主網站勾選 chips 與課堂學習單共用）===== */
+const OPTS={
+ subject:[0,['國語文','英語文','數學','自然科學','社會','藝術','健康與體育','綜合活動','科技（資訊）','本土語文']],
+ grade:[0,['幼兒園','國小低年級','國小中年級','國小高年級','國中','高中職','大學','教師研習']],
+ time:[0,['3–5 分鐘','5–10 分鐘','10–15 分鐘','15–20 分鐘']],
+ context:[1,['課前預習','引起動機','課中練習','分組競賽','課後複習','評量診斷']],
+ device:[1,['平板','Chromebook／筆電','手機','電腦教室桌機','互動白板']],
+ control:[1,['點選','拖曳','鍵盤方向鍵','觸控滑動','語音輸入','拍照／掃描']],
+ levels:[0,['1 關','3 關（辨認 → 分類 → 應用）','5 關（逐步加難）','無限關卡（難度遞增）']],
+ score:[1,['答對加分','連擊加分','限時加分','答錯扣分','星等評分','排行榜']],
+ limit:[1,['不限時','倒數計時','生命值','步數限制','提示次數限制']],
+ right:[1,['音效','動畫','稱讚語','加分特效','自動進下一題']],
+ wrong:[1,['給提示','顯示解析','再試一次','扣生命值','收進錯題本']],
+ reward:[1,['徽章','星等','解鎖角色','解鎖關卡','完成證書']],
+ ending:[1,['總分','錯題回顧','星等','排行榜','再玩一次','顯示學習建議']],
+ preN:[0,['5','10','15','20']],
+ postN:[0,['5','10','15','20']],
+ qtype:[1,['選擇題','是非題','配對題','排序題','填充題','簡答題']],
+ bank:[1,['課本習作','自編題目','AI 生成後人工核對','歷屆考題']],
+ font:[0,['思源黑體 Noto Sans TC','jf open 粉圓','源樣明體','其他免費商用字型']],
+ ratio:[0,['橫向 16:9','直向 9:16','正方形 1:1','自適應']],
+ ui:[1,['開始按鈕','分數列','計時器','生命值','對話框','進度條','過關畫面','音量設定']],
+ tCode:[1,['Claude','ChatGPT Canvas','Gemini Canvas','GitHub Copilot','Cursor']],
+ tImg:[1,['ChatGPT 圖像','Gemini','Adobe Firefly','Midjourney','Canva AI']],
+ tSound:[1,['Suno','ElevenLabs Sound Effects','Udio']],
+ tVoice:[1,['ElevenLabs','Google TTS','Azure TTS']]
+};
+const DEF={subject:'自然科學',grade:'國小五年級，28 人',unit:'植物的構造與功能',time:'5–10 分鐘',goals:'學生能說出根、莖、葉的主要功能。\n學生能依特徵將植物器官正確分類。',prior:'已認識常見植物；常把地下莖誤認為根，以為葉子只負責呼吸。',context:'課中練習',device:'平板',
+ story:'幫助小種子長成大樹',role:'玩家是小園丁，每答對一題，種子就長大一點',control:'點選、拖曳',levels:'3 關（辨認 → 分類 → 應用）',score:'答對加分、連擊加分',limit:'生命值',right:'音效、動畫、稱讚語',wrong:'給提示、顯示解析',reward:'星等、徽章',ending:'總分、錯題回顧、再玩一次',
+ preN:'10',postN:'10',qtype:'選擇題、是非題',bank:'課本習作、AI 生成後人工核對',
+ keywords:'flat vector illustration, clean shapes',palette:'#4CAF50、#FFF8E1、#FF7043',font:'思源黑體 Noto Sans TC',hero:'戴草帽的小園丁，個性樂觀，口頭禪「一起長大吧！」',ratio:'橫向 16:9',ui:'開始按鈕、分數列、對話框、過關畫面',
+ tCode:'Claude',tImg:'ChatGPT 圖像',tSound:'Suno',tVoice:'ElevenLabs',url:'https://你的帳號.github.io/遊戲名稱/',
+ bug1:'平板上拖曳沒有反應',bug2:'第 2 關太難，多數學生卡關',bug3:'答錯音效太大聲',
+ r1:'很快產生可以玩的原型、題目與素材',r2:'題目答案與解析要逐題核對；圖片風格要統一',r3:'加入排行榜與錯題本',why:'這個類型能讓學生反覆練習，符合學習目標的層次'};
+const defPh=k=>DEF[k]?`按 Tab 帶入：${DEF[k].split('\n')[0]}`:'';
+const tabFill=e=>{if(e.key!=='Tab'||e.shiftKey)return;const el=e.target;const k=el.dataset.k||el.dataset.wtxt;if(!k||!DEF[k]||el.tagName==='SELECT'||String(el.value).trim())return;
+ el.value=DEF[k];el.dispatchEvent(new Event('input',{bubbles:true}));};
+document.addEventListener('keydown',tabFill);
+const SEP='、';
+const splitV=v=>String(v||'').split(/[、,，]\s*/).map(x=>x.trim()).filter(Boolean);
+const chipsHTML=k=>{const o=OPTS[k];if(!o)return '';const cur=splitV(state.f[k]);return `<div class="chips optchips" role="group" aria-label="${o[0]?'可複選':'單選'}">${o[1].map(v=>`<button type="button" data-ok="${k}" data-ov="${esc(v)}" aria-pressed="${cur.includes(v)}">${o[0]?'☐ ':''}${esc(v)}</button>`).join('')}<small class="optnote">${o[0]?'可複選，也可在上方輸入其他':'單選，也可在上方輸入其他'}</small></div>`;};
+const toggleOpt=(k,v)=>{const o=OPTS[k];let cur=splitV(state.f[k]);if(o[0])cur=cur.includes(v)?cur.filter(x=>x!==v):[...cur,v];else{const others=cur.filter(x=>!o[1].includes(x));cur=cur.includes(v)?others:[v,...others];}
+ state.f[k]=cur.join(SEP);const el=$('#f-'+k);if(el)el.value=state.f[k];save();renderPrompts();
+ document.querySelectorAll(`[data-ok="${k}"]`).forEach(b=>{const on=splitV(state.f[k]).includes(b.dataset.ov);b.setAttribute('aria-pressed',on);b.textContent=(o[0]?(on?'☑ ':'☐ '):'')+b.dataset.ov;});};
+const syncChips=()=>document.querySelectorAll('[data-ok]').forEach(b=>{const k=b.dataset.ok,o=OPTS[k];const on=splitV(state.f[k]).includes(b.dataset.ov);b.setAttribute('aria-pressed',on);b.textContent=(o[0]?(on?'☑ ':'☐ '):'')+b.dataset.ov;});
+
+/* ===== 課堂學習單 ===== */
+const b64e=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+const b64d=s=>JSON.parse(decodeURIComponent(escape(atob(s.replace(/-/g,'+').replace(/_/g,'/')))));
+const hashStr=s=>{let h=0;for(const ch of s)h=(h*31+ch.codePointAt(0))%1000000007;return h.toString(36);};
+const ROLES=['組長','紀錄','提示詞設計','美術素材','測試除錯','報告'];
+const LOCKK=[['subject','學科'],['grade','年級'],['unit','單元'],['goals','學習目標']];
+const todayStr=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;};
+let wsCfg={t:'AI 教育遊戲開發學習單',tc:'',d:todayStr(),m:'g',n:4,s:STEPS.map(s=>s.id),lock:null,v:1};
+try{const r=localStorage.getItem('aiEduWSCfg');if(r)wsCfg=Object.assign(wsCfg,JSON.parse(r),{d:todayStr()});}catch(e){}
+const saveCfg=()=>{try{localStorage.setItem('aiEduWSCfg',JSON.stringify(wsCfg));}catch(e){}};
+/* 學習單題目：每關的題目清單 [key, 題目, 型態]  型態：opt（OPTS 選項）、text、area、game、style、store、plat、survey */
+const wsItems=s=>{const L=[];
+ if(s.id==='s2')L.push(['gametype','遊戲類型','game'],['why','選擇這個類型的理由（對應哪個學習目標？）','area']);
+ if(s.id==='s4')L.push(['storage','後台儲存方式（單選）','store']);
+ if(s.id==='s5')L.push(['sv','要使用的問卷量表（可複選）','survey']);
+ if(s.id==='s6')L.push(['style','主視覺風格','style']);
+ if(s.id==='s8')L.push(['platform','發布平台（單選）','plat']);
+ (s.fields||[]).forEach(([k,l,h,w])=>{if(k==='keywords')return;L.push([k,l,OPTS[k]?'opt':(w?'area':'text'),h]);});
+ return L;};
+const wsF=W=>{const f={};STEPS.forEach(s=>wsItems(s).forEach(([k,,t])=>{if(t==='survey')return;const sel=(W.sel&&W.sel[k])||[];const oth=((W.oth&&W.oth[k])||'').trim();const txt=((W.txt&&W.txt[k])||'').trim();
+  f[k]=t==='opt'||t==='store'||t==='plat'?[...sel,...(oth?[oth]:[])].join(SEP):txt;}));
+ if(wsCfg.lock)Object.assign(f,Object.fromEntries(Object.entries(wsCfg.lock).filter(([,v])=>v)));
+ const st=STYLES.find(x=>x[1]===f.style);if(st)f.keywords=st[2];return f;};
+const wsState=W=>({f:wsF(W),sv:W.sv||[]});
+/* 產生學習單文件 HTML（空白或含作答），Word 與列印共用 */
+const WSC={s1:['學科與年級','單元','1–3 個學習目標','先備知識／迷思','使用情境與設備'],s2:['遊戲大類','具體類型','符合目標層次','製作難度可行'],s3:['故事與角色','操作方式','關卡與難度','計分與限制','對錯回饋','獎勵與結束畫面'],
+ s4:['前後測題數與題型','題目對應目標','題庫來源與核對','成績儲存方式'],s5:['想測什麼（動機、可用性…）','選定量表','施測時間'],s6:['主風格','色票與字型','主角設定','畫面比例'],
+ s7:['程式工具','圖片','音效／音樂','語音','授權與提示詞紀錄'],s8:['發布平台','網址','學生如何進入'],s9:['找 3–5 人試玩','記錄問題','交給 AI 修正'],s10:['反應（喜歡嗎）','學習（前後測）','行為（會運用嗎）','反思與改進']};
+const wsDecide=(s,f)=>wsItems(s).map(([k,l,t])=>t==='survey'?'':(f[k]||'').trim()?`${l.replace(/（.*?）/g,'')}：${f[k].split('\n')[0]}`:'').filter(Boolean);
+const wsDoc=(cfg,W)=>{const f=W?wsF(W):{};const box=on=>on?'☑':'☐';const M=(W&&W.meta)||{};const mem=M.mem||[];
+ const who=cfg.m==='g'?`組別：${esc(M.grp||'＿＿')}　組員：${Array.from({length:cfg.n},(_,i)=>{const m=mem[i]||{};return m.name?`${esc(m.no||'')} ${esc(m.name)}${m.role?`（${esc(m.role)}）`:''}`:'＿＿＿＿＿';}).join('、')}`
+  :`座號：${esc((mem[0]||{}).no||'＿＿')}　姓名：${esc((mem[0]||{}).name||'＿＿＿＿＿＿')}`;
+ const tasks=STEPS.filter(s=>cfg.s.includes(s.id));
+ let h=`<div class="onepage"><h1>${esc(cfg.t||'AI 教育遊戲開發學習單')}</h1><p class="meta">授課教師：${esc(cfg.tc||'＿＿＿＿＿＿')}　日期：${esc(cfg.d||'')}　${cfg.m==='g'?`分組（每組 ${cfg.n} 人）`:'個人'}</p><p class="meta who">${who}</p>`;
+ if(cfg.lock)h+=`<p class="meta lockline"><b>本次指定</b>　${LOCKK.filter(([k])=>cfg.lock[k]).map(([k,l])=>`${l}：${esc(cfg.lock[k].split('\n')[0])}`).join('｜')}</p>`;
+ h+=`<p class="meta">先討論，再勾選：每個方框都代表「我們已經想過、也有共識」。右欄寫下構想或決定。</p><table class="one"><thead><tr><th style="width:15%">任務</th><th style="width:45%">思考檢核（想過就打勾）</th><th>我們的構想／決定</th></tr></thead><tbody>`;
+ tasks.forEach((s,idx)=>{const chk=(WSC[s.id]||[]).map((c,j)=>`${box(W&&W.k&&W.k[s.id+'-'+j])}&nbsp;${esc(c)}`).join('　');
+  const idea=W?[((W.txt&&W.txt['idea_'+s.id])||'').trim(),...wsDecide(s,f).slice(0,4)].filter(Boolean).map(esc).join('；'):'';
+  h+=`<tr><td><b>${idx+1}. ${esc(s.short)}</b></td><td class="ck">${chk}</td><td class="idea">${idea}</td></tr>`;});
+ h+=`</tbody></table><table class="one res"><tr><th style="width:15%">成果</th><td>${W?'見下一頁「給 AI 的完整開發提示詞」，整段貼給 Claude／ChatGPT／Gemini 即可開始製作。':'到線上學習單按「產生成果」取得給 AI 的完整開發提示詞；或寫下本組最重要的一句需求：'}</td></tr></table><p class="pfoot">${esc(DEVNOTE)}</p></div>`;
+ if(W)h+=`<div class="pb"></div><h2>附件：給 AI 的完整開發提示詞</h2><pre class="mpp">${esc(masterPrompt(wsState(W)))}</pre>`;
+ return h;};
+const DOCCSS=`body{font-family:"Microsoft JhengHei","PingFang TC","Noto Sans TC",sans-serif;font-size:10pt;color:#000;line-height:1.4}
+h1{font-size:16pt;margin:0 0 2pt}h2{font-size:12pt;margin:0 0 4pt}.meta{font-size:9.5pt;margin:0 0 3pt}.who{font-size:10pt}
+table.one{width:100%;border-collapse:collapse;margin:4pt 0}table.one th,table.one td{border:0.75pt solid #666;padding:3pt 5pt;vertical-align:top;text-align:left;font-size:9.5pt}
+table.one th{background:#eee}table.one td.ck{line-height:1.7}table.one td.idea{height:46pt}table.res td{height:34pt}
+pre.mpp{white-space:pre-wrap;word-break:break-word;font-family:inherit;font-size:9pt;border:0.75pt solid #999;padding:6pt}.pb{page-break-before:always;break-before:page}
+.pfoot{margin-top:4pt;font-size:8pt;color:#555}`;
+const dlDoc=(cfg,W)=>{const html=`<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40"><head><meta charset="utf-8"><title>${esc(cfg.t)}</title><!--[if gte mso 9]><xml><w:WordDocument><w:View>Print</w:View><w:Zoom>100</w:Zoom></w:WordDocument></xml><![endif]--><style>@page{size:21cm 29.7cm;margin:2cm 2cm 2cm 2cm}${DOCCSS}</style></head><body>${wsDoc(cfg,W)}</body></html>`;
+ const who=W?(cfg.m==='g'?(W.meta&&W.meta.grp?'_第'+W.meta.grp+'組':''):((W.meta&&W.meta.mem&&W.meta.mem[0]&&W.meta.mem[0].name)?'_'+W.meta.mem[0].name:'')):'_空白';
+ dl((cfg.t||'學習單').replace(/[\\/:*?"<>|\s]+/g,'')+who+'_'+stamp()+'.doc','﻿'+html,'application/msword');};
+let printDoc=null;
+const printWsDoc=(cfg,W)=>{printDoc=wsDoc(cfg,W);$('#printView').innerHTML=`<div class="wsdocp">${printDoc}</div>`;try{window.print();}catch(e){toast('請用瀏覽器選單的「列印」');}setTimeout(()=>{printDoc=null;},1500);};
+const wsLink=()=>location.origin+location.pathname+'?ws='+b64e(wsCfg);
+
+/* 老師端：產生學習單 */
+const renderWsGen=()=>{const c=wsCfg;$('#wsGen').innerHTML=`
+ <div class="grid">
+  <label class="f">學習單標題<input type="text" data-cfg="t" value="${esc(c.t)}"></label>
+  <label class="f">授課教師<input type="text" data-cfg="tc" value="${esc(c.tc)}" placeholder="例：吳智鴻 教授"></label>
+  <label class="f">上課日期<input type="date" data-cfg="d" value="${esc(c.d)}"></label>
+  <div class="f"><b>作答方式</b><div class="chips"><label class="opt mini"><input type="radio" name="wsm" value="i" ${c.m==='i'?'checked':''}><span>個人</span></label><label class="opt mini"><input type="radio" name="wsm" value="g" ${c.m==='g'?'checked':''}><span>分組</span></label>
+   <label class="opt mini" ${c.m==='g'?'':'hidden'} id="wsnWrap"><span>每組</span><select data-cfg="n">${[2,3,4,5,6].map(n=>`<option ${c.n==n?'selected':''}>${n}</option>`).join('')}</select><span>人</span></label></div></div>
+ </div>
+ <div class="f" style="margin-top:12px"><b>包含哪些任務（關卡）</b><div class="chips">${STEPS.map((s,i)=>`<label class="opt mini"><input type="checkbox" data-wss="${s.id}" ${c.s.includes(s.id)?'checked':''}><span>${i+1} ${s.short}</span></label>`).join('')}</div>
+  <div class="chips"><button type="button" id="wsAll">全選</button><button type="button" id="wsCore">只選 1–8 規劃任務</button></div></div>
+ <label class="opt" style="margin-top:6px"><input type="checkbox" id="wsLock" ${c.lock?'checked':''}><span>帶入我在第 1 關填的學科、年級、單元與學習目標，學生不用再填<small>${c.lock?esc(LOCKK.map(([k])=>c.lock[k]).filter(Boolean).join('／')||'第 1 關尚未填寫'):'適合全班做同一個單元'}</small></span></label>
+ <div class="mpbtns" style="margin-top:14px"><button class="pri" id="wsCopyLink">複製學生線上填寫連結</button><a class="btn" id="wsOpen" target="_blank" rel="noopener" href="${esc(wsLink())}">開啟線上學習單</a><button id="wsDoc0">下載 Word（空白）</button><button id="wsPdf0">列印／PDF（空白）</button></div>
+ <p class="optnote" style="margin-top:6px">學生打開連結即可線上填寫（自動儲存在自己的裝置），完成後可產生成果並下載 Word／PDF 繳交。修改上面的設定後，請重新複製連結。</p>
+ <h3 style="margin-top:18px">預覽</h3><div class="paper" id="wsPrev">${wsDoc(c,null)}</div>`;};
+const refreshWsGen=()=>{saveCfg();$('#wsPrev').innerHTML=wsDoc(wsCfg,null);$('#wsOpen').href=wsLink();$('#wsnWrap').hidden=wsCfg.m!=='g';};
+
+/* 學生端：線上填寫 */
+let WS=null,WSKEY='';
+const saveWS=()=>{try{localStorage.setItem(WSKEY,JSON.stringify(WS));$('#wsSaved').textContent='已自動儲存在這台裝置';}catch(e){$('#wsSaved').textContent='此瀏覽器無法儲存，請記得下載 Word 檔';}};
+const wsInput=(k,l,t,hint)=>{const sel=WS.sel[k]||[],oth=WS.oth[k]||'',txt=WS.txt[k]||'';
+ if(t==='opt'||t==='store'||t==='plat'){const o=t==='opt'?OPTS[k]:[0,(t==='store'?STORE.map(x=>[x[1],x[2]]):PLAT.map(x=>[x[0],x[1]]))];const multi=o[0];
+  return `<fieldset class="wq"><legend>${esc(l)}<span class="tag">${multi?'可複選':'單選'}</span></legend><div class="wopts">${o[1].map(v=>{const [val,sub]=Array.isArray(v)?v:[v,''];return `<label class="wo"><input type="${multi?'checkbox':'radio'}" name="w-${k}" data-wsel="${k}" value="${esc(val)}" ${sel.includes(val)?'checked':''}><span>${esc(val)}${sub?`<small>${esc(sub)}</small>`:''}</span></label>`}).join('')}
+   <label class="wo oth"><span>其他</span><input type="text" data-woth="${k}" value="${esc(oth)}" placeholder="自行填寫"></label></div></fieldset>`;}
+ if(t==='game')return `<fieldset class="wq"><legend>${esc(l)}<span class="tag">8 大類、92 種</span></legend><select data-wtxt="gametype"><option value="">— 請選擇遊戲類型 —</option>${SUPER.map(x=>`<optgroup label="${esc(x[0])}">${GAMES.filter(g=>x[3].includes(g[0])).map(g=>`<option value="${esc(g[1])}" ${txt===g[1]?'selected':''}>${esc(g[0])}｜${esc(g[1])}　${'★'.repeat(g[3])}</option>`).join('')}</optgroup>`).join('')}</select><p class="optnote" id="wgInfo"></p></fieldset>`;
+ if(t==='style'){const cats=[...new Set(STYLES.map(x=>x[0]))];return `<fieldset class="wq"><legend>${esc(l)}<span class="tag">44 種</span></legend><select data-wtxt="style"><option value="">— 請選擇視覺風格 —</option>${cats.map(c=>`<optgroup label="${esc(c)}">${STYLES.filter(x=>x[0]===c).map(x=>`<option value="${esc(x[1])}" ${txt===x[1]?'selected':''}>${esc(x[1])}（${esc(x[3])}）</option>`).join('')}</optgroup>`).join('')}</select><p class="optnote" id="wsInfo"></p></fieldset>`;}
+ if(t==='survey')return `<fieldset class="wq"><legend>${esc(l)}</legend>${CATS.map(([cid,cn,col])=>`<div class="wcat"><b style="color:${col}">${esc(cn)}</b><div class="wopts">${INST.filter(I=>I.cat===cid).map(I=>`<label class="wo"><input type="checkbox" data-wsv="${I.id}" ${(WS.sv||[]).includes(I.id)?'checked':''}><span>${esc(I.name)}<small>${esc(I.purpose||'')}</small></span></label>`).join('')}</div></div>`).join('')}</fieldset>`;
+ const ph=DEF[k]?defPh(k):(hint||'');return `<label class="wq f">${esc(l)}${t==='area'?`<textarea data-wtxt="${k}" placeholder="${esc(ph)}">${esc(txt)}</textarea>`:`<input type="text" data-wtxt="${k}" placeholder="${esc(ph)}" value="${esc(txt)}">`}</label>`;};
+const wsInfo=()=>{const f=wsF(WS);const g=GAMES.find(x=>x[1]===f.gametype);const gi=$('#wgInfo');if(gi)gi.textContent=g?`${(superOf(g[0])||[''])[0]} › ${g[0]}｜適合：${g[2]}｜製作難度 ${'★'.repeat(g[3])}`:'';const st=STYLES.find(x=>x[1]===f.style);const si=$('#wsInfo');if(si)si.textContent=st?`英文關鍵字：${st[2]}`:'';};
+const wsProgress=()=>{const c=wsCfg;const tasks=STEPS.filter(s=>c.s.includes(s.id));let tot=0,got=0;tasks.forEach(s=>(WSC[s.id]||[]).forEach((x,j)=>{tot++;if(WS.k&&WS.k[s.id+'-'+j])got++;}));
+ $('#wsPct').textContent=`思考檢核：已勾 ${got} / ${tot} 項`;const miss=mpMissing(wsState(WS));$('#wsMiss').innerHTML=miss.length?`產生成果前建議補上：${miss.map(([,,l])=>`<span>${esc(l)}</span>`).join('')}`:'必填項目都完成了，可以產生成果。';};
+const renderWsFill=()=>{const c=wsCfg;const tasks=STEPS.filter(s=>c.s.includes(s.id));
+ const mem=c.m==='g'?`<div class="wmem"><label class="f">組別<input type="text" data-wmeta="grp" value="${esc(WS.meta.grp||'')}" placeholder="例：3"></label>
+  <table class="wtab"><thead><tr><th>座號</th><th>姓名</th><th>分工</th></tr></thead><tbody>${Array.from({length:c.n},(_,i)=>{const m=WS.meta.mem[i]||{};return `<tr><td><input type="text" data-wmem="${i}-no" value="${esc(m.no||'')}" aria-label="第 ${i+1} 位座號"></td><td><input type="text" data-wmem="${i}-name" value="${esc(m.name||'')}" aria-label="第 ${i+1} 位姓名"></td><td><select data-wmem="${i}-role" aria-label="第 ${i+1} 位分工"><option value="">— 分工 —</option>${ROLES.map(r=>`<option ${m.role===r?'selected':''}>${r}</option>`).join('')}</select></td></tr>`}).join('')}</tbody></table></div>`
+  :`<div class="grid"><label class="f">座號<input type="text" data-wmem="0-no" value="${esc((WS.meta.mem[0]||{}).no||'')}"></label><label class="f">姓名<input type="text" data-wmem="0-name" value="${esc((WS.meta.mem[0]||{}).name||'')}"></label></div>`;
+ $('#wsfill').innerHTML=`<div class="wrap">
+  <div class="wshead"><p class="devline">國立清華大學數理教育研究所 吳智鴻教授開發<span>AI 教育遊戲開發任務地圖 ${'v4.2'}</span></p><h1>${esc(c.t)}</h1><p class="meta">授課教師：${esc(c.tc||'—')}　日期：${esc(c.d)}　作答方式：${c.m==='g'?`分組（每組 ${c.n} 人）`:'個人'}　<span id="wsSaved"></span></p></div>
+  <section class="wcard"><h2>${c.m==='g'?'小組資料':'個人資料'}</h2>${mem}</section>
+  ${c.lock?`<section class="wcard"><h2>本次指定</h2><table class="wtab">${LOCKK.filter(([k])=>c.lock[k]).map(([k,l])=>`<tr><th>${l}</th><td>${esc(c.lock[k]).replace(/\n/g,'<br>')}</td></tr>`).join('')}</table></section>`:''}
+  <p class="wsintro">每個任務：<b>先討論</b> → 想過的項目<b>打勾</b> → 寫下構想。需要產生 AI 提示詞時，再展開「詳細選項」勾選。</p>
+  ${tasks.map((s,idx)=>`<section class="wcard"><h2><span class="num">${idx+1}</span>${esc(s.title)}</h2>
+   <div class="wopts">${(WSC[s.id]||[]).map((ck,j)=>`<label class="wo"><input type="checkbox" data-wk="${s.id}-${j}" ${WS.k[s.id+'-'+j]?'checked':''}><span>${esc(ck)}</span></label>`).join('')}</div>
+   <label class="wq f">我們的構想／決定<textarea data-wtxt="idea_${s.id}" rows="2" placeholder="討論後寫下重點（可簡短）">${esc(WS.txt['idea_'+s.id]||'')}</textarea></label>
+   <details class="wdet"><summary>詳細選項（用來產生 AI 提示詞）</summary><p class="lead">${esc(s.lead)}</p>${wsItems(s).filter(([k])=>!(c.lock&&c.lock[k])).map(x=>wsInput(...x)).join('')}</details></section>`).join('')}
+  <section class="wcard res"><h2>產生成果</h2><p><b id="wsPct"></b></p><p class="mpmiss" id="wsMiss"></p>
+   <div class="mpbtns"><button class="pri" id="wsGo">產生成果（AI 開發提示詞）</button><button id="wsDoc1">下載 Word（含作答）</button><button id="wsPdf1">列印／PDF</button></div>
+   <div id="wsOut" hidden><textarea id="wsMP" readonly aria-label="成果提示詞"></textarea><div class="mpbtns"><button class="pri" id="wsCopy">複製提示詞</button><button id="wsTxt">下載 .txt</button></div></div>
+   <p class="optnote" style="margin-top:14px">作答只存在這台裝置；換裝置前請先下載 Word 檔。<button id="wsReset" class="linkbtn">清除重填</button>　<a href="./">前往任務地圖網站</a></p></section>
+ </div>`;wsInfo();wsProgress();};
+const wsEvents=()=>{
+ document.addEventListener('input',e=>{const t=e.target,d=t.dataset;if(!WS)return;
+  if(d.wtxt){WS.txt[d.wtxt]=t.value;}else if(d.woth){WS.oth[d.woth]=t.value;}else if(d.wmeta){WS.meta[d.wmeta]=t.value;}
+  else if(d.wmem){const [i,fl]=d.wmem.split('-');(WS.meta.mem[i]=WS.meta.mem[i]||{})[fl]=t.value;}else return;saveWS();wsInfo();wsProgress();});
+ document.addEventListener('change',e=>{const t=e.target,d=t.dataset;if(!WS)return;
+  if(d.wsel){const k=d.wsel;if(t.type==='radio')WS.sel[k]=[t.value];else{const s=new Set(WS.sel[k]||[]);t.checked?s.add(t.value):s.delete(t.value);WS.sel[k]=[...s];}}
+  else if(d.wsv){const s=new Set(WS.sv||[]);t.checked?s.add(d.wsv):s.delete(d.wsv);WS.sv=[...s];}
+  else if(d.wc){WS.c[d.wc]=t.checked;}
+  else if(d.wk){WS.k=WS.k||{};WS.k[d.wk]=t.checked;}
+  else if(d.wtxt||d.wmem){/* select 已由 input 事件處理 */WS.txt[d.wtxt]=WS.txt[d.wtxt];}else return;saveWS();wsInfo();wsProgress();});
+ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!WS)return;
+  if(b.id==='wsGo'){$('#wsOut').hidden=false;$('#wsMP').value=masterPrompt(wsState(WS));$('#wsMP').scrollIntoView({block:'center'});}
+  else if(b.id==='wsCopy'){copy(masterPrompt(wsState(WS)));}
+  else if(b.id==='wsTxt'){dl((wsCfg.t||'學習單')+'_AI開發提示詞_'+stamp()+'.txt',masterPrompt(wsState(WS)),'text/plain;charset=utf-8');}
+  else if(b.id==='wsDoc1'){dlDoc(wsCfg,WS);}
+  else if(b.id==='wsPdf1'){printWsDoc(wsCfg,WS);}
+  else if(b.id==='wsReset'){if(b.dataset.armed){WS={meta:{grp:'',mem:[]},sel:{},oth:{},txt:{},sv:[],c:{},k:{}};saveWS();renderWsFill();}else{b.dataset.armed='1';b.textContent='再按一次確認清除';setTimeout(()=>{delete b.dataset.armed;b.textContent='清除重填'},3000);}}});};
+
+/* ===== 遊戲類型動態示意圖（92 種，每種一個小動畫 SVG）===== */
+const gIcon=(()=>{const A=(at,v,d,x='')=>`<animate attributeName="${at}" values="${v}" dur="${d}s" repeatCount="indefinite" ${x}/>`,
+ T=(ty,v,d,x='')=>`<animateTransform attributeName="transform" type="${ty}" values="${v}" dur="${d}s" repeatCount="indefinite" ${x}/>`,
+ M=(p,d,x='')=>`<animateMotion path="${p}" dur="${d}s" repeatCount="indefinite" ${x}/>`,K='currentColor';
+ const R=(x,y,w,h,f,ex='',r=3)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}" ${ex}/>`,
+ Cc=(x,y,r,f,ex='')=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" ${ex}/>`,
+ P=(d,ex='')=>`<path d="${d}" fill="none" stroke="${K}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" ${ex}/>`,
+ Tx=(x,y,t,s=11,f=K,ex='')=>`<text x="${x}" y="${y}" font-size="${s}" font-weight="800" text-anchor="middle" fill="${f}" font-family="sans-serif" ${ex}>${t}</text>`,
+ guy=(x,y,c)=>`<g transform="translate(${x},${y})">${Cc(0,-14,5,c)}${R(-4,-9,8,11,c,'',3)}</g>`;
+ const S=[
+ c=>R(30,6,60,14,K,'opacity=".15"')+Tx(60,17,'Q？',10)+[0,1,2,3].map(i=>R(i%2?62:30,24+(i>1?18:0),28,14,K,`opacity=".25"`)+R(i%2?62:30,24+(i>1?18:0),28,14,c,`opacity="0">${A('opacity',i==1?'0;0;1;1;0':'0',3)}</rect`)).join(''),
+ c=>[30,90].map((x,i)=>R(x-14,40,28,10,K,'opacity=".3"')+Cc(x,36,10,c,`opacity=".3">${A('opacity',i?'.3;.3;1;.3':'.3;1;.3;.3',1.6)}</circle`)).join('')+Tx(60,24,'VS',14),
+ c=>Tx(40,40,'○',30,c,`>${A('opacity','1;0;1',1.4)}</text`)+Tx(80,40,'✕',26,K,`>${A('opacity','0;1;0',1.4)}</text`)+R(20,52,80,5,K,'opacity=".2"')+R(20,52,80,5,c,`>${A('width','80;0',3)}</rect`),
+ c=>P('M14 30H40M80 30H106')+R(44,20,32,16,c,'opacity=".2"')+Tx(60,33,'光合',11,c,`>${A('opacity','0;0;1;1',2.4)}</text`)+P('M14 46H106','opacity=".4"'),
+ c=>[0,1,2].flatMap(r=>[0,1,2].map(k=>R(36+k*17,6+r*18,15,15,(r==k)?c:K,`opacity="${r==k?0:.18}">${r==k?A('opacity',`0;${'0;'.repeat(r)}1;1`,2.4):''}</rect`))).join(''),
+ c=>`<g transform="translate(60,32)"><g>${[0,60,120,180,240,300].map((a,i)=>`<path d="M0 0L${(24*Math.cos(a*Math.PI/180)).toFixed(1)} ${(24*Math.sin(a*Math.PI/180)).toFixed(1)}A24 24 0 0 1 ${(24*Math.cos((a+60)*Math.PI/180)).toFixed(1)} ${(24*Math.sin((a+60)*Math.PI/180)).toFixed(1)}Z" fill="${i%2?c:K}" opacity="${i%2?1:.25}"/>`).join('')}${T('rotate','0;720',2.4,'calcMode="spline" keySplines=".2 .8 .3 1"')}</g></g><path d="M60 4l-5 8h10z" fill="${K}"/>`,
+ c=>[0,1,2].map(i=>`<g transform="translate(${26+i*26},32)"><g>${R(-10,-15,20,30,i==1?c:K,`opacity="${i==1?1:.3}"`)}${T('scale',i==1?'1 1;0 1;1 1':'1 1',1.6)}</g></g>`).join(''),
+ c=>[14,34,54].map((y,i)=>Cc(24,y-4,4,K)+Cc(96,y-4,4,c)).join('')+`<line x1="28" y1="10" x2="92" y2="50" stroke="${c}" stroke-width="2.5" stroke-dasharray="80" stroke-dashoffset="80">${A('stroke-dashoffset','80;0;0',2)}</line>`,
+ c=>R(70,22,30,20,K,'opacity=".2" stroke="currentColor" stroke-dasharray="3"')+R(14,22,30,20,c,`>${A('x','14;70;70',2)}</rect`)+P('M50 32h12','opacity=".4"'),
+ c=>R(14,40,38,18,K,'opacity=".2"')+R(68,40,38,18,K,'opacity=".2"')+R(28,4,12,12,c,`>${A('y','4;28;28',1.6)}</rect`)+Cc(86,10,6,K,`>${A('cy','10;34;34',1.6)}</circle`),
+ c=>P('M10 40H110')+[25,50,75,100].map((x,i)=>Cc(x,40,5,c,`opacity="0">${A('opacity',`${'0;'.repeat(i)}1;1;1;1;1`.split(';').slice(0,5).join(';'),2.5)}</circle`)).join(''),
+ c=>R(20,10,30,22,K,'opacity=".25"')+R(52,10,30,22,K,'opacity=".25"')+R(20,34,30,22,K,'opacity=".25"')+R(52,34,30,22,c,`>${A('x','92;52;52',2)}</rect`),
+ c=>`<ellipse cx="40" cy="34" rx="18" ry="24" fill="${K}" opacity=".18"/>`+[[40,16],[36,36],[46,48]].map(([x,y],i)=>Cc(x,y,3,c)+`<line x1="${x}" y1="${y}" x2="80" y2="${14+i*16}" stroke="${c}" stroke-width="1.5"/>`+R(82,9+i*16,26,10,c,`opacity="0">${A('opacity',`${'0;'.repeat(i)}1;1;1`,2)}</rect`)).join(''),
+ c=>[[0,0],[1,0],[2,0],[2,1],[2,2],[1,2],[0,2]].map(([a,b],i)=>R(38+a*15,6+b*18,14,16,K,'opacity=".2"')+Tx(45+a*15,19+b*18,'ABCDEFG'[i],10,c,`opacity="0">${A('opacity',`${'0;'.repeat(i)}1;1`,2.8)}</text`)).join(''),
+ c=>[0,1,2,3].flatMap(r=>[0,1,2,3,4].map(k=>Tx(30+k*15,14+r*14,'貓狗魚鳥兔'[(r+k)%5],9))).join('')+R(22,18,76,12,c,`opacity=".35">${A('y','4;18;32;46;4',3)}</rect`),
+ c=>[0,1,2,3,4].map(i=>R(15+i*19,22,17,20,K,`opacity=".25">${A('fill',`currentColor;${i%2?'#e8a33b':c}`,2,`begin="${i*.2}s" fill="freeze"`)}</rect`)).join(''),
+ c=>['語','言','文'].map((t,i)=>R(24+i*26,20,22,24,i==1?c:K,`opacity="${i==1?1:.3}">${i!=1?A('x',i?'76;24;76':'24;76;24',2):''}</rect`)).join('')+Tx(60,37,'言',12,'#fff'),
+ c=>R(16,36,88,22,K,'opacity=".2"')+[0,1,2,3,4,5,6].map(i=>R(20+i*12,40,10,7,K,'opacity=".4"')).join('')+R(30,49,60,6,K,'opacity=".4"')+Tx(56,24,'hello',13,c)+R(84,12,2,14,c,`>${A('opacity','1;0',.8)}</rect`),
+ c=>[30,60,90].map((x,i)=>`<ellipse cx="${x}" cy="52" rx="13" ry="5" fill="${K}" opacity=".3"/>`+Cc(x,52,9,c,`>${A('cy',i==1?'60;42;60':'60;60;60',1.2,`begin="${i*.4}s"`)}</circle`)).join('')+`<rect x="0" y="54" width="120" height="10" fill="var(--panel,#fff)"/>`,
+ c=>`<path d="M54 58l6-14 6 14z" fill="${c}"/>`+Cc(60,40,2.5,K,`>${A('cy','40;4',.8)}</circle`)+[24,60,96].map((x,i)=>Cc(x,12,6,K,`opacity=".35"`)).join(''),
+ c=>P('M0 56H120','opacity=".4"')+R(84,42,10,14,K,`opacity=".4">${A('x','120;-10',1.6)}</rect`)+`<g>${guy(36,56,c)}${T('translate','0 0;0 -16;0 0;0 0',1.6)}</g>`,
+ c=>[0,1,2,3].map(i=>R(20+i*10,30,9,9,c,`>${A('x',`${20+i*10};${60+i*10};${60+i*10}`,2)}</rect`)).join('')+Cc(96,34,4,K),
+ c=>[0,1,2,3].map(i=>Cc(24+i*24,10,5,i%2?c:K,`>${A('cy','0;52',1.6,`begin="${i*.4}s"`)}</circle`)).join('')+P('M8 52H112'),
+ c=>P('M0 50H120')+[0,1,2].map(i=>R(i*48,43,24,3,K,`opacity=".4">${A('x',`${i*48};${i*48-48}`,.6)}</rect`)).join('')+`<g transform="translate(40,26)">${R(0,8,40,12,c,'',5)}${R(8,0,20,10,c,'',4)}${Cc(9,21,5,K)}${Cc(31,21,5,K)}${T('translate','40 26;42 25;40 26',.4)}</g>`,
+ c=>[[16,48],[40,48],[64,48],[88,48],[100,28],[88,10],[64,10]].map(([x,y])=>R(x,y,18,10,K,'opacity=".2"')).join('')+Cc(0,0,5,c,`>${M('M25 53H97L109 33L97 15H73',3)}</circle`)+R(36,22,16,16,K,'',3)+Cc(44,30,2,'var(--panel,#fff)'),
+ c=>[0,1,2].map(i=>R(24+i*26,18,22,32,i==1?c:K,`opacity="${i==1?1:.3}" transform="rotate(${(i-1)*12} ${35+i*26} 50)">${i==1?A('y','18;6;18',1.4):''}</rect`)).join(''),
+ c=>P('M0 46H120','stroke-width="8" opacity=".15"')+R(28,14,12,16,K,'opacity=".5"')+R(78,14,12,16,K,'opacity=".5"')+Cc(0,46,5,c,`>${A('cx','0;120',3)}</circle`)+`<line x1="34" y1="22" x2="40" y2="46" stroke="${c}" stroke-width="2">${A('x2','10;60;110',3)}</line>`,
+ c=>R(40,8,40,48,K,'opacity=".2"')+R(40,8,40,48,c,`opacity=".8">${A('width','40;4;40',2.4)}</rect`)+Cc(72,34,3,K),
+ c=>[0,1,2].flatMap(r=>[0,1,2].map(k=>R(38+k*15,6+r*18,14,16,K,'opacity=".2"')+Tx(45+k*15,19+r*18,[3,1,2,2,3,1,1,2,3][r*3+k],10,(r+k)%2?c:K,(r+k)%2?`opacity="0">${A('opacity','0;1;1',2)}</text`:'>'+'</text'))).join('').replace(/<\/text<\/text>/g,'</text>'),
+ c=>[0,1,2,3].map(i=>R(14+i*24,40,20,16,K,'opacity=".2"')+Tx(24+i*24,51,'→',10)).join('')+R(0,0,14,14,c,`>${A('x','16;40;64;88;88',3)}${A('y','22;22;22;22;22',3)}</rect`),
+ c=>P('M10 20L70 48H110')+Cc(16,14,6,c,`>${M('M0 0L58 27H94',2.4)}</circle`),
+ c=>[20,64].map(x=>R(x,10,36,44,K,'opacity=".18"')+Cc(x+12,26,6,K,'opacity=".5"')).join('')+Cc(76,26,6,c)+Cc(76,26,11,'none',`stroke="${c}" stroke-width="2.5">${A('r','8;13;8',1.4)}</circle`),
+ c=>P('M14 32H44M44 32L72 14M44 32L72 50')+R(72,6,32,14,K,'opacity=".25"')+R(72,44,32,14,c,`>${A('opacity','.2;1;.2',2)}</rect`),
+ c=>guy(26,46,c)+R(40,30,70,26,K,'opacity=".18"')+R(46,36,0,4,K,`>${A('width','0;56;56',2.4)}</rect`)+R(46,46,0,4,K,`>${A('width','0;0;40',2.4)}</rect`),
+ c=>guy(26,52,c)+`<g transform="translate(90,40)">${Cc(0,0,12,K,'opacity=".6"')}${Cc(-4,-3,2,'var(--panel,#fff)')}${Cc(4,-3,2,'var(--panel,#fff)')}</g>`+R(70,8,40,5,K,'opacity=".2"')+R(70,8,40,5,c,`>${A('width','40;10;40',2)}</rect`)+P('M36 40L64 40','stroke-dasharray="4 4"'),
+ c=>[30,60,90].map(x=>R(x-6,30,12,10,K,'opacity=".25"')).join('')+`<g>${Cc(0,0,9,'none',`stroke="${c}" stroke-width="3"`)}<line x1="6" y1="6" x2="14" y2="14" stroke="${c}" stroke-width="3"/>${M('M30 30Q60 0 90 30T30 30',3)}</g>`,
+ c=>`<path d="M30 28L60 12L90 28V56H30Z" fill="${K}" opacity=".2"/>`+R(52,38,16,18,K,'opacity=".4"')+[0,1,2].map(i=>Cc(40+i*20,20,5,c,`>${A('cy','30;0',1.8,`begin="${i*.6}s"`)}${A('opacity','1;0',1.8,`begin="${i*.6}s"`)}</circle`)).join(''),
+ c=>`<path d="M52 8v18L40 52h40L68 26V8" fill="${K}" opacity=".18" stroke="${K}" stroke-width="2"/>`+R(42,38,36,13,c,'opacity=".6"')+[0,1].map(i=>Cc(56+i*8,46,3,'#fff',`>${A('cy','48;30',1.4,`begin="${i*.7}s"`)}</circle`)).join(''),
+ c=>[0,1,2,3].map(i=>R(18+i*22,56,16,0,i%2?c:K,`opacity="${i%2?1:.4}">${A('height',`0;${20+i*8}`,2.4,'fill="freeze" repeatCount="indefinite"')}${A('y',`56;${36-i*8}`,2.4)}</rect`)).join(''),
+ c=>P('M60 60V10')+R(64,12,34,10,c)+R(22,28,34,10,K,'opacity=".4"')+Cc(100,48,4,K,`>${A('fill','#e8473b;#e8a33b;#2fb344;#e8473b',3)}</circle`),
+ c=>[[30,44],[44,44],[58,44],[44,30]].map(([x,y],i)=>R(x,y,13,13,i==3?c:K,`opacity="${i==3?1:.35}">${i==3?A('y','0;30;30',1.6):''}</rect`)).join(''),
+ c=>`<path d="M12 10h96v44H12z" fill="${K}" opacity=".12"/>`+P('M20 46Q40 20 60 36T96 18','stroke-dasharray="4 5"')+Tx(98,22,'✕',14,c)+Cc(20,46,4,c,`>${M('M0 0Q20 -26 40 -10T76 -28',2.5)}</circle`),
+ c=>R(10,8,100,48,K,'opacity=".14"')+[[30,40],[66,24],[92,44]].map(([x,y],i)=>Cc(x,y,4,c)+Cc(x,y,4,'none',`stroke="${c}" stroke-width="2">${A('r','4;12',1.4,`begin="${i*.4}s"`)}${A('opacity','1;0',1.4,`begin="${i*.4}s"`)}</circle`)).join(''),
+ c=>R(40,10,40,40,K,'opacity=".2"')+[[44,14],[66,14],[44,36]].map(([x,y])=>R(x,y,10,10,K)).join('')+R(66,36,4,4,K)+R(36,10,48,2,c,`>${A('y','10;50;10',2)}</rect`),
+ c=>R(10,50,30,6,K,'opacity=".4"')+R(50,38,24,6,K,'opacity=".4"')+R(84,26,26,6,K,'opacity=".4"')+Cc(96,16,4,c,`>${A('opacity','1;0;1',1)}</circle`)+`<g>${guy(24,50,c)}${M('M0 0Q16 -26 38 -12Q56 -38 72 -24',2,'keyPoints="0;1;0" keyTimes="0;.6;1" calcMode="linear"')}</g>`,
+ c=>R(10,6,100,52,K,'opacity=".12"')+R(80,12,14,10,c)+`<g>${Cc(0,0,6,K)}<line x1="4" y1="0" x2="14" y2="-6" stroke="${c}" stroke-width="3">${T('rotate','-30;40;-30',.8)}</line>${M('M30 44L50 30L70 34L50 30Z',3)}</g>`,
+ c=>[[10,10],[44,10],[78,10],[10,36],[44,36],[78,36]].map(([x,y],i)=>R(x,y,30,22,i<2?c:K,`opacity="${i<2?.8:.2}">${i>=2?A('opacity',`.2;${i==2?'.8':'.2'};.8`,3,'fill="freeze"'):''}</rect`)).join(''),
+ c=>`<path d="M80 14L40 56H120Z" fill="${c}" opacity=".25">${T('rotate','-20 80 14;20 80 14;-20 80 14',3)}</path>`+Cc(80,12,5,K)+guy(20,56,K),
+ c=>`<g>${guy(34,54,c)}${T('translate','0 0;6 0;0 0',.5)}</g><g>${guy(86,54,K)}${T('translate','0 0;-4 0;0 0',.5)}</g>`+R(10,6,40,4,c)+R(70,6,40,4,K,'opacity=".5"'),
+ c=>R(56,10,56,44,K,'opacity=".15"')+['攻擊','魔法','道具'].map((t,i)=>Tx(88,24+i*13,t,10)).join('')+Tx(64,24,'▶',9,c,`>${A('y','24;37;50;24',2.4)}</text`)+guy(26,50,c),
+ c=>guy(50,52,c)+`<path d="M58 34A20 20 0 0 1 76 50" fill="none" stroke="${c}" stroke-width="4" stroke-linecap="round" opacity="0">${A('opacity','0;1;0',.8)}</path>`+Cc(90,44,8,K,'opacity=".5"'),
+ c=>`<path d="M0 56L30 24L50 40L76 14L120 56Z" fill="${K}" opacity=".18"/>`+Cc(100,14,6,c)+`<g>${guy(0,56,c)}${A('opacity','1',1)}${M('M10 0H110',4)}</g>`,
+ c=>[[14,10],[46,10],[78,10],[30,36],[62,36]].map(([x,y],i)=>R(x,y,28,20,K,`opacity=".15">${A('opacity','.15;.15;.6;.15',2.5,`begin="${i*.5}s"`)}</rect`)).join('')+Cc(28,20,4,c),
+ c=>[0,1,2,3].flatMap(r=>[0,1,2,3,4,5].map(k=>R(24+k*12,6+r*13,11,12,K,`opacity="${(r+k)%2?.12:.22}"`))).join('')+R(24,32,11,12,c,`>${A('x','24;48;48;24',3)}</rect`)+R(84,19,11,12,K,'opacity=".7"'),
+ c=>R(12,8,96,48,K,'opacity=".85"',4)+Tx(30,24,'>',10,c)+R(36,18,0,6,c,`>${A('width','0;60',2,'fill="freeze" repeatCount="indefinite"')}</rect`)+Tx(30,40,'>',10,c)+R(36,34,6,6,'#fff',`>${A('opacity','1;0',.8)}</rect`),
+ c=>R(50,6,20,16,c)+[0,1,2,3,4].map(i=>`<g>${guy(0,0,K)}${A('opacity','.6',1)}${M(`M${14+i*22} 60L60 30`,2.4,`begin="${i*.3}s"`)}</g>`).join(''),
+ c=>Cc(84,20,8,c,'opacity=".7"')+`<g>${P('M-8 0H8M0 -8V8','stroke-width="2"')}${Cc(0,0,12,'none','stroke="currentColor" stroke-width="2"')}${M('M30 40L84 20L60 46L30 40',3)}</g>`+R(46,50,28,14,K,'opacity=".5"'),
+ c=>guy(40,58,K)+Cc(86,26,7,c,'opacity=".7"')+`<g>${P('M-6 0H6M0 -6V6','stroke-width="2"')}${M('M70 40L86 26L76 18L70 40',2)}</g>`,
+ c=>`<path d="M52 56l8-12 8 12z" fill="${c}"/>`+[0,1,2,3,4,5,6,7].map(i=>Cc(60,20,3,K,`>${M(`M0 0L${(40*Math.cos(i*Math.PI/4)).toFixed(0)} ${(30*Math.sin(i*Math.PI/4)).toFixed(0)}`,1.6)}</circle`)).join(''),
+ c=>[18,12,6].map((r,i)=>Cc(92,32,r,i%2?K:c,`opacity="${i%2?.25:.9}"`)).join('')+`<g>${P('M-12 0H8M4 -4l4 4-4 4')}${A('opacity','1',1)}${M('M10 32H82',1.4)}</g>`,
+ c=>P('M14 56V36M14 36l-8-10M14 36l8-10')+Cc(0,0,5,c,`>${M('M14 30Q60 -30 104 46',1.8)}</circle`)+R(98,40,14,16,K,'opacity=".3"'),
+ c=>`<ellipse cx="60" cy="50" rx="44" ry="10" fill="${c}" opacity=".35"/><ellipse cx="60" cy="46" rx="32" ry="8" fill="#e8c27a"/>`+P('M70 46V24M70 24q-12-4-16 4M70 24q12-6 16 2')+Cc(30,14,6,'#e8a33b',`>${A('cy','14;10;14',2)}</circle`),
+ c=>`<path d="M0 56L40 30L70 44L120 20V64H0Z" fill="${K}" opacity=".18"/>`+R(80,30,16,12,c,'',2)+R(80,30,16,5,c,`>${A('height','5;2;5',1)}</rect`)+Tx(88,26,'✦',10,'#e8a33b',`>${A('opacity','0;1;0',1)}</text`),
+ c=>P('M10 6L44 24V44L10 58M110 6L76 24V44L110 58M44 24H76M44 44H76','opacity=".5"')+R(54,28,12,12,c,`>${A('width','2;12;2',2)}${A('x','59;54;59',2)}</rect`),
+ c=>`<path d="M30 14L60 4L90 14V48L60 58L30 48Z" fill="${K}" opacity=".15"/>`+P('M30 14L60 24L90 14M60 24V58','opacity=".5"')+R(66,30,12,20,c,`>${A('height','20;20;2;20',3)}</rect`),
+ c=>[20,52,84].map((x,i)=>R(x,16,22,26,K,'opacity=".25"')+`<path d="M${x+11} 0L${x-4} 56H${x+26}Z" fill="${c}" opacity="0">${A('opacity',`${'0;'.repeat(i)}.4;0`,2.4)}</path>`).join(''),
+ c=>Cc(60,32,10,c)+`<g>${Cc(0,0,4,K)}${M('M60 12A20 20 0 1 1 59.9 12',2.4)}</g>`+`<ellipse cx="60" cy="32" rx="22" ry="20" fill="none" stroke="currentColor" opacity=".3"/>`,
+ c=>[[44,36],[62,36],[53,22]].map(([x,y],i)=>`<g transform="translate(${x},${y})"><path d="M0 0l9-5 9 5-9 5z" fill="${c}"/><path d="M0 0v10l9 5V5z" fill="${c}" opacity=".7"/><path d="M18 0v10l-9 5V5z" fill="${c}" opacity=".45"/>${i==2?T('translate',`${x} ${y-20};${x} ${y};${x} ${y}`,2):''}</g>`).join(''),
+ c=>`<path d="M40 60L56 8H64L80 60Z" fill="${K}" opacity=".15"/>`+[0,1,2].map(i=>Cc(i%2?64:56,0,2.5,c,`>${A('cy','58;10',3,`begin="${i}s"`)}${A('opacity','1;0',3,`begin="${i}s"`)}</circle`)).join(''),
+ c=>`<g>${R(32,22,56,22,K,'',10)}${R(38,27,18,12,c,'',5)}${R(64,27,18,12,c,'',5)}${T('rotate','-8 60 32;8 60 32;-8 60 32',3)}</g>`,
+ c=>R(86,14,22,22,K,'opacity=".3"')+[0,1,2].map(i=>R(0,0,8,8,c,`>${M(`M${10+i*6} ${44+i*4}L80 ${20+i*4}`,2.4,`begin="${i*.3}s"`)}</rect`)).join(''),
+ c=>[[30,16],[54,16],[78,16],[42,36],[66,36],[90,36]].map(([x,y],i)=>`<path d="M${x} ${y-10}l10 6v12l-10 6-10-6v-12z" fill="${i<2?c:K}" opacity="${i<2?.8:.2}">${i>=2&&i<4?A('fill',`currentColor;${c}`,2,`begin="${i*.5}s" fill="freeze"`):''}</path>`).join(''),
+ c=>P('M14 54L40 40L64 46L104 12')+`<path d="M96 12h8v8" fill="none" stroke="${c}" stroke-width="2.5"/>`+Cc(30,24,8,'#e8a33b',`>${A('cy','30;14;30',1.2)}</circle`),
+ c=>[[30,20],[50,20],[70,20],[90,20],[30,40],[50,40],[70,40],[90,40]].map(([x,y],i)=>Cc(x,y,7,['#e8473b',c,'#e8a33b','#2fb344'][i%4],[2,3,6].includes(i)?`>${A('r','7;0;7',1.6)}</circle`:'')).join(''),
+ c=>`<path d="M80 18h24" stroke="${c}" stroke-width="3"/><path d="M82 18l4 14h12l4-14" fill="none" stroke="${c}" stroke-width="2"/>`+Cc(0,0,6,'#e8a33b',`>${M('M20 54Q50 -6 92 24',1.6)}</circle`),
+ c=>R(80,8,30,22,K,'opacity=".7"',3)+Cc(95,19,6,c)+`<g transform="translate(40,34)">${Cc(0,-14,5,c)}${R(-3,-9,6,14,c)}<line x1="0" y1="-6" x2="-12" y2="-12" stroke="${c}" stroke-width="3">${A('y2','-12;-2;-12',1)}</line><line x1="0" y1="-6" x2="12" y2="-12" stroke="${c}" stroke-width="3">${A('y2','-12;-2;-12',1)}</line></g>`,
+ c=>`<path d="M30 50L50 30L70 50Z" fill="${K}" opacity=".3"/>`+`<path d="M82 52q6-18 12 0z" fill="#e8a33b">${A('d','M82 52q6-18 12 0z;M82 52q6-24 12 0z;M82 52q6-18 12 0z',.6)}</path>`+P('M10 56H110','opacity=".4"'),
+ c=>R(30,36,40,16,K,'opacity=".5"',2)+[0,1].map(i=>Cc(42+i*14,30,3,c,`>${A('cy','30;8',1.4,`begin="${i*.7}s"`)}${A('opacity','1;0',1.4,`begin="${i*.7}s"`)}</circle`)).join('')+guy(94,56,c),
+ c=>P('M60 8v6M44 20l16-6 16 6')+R(44,22,32,30,c,'',4)+R(44,22,32,30,'#e8a33b',`>${A('opacity','0;0;1;1',2.4)}</rect`),
+ c=>P('M20 8L44 30')+`<line x1="44" y1="30" x2="70" y2="30" stroke="currentColor" opacity=".4"><animate attributeName="y2" values="30;40;30" dur="2s" repeatCount="indefinite"/></line>`+Cc(70,30,3,c,`>${A('cy','30;40;30',2)}</circle`)+`<path d="M86 50q8-6 16 0q-8 6-16 0z" fill="${c}">${T('translate','0 0;-14 -4;0 0',2)}</path>`+P('M0 50H120','opacity=".3"'),
+ c=>[0,1,2,3,4,5].map(i=>R(10+i*17,42,15,15,i%2?c:K,`opacity="${i%2?1:.3}"`)).join('')+[0,1,2,3,4].map(i=>R(20+i*20,0,4,6,['#e8473b','#e8a33b','#2fb344',c,'#7048e8'][i],`>${A('y','-6;40',1.4+i*.2)}</rect`)).join(''),
+ c=>Cc(60,32,26,'none',`stroke="${c}" stroke-width="2.5">${A('r','28;10;28',4)}</circle`)+[[44,24],[72,30],[56,44],[66,18]].map(([x,y])=>Cc(x,y,3,K)).join(''),
+ c=>`<path d="M84 10a10 10 0 1 0 10 14a8 8 0 1 1-10-14z" fill="#e8a33b"/>`+[30,52,74].map((x,i)=>`<g>${guy(x,56,i==1?c:K)}${i==1?A('opacity','1;.3;1',2):''}</g>`).join(''),
+ c=>P('M40 60L52 10M80 60L68 10M60 60V10','opacity=".3"')+`<g>${guy(60,52,c)}${T('translate','0 0;-14 0;0 0;14 0;0 0',2)}</g>`+R(56,0,8,8,K,`>${A('y','0;44',1)}</rect`),
+ c=>`<g>${Cc(30,38,12,c)}${T('translate','0 0;0 -4;0 0',.8)}</g><g>${Cc(90,38,12,K,'opacity=".5"')}${T('translate','0 0;0 -4;0 0',.8,'begin=".4s"')}</g>`+Cc(60,28,5,'#e8473b',`>${A('cx','40;80;40',1.6)}</circle`),
+ c=>[0,1,2,3].map(i=>R(14,8+i*13,0,10,i==0?c:K,`opacity="${i?.4:1}">${A('width',`${20+i*10};${90-i*15};${60+i*5}`,2.4)}</rect`)).join(''),
+ c=>R(48,22,24,22,K,'opacity=".2" stroke="currentColor" stroke-dasharray="3"')+[[-1,0],[1,0]].map(([dx],i)=>R(0,0,12,22,i?c:K,`opacity="${i?1:.6}">${A('x',dx<0?'10;48;48':'98;60;60',2)}${A('y','22',2)}</rect`)).join(''),
+ c=>Cc(48,34,16,'#c98a4b')+[[42,28],[54,36],[46,40]].map(([x,y])=>Cc(x,y,2,'#6b3f1d')).join('')+Tx(84,28,'+1',13,c,`>${A('y','30;10',1)}${A('opacity','1;0',1)}</text`),
+ c=>P('M20 56H100','opacity=".4"')+R(54,46,12,10,K,'opacity=".5"')+P('M60 46V30')+`<path d="M60 34q-14-2-14-12q12 0 14 12zM60 30q12-4 14-14q-12 2-14 14z" fill="${c}">${T('scale','.4;1;1',2.4,'additive="sum"')}</path>`,
+ c=>R(16,16,26,30,K,'opacity=".6"',6)+Cc(24,28,2.5,c)+Cc(34,28,2.5,c)+R(50,10,56,14,c,'opacity=".8"',7)+R(50,30,44,14,K,`opacity=".25">${A('opacity','0;.25;.25',2)}</rect`),
+ c=>R(16,46,88,6,K,'opacity=".2"')+R(16,46,40,6,c,`>${A('width','20;70;40;55',4)}</rect`)+[0,1,2].map(i=>R(26+i*28,16,20,20,K,`opacity="${i==1?.7:.25}"`)).join(''),
+ c=>R(24,6,52,52,K,'opacity=".15"')+[16,26,36,46].map(y=>R(30,y,36,3,K,'opacity=".4"')).join('')+Tx(92,34,'✓',22,c,`>${A('opacity','0;1;1',1.8)}</text`)+Tx(92,54,'A',13,c,`>${A('opacity','0;0;1',1.8)}</text`)];
+ return (i,c)=>{const f=S[i];if(!f)return '';return `<svg class="gicon" viewBox="0 0 120 64" aria-hidden="true" focusable="false"><rect width="120" height="64" rx="8" fill="${c}" opacity=".1"/>${f(c)}</svg>`;};})();
+
+const fieldHTML=s=>s.fields?`<div class="grid">${s.fields.map(([k,l,h,w])=>{const ph=DEF[k]?defPh(k):h;const tag=w?`<textarea id="f-${k}" data-k="${k}" placeholder="${esc(ph)}" title="${esc(h)}">${esc(state.f[k])}</textarea>`:`<input type="text" id="f-${k}" data-k="${k}" placeholder="${esc(ph)}" title="${esc(h)}" value="${esc(state.f[k])}">`;return `<div class="f${w||OPTS[k]?' wide':''}"><label for="f-${k}">${l}</label>${tag}${chipsHTML(k)}</div>`}).join('')}</div>`:'';
 const SUPER=[['教學互動型','問答、配對、分類、文字，製作最快，適合記憶與理解','#137a7f',['問答','配對','分類排序','文字']],
  ['動作反應型','反應、射擊、平台跳躍、運動，適合熟練度與快速辨識','#e8590c',['反應動作','射擊','動作冒險','運動競速','休閒']],
  ['角色敘事型','RPG、互動小說、偵探，適合情境判斷與長期動機','#d6336c',['敘事','角色扮演']],
@@ -351,18 +698,18 @@ const custom={
 
 $('#steps').innerHTML=STEPS.map((s,i)=>`<section class="step band" id="${s.id}"><div class="wrap">
  <div class="sh"><div class="num">${i+1}</div><h2>${s.title}</h2></div><p class="lead">${s.lead}</p>
- ${s.custom?custom[s.custom]():''}${fieldHTML(s)}
+ ${s.custom?custom[s.custom]():''}${s.fields?`<div class="fillbar"><span>空白欄位按 <kbd>Tab</kbd> 就會帶入預設值，再依需要修改。</span><button type="button" data-fillall="${s.id}">本關全部帶入預設值</button></div>`:''}${fieldHTML(s)}
  <ul class="checks">${s.checks.map((c,j)=>`<li><label><input type="checkbox" data-c="${s.id}-${j}" ${state.c[s.id+'-'+j]?'checked':''}><span>${c}</span></label></li>`).join('')}</ul>
  ${s.prompts.map((p,j)=>`<div class="prompt"><div class="ph"><span>AI 提示詞：${p[0]}</span><button data-copy="${s.id}-${j}">複製</button></div><pre id="p-${s.id}-${j}"></pre></div>`).join('')}
  <div class="pager">${i?`<a class="btn" href="#${STEPS[i-1].id}">← 上一關：${STEPS[i-1].short}</a>`:'<span></span>'}<a class="btn pri" href="#${i<STEPS.length-1?STEPS[i+1].id:'finish'}">${i<STEPS.length-1?'下一關：'+STEPS[i+1].short+' →':'前往匯出 →'}</a></div>
 </div></section>`).join('');
-$('#tabs').innerHTML=STEPS.map((s,i)=>`<a href="#${s.id}" id="t-${s.id}">${i+1} ${s.short}</a>`).join('')+'<a href="#finish">匯出／列印</a>';
+$('#tabs').innerHTML=STEPS.map((s,i)=>`<a href="#${s.id}" id="t-${s.id}">${i+1} ${s.short}</a>`).join('')+'<a href="#finish">匯出／列印</a><a href="#ws" class="wstab">課堂學習單</a>';
 
 const promptText=(sid,j)=>STEPS.find(s=>s.id===sid).prompts[j][1]().replace(/⟦([^⟧]*)⟧/g,'【$1】');
 const renderPrompts=()=>STEPS.forEach(s=>s.prompts.forEach((p,j)=>{$('#p-'+s.id+'-'+j).innerHTML=esc(p[1]()).replace(/⟦([^⟧]*)⟧/g,'<mark>【$1】</mark>')}));
 const renderGames=()=>{const box=$('#gBox');const pick=state.f.gametype;const pickSup=pick?superOf((GAMES.find(g=>g[1]===pick)||[])[0]):null;
  if(gSuper===null){box.innerHTML=`<div class="supers">${SUPER.map((x,i)=>{const list=GAMES.filter(g=>x[3].includes(g[0]));return `<button class="super${pickSup===x?' has':''}" data-sup="${i}" style="--c:${x[2]}"><span class="n">${list.length} 種</span><b>${x[0]}</b><span>${x[1]}</span><span>例：${list.slice(0,3).map(g=>g[1].split('（')[0]).join('、')}</span></button>`}).join('')}</div>`;}
- else{const x=SUPER[gSuper];const subs=['全部',...x[3]];box.innerHTML=`<div class="crumb"><button data-sup="back">← 全部大類</button><b style="color:${x[2]}">${x[0]}</b></div><div class="chips">${subs.map(c=>`<button aria-pressed="${c===gCat}" data-gc="${c}">${c}</button>`).join('')}</div><div class="cards">${GAMES.filter(g=>x[3].includes(g[0])&&(gCat==='全部'||g[0]===gCat)).map(g=>`<button class="card" data-g="${esc(g[1])}" aria-pressed="${pick===g[1]}"><b>${g[1]}</b><span>${g[2]}</span><span class="stars">${'★'.repeat(g[3])}</span></button>`).join('')}</div>`;}
+ else{const x=SUPER[gSuper];const subs=['全部',...x[3]];box.innerHTML=`<div class="crumb"><button data-sup="back">← 全部大類</button><b style="color:${x[2]}">${x[0]}</b></div><div class="chips">${subs.map(c=>`<button aria-pressed="${c===gCat}" data-gc="${c}">${c}</button>`).join('')}</div><div class="cards">${GAMES.filter(g=>x[3].includes(g[0])&&(gCat==='全部'||g[0]===gCat)).map(g=>`<button class="card" data-g="${esc(g[1])}" aria-pressed="${pick===g[1]}">${gIcon(GAMES.indexOf(g),x[2])}<b>${g[1]}</b><span>${g[2]}</span><span class="stars">${'★'.repeat(g[3])}</span></button>`).join('')}</div>`;}
  $('#gPick').textContent=pick?(pickSup?pickSup[0]+' › ':'')+pick:'尚未選擇';};
 const renderStyles=()=>{$('#sChips').innerHTML=CAT_S.map(c=>`<button aria-pressed="${c===sCat}" data-sc="${c}">${c}</button>`).join('');$('#sCards').innerHTML=STYLES.filter(g=>sCat==='全部'||g[0]===sCat).map(g=>`<button class="card" data-s="${esc(g[1])}" data-kw="${esc(g[2])}" aria-pressed="${state.f.style===g[1]}"><b>${g[1]}</b><code>${g[2]}</code><span>${g[3]}</span></button>`).join('');$('#sPick').textContent=state.f.style||'尚未選擇';};
 let iCat='all';
@@ -381,7 +728,7 @@ const renderInst=()=>{const sel=INST.filter(i=>state.sv.includes(i.id));
  <div class="row"><button data-allcite="${I.id}">複製本量表全部文獻</button></div></div>`;};
 
 let page='s1';
-const show=()=>{const h=location.hash.slice(1);page=(STEPS.some(s=>s.id===h)||h==='finish')?h:'s1';document.querySelectorAll('section.step,#finish').forEach(x=>x.classList.toggle('cur',x.id===page));document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('cur',a.getAttribute('href')==='#'+page));const t=$('#t-'+page)||document.querySelector('nav a[href="#finish"]');t&&t.scrollIntoView&&t.scrollIntoView({block:'nearest',inline:'center'});drawMap();};
+const show=()=>{const h=location.hash.slice(1);page=(STEPS.some(s=>s.id===h)||h==='finish'||h==='ws')?h:'s1';document.querySelectorAll('section.step,#finish,#ws').forEach(x=>x.classList.toggle('cur',x.id===page));document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('cur',a.getAttribute('href')==='#'+page));const t=$('#t-'+page)||document.querySelector(`nav a[href="#${page}"]`);t&&t.scrollIntoView&&t.scrollIntoView({block:'nearest',inline:'center'});drawMap();if(page==='finish')updMaster();};
 const done=s=>s.checks.every((c,j)=>state.c[s.id+'-'+j]);
 const frac=s=>s.checks.filter((c,j)=>state.c[s.id+'-'+j]).length/s.checks.length;
 const svg=$('#mapSvg');
@@ -407,6 +754,79 @@ const surveyText=()=>INST.filter(i=>state.sv.includes(i.id)).map(I=>`【${I.name
 const allText=()=>{let o=`# AI 教育遊戲開發規劃\n完成度：${$('#pct').textContent}\n`;STEPS.forEach((s,i)=>{o+=`\n## ${i+1}. ${s.title}\n`;(s.fields||[]).forEach(([k,l])=>{if(state.f[k])o+=`- ${l}：${state.f[k]}\n`});
  if(s.id==='s2')o+=`- 遊戲類型：${state.f.gametype||'未選'}\n`;if(s.id==='s4')o+=`- 後台：${state.f.storage||'未選'}\n`;if(s.id==='s5')o+=`- 問卷量表：${state.sv.length?svNames():'未選'}\n`;if(s.id==='s6')o+=`- 主風格：${state.f.style||'未選'}\n`;if(s.id==='s8')o+=`- 平台：${state.f.platform||'未選'}\n`;
  s.checks.forEach((c,j)=>o+=`- [${state.c[s.id+'-'+j]?'x':' '}] ${c}\n`)});if(state.sv.length)o+=`\n## 問卷題目\n${surveyText()}\n\n## 參考文獻（APA 7）\n${selRefs().map(r=>'- '+r).join('\n')}\n`;return o;};
+const F=(k,hint)=>{const x=(state.f[k]||'').trim();return x||`【待填：${hint}】`;};
+const MP_REQ=[['subject','s1','學科'],['grade','s1','年級／對象'],['unit','s1','單元'],['goals','s1','學習目標'],['gametype','s2','遊戲類型'],['story','s3','故事情境'],['control','s3','操作方式'],['levels','s3','關卡與難度'],['score','s3','計分規則'],['storage','s4','後台儲存'],['style','s6','視覺風格'],['platform','s8','發布平台']];
+const mpMissing=(S=state)=>MP_REQ.filter(([k])=>!(S.f[k]||'').trim());
+const masterPrompt=(S=state)=>{const F=(k,hint)=>{const x=(S.f[k]||'').trim();return x||`【待填：${hint}】`;};const g=GAMES.find(x=>x[1]===S.f.gametype),st=STYLES.find(x=>x[1]===S.f.style),sel=INST.filter(i=>(S.sv||[]).includes(i.id));
+ const opt=(k,def)=>(S.f[k]||'').trim()||def;
+ const sup=g?((superOf(g[0])||[''])[0]):'';
+ const gt=S.f.gametype?`${sup?sup+' › ':''}${g?g[0]+' › ':''}${S.f.gametype}${g?`（適合：${g[2]}；製作難度 ${'★'.repeat(g[3])}）`:''}`:'【待填：遊戲類型】';
+ const store=S.f.storage||'';
+ const storeReq=/表單/.test(store)?'遊戲結束後顯示成績，並提供按鈕開啟 Google 表單（網址放在程式最上方的常數讓我替換），用預填網址把座號、前測分數、後測分數、遊玩時間帶入表單。'
+  :/Apps Script/.test(store)?'遊戲結束時用 fetch POST 把資料送到 Google Apps Script Web App（網址放在程式最上方的常數）。請一併提供 Apps Script 的 doPost 程式碼，以及在 Google 試算表部署成網頁應用程式的步驟。'
+  :/Firebase|Supabase/.test(store)?'用 Firebase 或 Supabase 儲存成績（設定值放在程式最上方），並說明建立專案、資料表與安全規則的步驟；學生不登入，只輸入座號。'
+  :/截圖|不儲存/.test(store)?'不需要後台。結束畫面清楚顯示座號、前後測分數與錯題，方便學生截圖繳交。'
+  :'（尚未決定：請先用 localStorage 暫存，並在結束畫面顯示成績）';
+ const N=['一','二','三','四','五','六','七','八','九','十','十一'];let n=0;const H=t=>`\n# ${N[n++]}、${t}\n`;
+ let o=`你是一位熟悉教育心理學與網頁遊戲開發的工程師兼教學設計師。請依照以下規劃，幫我做出一個可以直接在課堂使用的教育遊戲。\n`;
+ o+=H('交付要求')+`1. 交付「單一個 index.html 檔」（HTML、CSS、JavaScript 全部寫在同一檔），不需要建置工具；需要外部函式庫時只用 CDN。
+2. 一次輸出完整程式碼，不要省略任何段落，也不要用「其餘同上」之類的寫法。
+3. 介面全部使用繁體中文（台灣用語），文字難度與字體大小適合「${F('grade','年級')}」。
+4. 支援「${opt('device','平板與筆電')}」的觸控與滑鼠操作，畫面自適應，按鈕至少 44px。
+5. 圖片與音效先用 CSS、SVG、emoji 或 Web Audio 產生占位素材，並在程式中集中列出素材清單，方便之後替換成 AI 生成的素材。
+6. 加上中文註解；題目與關卡設定集中放在程式開頭的資料陣列，讓老師不會寫程式也能改題目。
+`;
+ o+=H('教學設定')+`- 學科／領域：${F('subject','學科')}
+- 年級／對象：${F('grade','年級與人數')}
+- 單元：${F('unit','單元名稱')}
+- 遊玩時間：${opt('time','約 10 分鐘')}
+- 學習目標：${F('goals','學生能…（1–3 項）')}
+- 先備知識與常見迷思：${opt('prior','請依單元判斷，並把常見迷思設計成錯誤選項與解析')}
+- 使用情境：${opt('context','課中練習')}
+`;
+ o+=H('遊戲類型')+gt+'\n';
+ o+=H('玩法設計')+`- 故事／情境：${F('story','故事情境')}
+- 玩家角色與任務：${opt('role','依故事設計')}
+- 操作方式：${F('control','點選／拖曳／鍵盤')}
+- 關卡數與難度遞進：${F('levels','例：3 關，辨認 → 分類 → 應用')}
+- 計分規則：${F('score','計分方式')}
+- 限制條件：${opt('limit','不限時')}
+- 答對回饋：${opt('right','音效、動畫與稱讚語')}
+- 答錯回饋：${opt('wrong','給提示與解析，不只顯示「錯了」')}
+- 過關條件與獎勵：${opt('reward','星等與徽章')}
+- 結束畫面：${opt('ending','分數、錯題回顧、再玩一次')}
+- 核心循環：挑戰 → 作答／操作 → 即時回饋 → 獎勵或下一關。
+`;
+ o+=H('前後測與資料儲存')+`- 流程：開始畫面輸入座號 → 前測（${opt('preN','10')} 題）→ 遊戲 → 後測（${opt('postN','10')} 題）${sel.length?'→ 問卷 ':''}→ 結束畫面。
+- 前後測對應相同的學習目標、難度相近但題目不同；題型：${opt('qtype','選擇題')}。
+- 題庫來源：${opt('bank','請依學習目標出題')}。每題附正確答案、解析，並標註對應的學習目標。
+- 記錄：座號、前測分數、後測分數、各題作答、遊玩時間、完成時間。
+- 後台：${store||'未選'}。${storeReq}
+`;
+ if(sel.length)o+=H('遊戲後問卷（Likert 5 點：1 非常不同意 ～ 5 非常同意）')+`請在後測之後加入問卷頁，每題以 1–5 按鈕作答，結果與成績一起儲存。\n\n`+sel.map(I=>`【${I.name}】\n`+I.items.map((r,k)=>`${k+1}. ${r[1]}`).join('\n')).join('\n\n')+'\n';
+ o+=H('視覺風格')+`- 主風格：${F('style','視覺風格')}
+- 風格關鍵字：${opt('keywords',st?st[2]:'依主風格決定')}
+- 色票：${opt('palette','依主風格選擇高對比、色盲友善的配色')}
+- 字型：${opt('font','Noto Sans TC（Google Fonts）')}
+- 主角設定：${opt('hero','依故事設計一位親切的角色')}
+- 畫面比例：${opt('ratio','橫向 16:9，手機直向時自動調整')}
+- 介面元件：${opt('ui','開始按鈕、分數列、對話框、過關畫面')}
+`;
+ const tools=['tImg','tSound','tVoice'].map((k,i)=>S.f[k]?`- ${['圖片','音樂／音效','語音'][i]}工具：${S.f[k]}`:'').filter(Boolean).join('\n');
+ o+=H('AI 素材清單')+`程式完成後，另外列一張素材清單表格：檔名、用途、尺寸、可直接貼給圖片或音效 AI 的英文提示詞。所有圖片提示詞都加上上面的風格關鍵字，確保風格一致。${tools?'\n'+tools:''}
+`;
+ o+=H('發布')+`- 發布平台：${F('platform','GitHub Pages、Netlify 等')}
+- 程式完成後，用條列步驟教我把 index.html 發布到這個平台（寫給完全沒有經驗的老師看）。
+`;
+ o+=H('完成後請自我檢查並回報')+`- [ ] 前測 → 遊戲 → 後測${sel.length?' → 問卷':''} → 結束畫面，全程能走完、沒有錯誤
+- [ ] 每題都有正確答案與解析，內容符合年級程度與學習目標
+- [ ] 平板觸控與手機直向畫面都能操作
+- [ ] 成績${store&&!/截圖|不儲存/.test(store)?'能正確送到後台':'能正確顯示'}
+- [ ] 列出還需要我補充或確認的地方
+`;
+ return o;};
+const updMaster=()=>{const t=$('#mpText');if(!t)return;t.value=masterPrompt();const m=mpMissing();$('#mpStat').textContent=`${t.value.length.toLocaleString()} 字・`+(m.length?`還有 ${m.length} 項必填未完成（提示詞中標為【待填】）`:'必填項目都已完成，可直接交給 AI');$('#mpMiss').innerHTML=m.length?'尚未填寫（點一下前往）：'+m.map(([k,sid,l])=>`<a href="#${sid}">${esc(l)}</a>`).join(''):'';};
+const DEVNOTE='國立清華大學數理教育研究所 吳智鴻教授開發｜AI 教育遊戲開發任務地圖 v4.2｜Copyright (c) 2026~  National Tsing Hua University, Professor Chih-Hung Wu';
 const selRefs=()=>[...new Set(INST.filter(i=>state.sv.includes(i.id)).flatMap(refsOf))].sort();
 const stamp=()=>{const d=new Date();const z=n=>String(n).padStart(2,'0');return `${d.getFullYear()}${z(d.getMonth()+1)}${z(d.getDate())}`;};
 const fileBase=()=>'AI教育遊戲規劃'+(state.f.unit?'_'+state.f.unit.replace(/[\\/:*?"<>|\s]+/g,''):'')+'_'+stamp();
@@ -425,13 +845,18 @@ const printHTML=()=>{const d=new Date();let h=`<h1>AI 教育遊戲開發規劃�
  if(sel.length){h+=`<section><h2>問卷題目（Likert 5 點：1 非常不同意 ～ 5 非常同意）</h2>`;sel.forEach(I=>{h+=`<h3>${esc(I.name)}</h3><table>${I.items.map((r,k)=>`<tr><th>${k+1}. ${esc(r[0])}</th><td>${esc(r[1])}<br><span style="color:#555">${esc(r[2])}</span></td></tr>`).join('')}</table>`});
   h+=`<h2>參考文獻（APA 7）</h2>${selRefs().map(r=>`<p class="ref">${esc(r)}</p>`).join('')}</section>`;}
  return h;};
-const doPrint=()=>{$('#printView').innerHTML=printHTML();try{window.print();}catch(e){toast('請用瀏覽器選單的「列印」');}};
-addEventListener('beforeprint',()=>{$('#printView').innerHTML=printHTML();});
+const printMP=()=>{const d=new Date();return `<h1>給 AI 的完整開發提示詞</h1><p class="pmeta">${esc(state.f.unit||'')}　列印日期：${d.getFullYear()}/${d.getMonth()+1}/${d.getDate()}　使用方式：整份複製，貼給 Claude／ChatGPT／Gemini</p><pre class="mpp">${esc(masterPrompt())}</pre>`;};
+let printMode='mp';
+const pv=()=>(printMode==='ws'?printHTML():printMP())+`<p class="pfoot">${esc(DEVNOTE)}</p>`;
+const doPrint=(m='mp')=>{printMode=m;$('#printView').innerHTML=pv();try{window.print();}catch(e){toast('請用瀏覽器選單的「列印」');}};
+addEventListener('beforeprint',()=>{if(printDoc!==null)return;$('#printView').innerHTML=pv();});
 
-document.addEventListener('input',e=>{const k=e.target.dataset.k;if(k){state.f[k]=e.target.value;save();renderPrompts();}});
+document.addEventListener('input',e=>{const k=e.target.dataset.k;if(k){state.f[k]=e.target.value;save();renderPrompts();if(OPTS[k])syncChips();}});
 document.addEventListener('change',e=>{const t=e.target;if(t.dataset.c){state.c[t.dataset.c]=t.checked;save();progress();}if(t.name==='storage'||t.name==='platform'){state.f[t.name]=t.value;save();renderPrompts();}});
 document.addEventListener('click',e=>{const b=e.target.closest('button,[data-go]');if(!b)return;const d=b.dataset;
- if(d.go){location.hash=d.go;}
+ if(d.ok){toggleOpt(d.ok,d.ov);}
+ else if(d.fillall){let n=0;STEPS.find(x=>x.id===d.fillall).fields.forEach(([k])=>{if(DEF[k]&&!(state.f[k]||'').trim()){state.f[k]=DEF[k];const el=$('#f-'+k);if(el)el.value=DEF[k];n++;}});save();renderPrompts();syncChips();toast(n?`已帶入 ${n} 個預設值`:'這一關都已填寫');}
+ else if(d.go){location.hash=d.go;}
  else if(d.copy){const [sid,j]=d.copy.split('-');copy(promptText(sid,+j));}
  else if(d.sup){if(d.sup==='back'){gSuper=null;}else{gSuper=+d.sup;gCat='全部';}renderGames();}
  else if(d.gc){gCat=d.gc;renderGames();}
@@ -446,8 +871,11 @@ document.addEventListener('click',e=>{const b=e.target.closest('button,[data-go]
  else if(d.add){const id=d.add;state.sv=state.sv.includes(id)?state.sv.filter(x=>x!==id):[...state.sv,id];save();renderInst();renderPrompts();}
  else if(b.id==='copySurvey'){state.sv.length?copy(surveyText()):toast('請先加入至少一個量表');}
  else if(b.id==='copyAll'){copy(allText());}
- else if(b.id==='printBtn'){doPrint();}
- else if(b.id==='dlMd'){dl(fileBase()+'.md',allText(),'text/markdown;charset=utf-8');}
+ else if(b.id==='printBtn'){doPrint('mp');}
+ else if(b.id==='dlMd'){dl(fileBase()+'.md','# 給 AI 的完整開發提示詞\n\n```text\n'+masterPrompt()+'```\n\n---\n\n'+allText()+'\n---\n'+DEVNOTE+'\n','text/markdown;charset=utf-8');}
+ else if(b.id==='mpCopy'){copy(masterPrompt());}
+ else if(b.id==='mpTxt'){dl(fileBase()+'_AI開發提示詞.txt',masterPrompt(),'text/plain;charset=utf-8');}
+ else if(b.id==='printWs'){doPrint('ws');}
  else if(b.id==='dlJson'){dl(fileBase()+'.json',JSON.stringify({app:'AIgameplan',version:2,exported:new Date().toISOString(),state},null,2),'application/json');}
  else if(b.id==='reset'){if(b.dataset.armed){state={f:{},c:{},sv:[]};save();location.reload();}else{b.dataset.armed='1';b.textContent='再按一次確認清除';setTimeout(()=>{delete b.dataset.armed;b.textContent='清除重來'},3000);}}});
 document.addEventListener('change',async e=>{if(e.target.id!=='importFile')return;const f=e.target.files[0];if(!f)return;try{const o=JSON.parse(await f.text());const st=o.state||o;if(!st||typeof st!=='object'||!('f' in st))throw 0;state={f:{},c:{},sv:[],...st};save();toast('已匯入備份');setTimeout(()=>location.reload(),600);}catch(err){toast('檔案格式不正確，請選擇本網站下載的備份檔');}e.target.value='';});
@@ -455,6 +883,25 @@ document.addEventListener('keydown',e=>{const g=e.target.closest&&e.target.close
 
 addEventListener('hashchange',()=>{show();scrollTo(0,0);});
 renderGames();renderStyles();renderInst();renderPrompts();progress();show();
+const WSP=new URLSearchParams(location.search).get('ws');
+if(WSP){try{wsCfg=Object.assign({t:'AI 教育遊戲開發學習單',tc:'',d:'',m:'i',n:4,s:STEPS.map(s=>s.id),lock:null},b64d(WSP));}catch(e){wsCfg=null;}
+ document.body.classList.add('wsmode');
+ if(!wsCfg){$('#wsfill').innerHTML='<div class="wrap"><h1>學習單連結不完整</h1><p>請向老師重新取得連結。</p></div>';}
+ else{WSKEY='aiEduWS_'+hashStr(WSP);WS={meta:{grp:'',mem:[]},sel:{},oth:{},txt:{},sv:[],c:{},k:{}};try{const r=localStorage.getItem(WSKEY);if(r)WS=Object.assign(WS,JSON.parse(r));}catch(e){}
+  document.title=wsCfg.t+'｜線上學習單';renderWsFill();wsEvents();}}
+else{renderWsGen();
+ document.addEventListener('input',e=>{const k=e.target.dataset.cfg;if(!k)return;wsCfg[k]=k==='n'?+e.target.value:e.target.value;refreshWsGen();});
+ document.addEventListener('change',e=>{const t=e.target;if(t.name==='wsm'){wsCfg.m=t.value;refreshWsGen();}
+  else if(t.dataset.wss){const s=new Set(wsCfg.s);t.checked?s.add(t.dataset.wss):s.delete(t.dataset.wss);wsCfg.s=STEPS.map(x=>x.id).filter(id=>s.has(id));refreshWsGen();}
+  else if(t.id==='wsLock'){wsCfg.lock=t.checked?Object.fromEntries(LOCKK.map(([k])=>[k,(state.f[k]||'').trim()])):null;renderWsGen();saveCfg();}
+  else if(t.dataset.cfg==='n'){wsCfg.n=+t.value;refreshWsGen();}});
+ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.id==='wsCopyLink'){if(!wsCfg.s.length){toast('請至少選一個任務');return;}copy(wsLink());}
+  else if(b.id==='wsDoc0'){dlDoc(wsCfg,null);}
+  else if(b.id==='wsPdf0'){printWsDoc(wsCfg,null);}
+  else if(b.id==='wsAll'){wsCfg.s=STEPS.map(s=>s.id);renderWsGen();saveCfg();}
+  else if(b.id==='wsCore'){wsCfg.s=STEPS.slice(0,8).map(s=>s.id);renderWsGen();saveCfg();}});}
+
 }
 </script>
 </body>

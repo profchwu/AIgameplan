@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>夜市小老闆：百分率理財挑戰｜範例遊戲</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+/* ===== 配色：夜市暖色系（扁平向量風） ===== */
+:root{--night:#1f2340;--night2:#2c3160;--lamp:#ffcf3a;--red:#e8473b;--green:#2fb344;--cream:#fff8e6;--ink:#1f2340;--muted:#6b6f8c}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Noto Sans TC",sans-serif;background:var(--night);color:var(--ink);min-height:100vh;display:flex;flex-direction:column;align-items:center}
+.stage{width:min(960px,100%);padding:16px;flex:1;display:flex;flex-direction:column}
+.top{display:flex;gap:10px;align-items:center;color:#fff;font-weight:700;margin-bottom:10px;flex-wrap:wrap}
+.top .pill{background:var(--night2);padding:6px 12px;border-radius:999px;font-size:15px}
+.top .sp{flex:1}
+.card{background:var(--cream);border-radius:22px;padding:24px;box-shadow:0 10px 30px rgba(0,0,0,.35);flex:1;display:flex;flex-direction:column}
+h1{font-size:clamp(28px,5vw,44px);margin:0 0 6px;font-weight:900}
+h2{font-size:24px;margin:0 0 10px}
+p{font-size:18px;line-height:1.6;margin:6px 0}
+.btn{font:inherit;font-size:19px;font-weight:700;min-height:52px;padding:10px 22px;border-radius:14px;border:3px solid var(--ink);background:#fff;color:var(--ink);cursor:pointer;box-shadow:0 4px 0 var(--ink)}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+.btn.pri{background:var(--lamp)}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+input.seat{font:inherit;font-size:22px;width:140px;padding:10px 14px;border-radius:12px;border:3px solid var(--ink)}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}
+.opt{font:inherit;font-size:20px;font-weight:700;min-height:64px;padding:12px;border-radius:16px;border:3px solid var(--ink);background:#fff;cursor:pointer;text-align:left}
+.opt.ok{background:#d7f5dd;border-color:var(--green)}
+.opt.no{background:#ffe0dc;border-color:var(--red)}
+.opt:disabled{cursor:default}
+.fb{margin-top:14px;padding:14px 16px;border-radius:14px;font-size:17px;line-height:1.6;display:none}
+.fb.show{display:block}.fb.ok{background:#e6f8ea}.fb.no{background:#fff0ee}
+.q{font-size:22px;font-weight:700;line-height:1.6}
+.scene{display:flex;gap:18px;align-items:center}
+.scene svg{flex:none;width:200px;height:auto}
+.prog{height:10px;background:#e8e2cf;border-radius:99px;overflow:hidden;margin:6px 0 14px}.prog i{display:block;height:100%;background:var(--lamp);transition:width .3s}
+.likert{display:flex;gap:8px;margin:6px 0 14px}.likert button{flex:1;min-height:48px;font:inherit;font-size:18px;font-weight:700;border-radius:12px;border:3px solid var(--ink);background:#fff;cursor:pointer}.likert button[aria-pressed=true]{background:var(--lamp)}
+table{border-collapse:collapse;width:100%;font-size:17px}td,th{border-bottom:1px solid #e3dcc6;padding:8px;text-align:left}
+.big{font-size:44px;font-weight:900}
+.coin{display:inline-block;animation:pop .5s}
+@keyframes pop{0%{transform:scale(.4)}70%{transform:scale(1.2)}100%{transform:scale(1)}}
+.foot{color:#aab;font-size:12px;padding:10px;text-align:center}
+@media (max-width:640px){.opts{grid-template-columns:1fr}.scene{flex-direction:column}.scene svg{width:150px}}
+</style>
+</head>
+<body>
+<div class="stage">
+ <div class="top"><span>🏮 夜市小老闆</span><span class="sp"></span><span class="pill" id="hSeat">座號 —</span><span class="pill" id="hMoney">💰 0 元</span><span class="pill" id="hHeart">❤️❤️❤️</span></div>
+ <div class="card" id="view"></div>
+</div>
+<div class="foot">範例遊戲：用「AI 教育遊戲開發任務地圖」規劃後交給 AI 製作｜國立清華大學數理教育研究所 吳智鴻教授開發｜Copyright (c) 2026~ National Tsing Hua University, Professor Chih-Hung Wu</div>
+<script>
+/* ===== 題目資料：老師可直接修改 ===== */
+const PRE=[ // 前測 5 題
+ {q:'250 元的 20% 是多少元？',o:['25 元','50 元','200 元','230 元'],a:1,e:'20% = 0.2，250 × 0.2 = 50 元。',g:'百分率'},
+ {q:'一件 400 元的衣服打八折，要付多少元？',o:['80 元','320 元','360 元','480 元'],a:1,e:'打八折＝付原價的 80%，400 × 0.8 = 320 元。',g:'折扣'},
+ {q:'成本 60 元，想賺成本的 25%，售價應訂多少元？',o:['75 元','85 元','15 元','45 元'],a:0,e:'利潤 = 60 × 25% = 15 元，售價 = 60 + 15 = 75 元。',g:'利潤'},
+ {q:'存 1000 元，年利率 2%（單利），1 年後的利息是多少元？',o:['2 元','20 元','200 元','1020 元'],a:1,e:'利息 = 本金 × 利率 × 時間 = 1000 × 0.02 × 1 = 20 元。',g:'利息'},
+ {q:'原價 500 元，現在賣 400 元，打了幾折？',o:['二折','八折','九折','七五折'],a:1,e:'400 ÷ 500 = 0.8，也就是原價的 80%，打八折。',g:'折扣'}];
+const POST=[ // 後測 5 題（同目標、不同數字）
+ {q:'320 元的 25% 是多少元？',o:['32 元','64 元','80 元','240 元'],a:2,e:'25% = 0.25，320 × 0.25 = 80 元。',g:'百分率'},
+ {q:'一雙 600 元的鞋子打七五折，要付多少元？',o:['150 元','450 元','525 元','75 元'],a:1,e:'七五折 = 75%，600 × 0.75 = 450 元。',g:'折扣'},
+ {q:'成本 80 元，想賺成本的 30%，售價應訂多少元？',o:['24 元','104 元','110 元','56 元'],a:1,e:'利潤 = 80 × 30% = 24 元，售價 = 80 + 24 = 104 元。',g:'利潤'},
+ {q:'存 2000 元，年利率 1.5%（單利），2 年後的利息共多少元？',o:['30 元','60 元','300 元','2060 元'],a:1,e:'2000 × 0.015 × 2 = 60 元。',g:'利息'},
+ {q:'原價 250 元，現在賣 200 元，打了幾折？',o:['二折','七折','八折','九折'],a:2,e:'200 ÷ 250 = 0.8，打八折。',g:'折扣'}];
+/* 遊戲關卡：三天夜市 */
+const DAYS=[
+ {name:'第 1 天：開攤定價',goal:'用百分率算出售價與利潤',item:'珍珠奶茶',qs:[
+  {q:'一杯珍奶成本 40 元，你想賺成本的 50%。售價該訂多少？',o:['20 元','60 元','90 元','45 元'],a:1,e:'利潤 = 40 × 50% = 20 元；售價 = 40 + 20 = 60 元。',earn:20,hint:'先算利潤，再加回成本。'},
+  {q:'今天賣出 30 杯，每杯賺 20 元，總利潤是多少？',o:['50 元','600 元','1200 元','300 元'],a:1,e:'20 × 30 = 600 元。',earn:60,hint:'每杯利潤 × 杯數。'},
+  {q:'隔壁攤成本 50 元、售價 65 元，他的利潤是成本的幾 %？',o:['15%','30%','65%','23%'],a:1,e:'利潤 15 元，15 ÷ 50 = 0.3 = 30%。',earn:30,hint:'利潤 ÷ 成本。'}]},
+ {name:'第 2 天：週年慶折扣',goal:'計算折扣後的價格',item:'雞排',qs:[
+  {q:'雞排原價 80 元，週年慶打九折，售價多少？',o:['8 元','72 元','70 元','88 元'],a:1,e:'九折 = 90%，80 × 0.9 = 72 元。',earn:30,hint:'打 X 折 = 付原價的 X0%。'},
+  {q:'買 2 份打八折（原價每份 80 元），客人要付多少？',o:['128 元','144 元','160 元','64 元'],a:0,e:'80 × 2 = 160，160 × 0.8 = 128 元。',earn:40,hint:'先算總價，再打折。'},
+  {q:'哪個比較便宜？A：打八折　B：先折 10 元再打九折（原價 80 元）',o:['A 比較便宜','B 比較便宜','一樣','無法比較'],a:1,e:'A：80 × 0.8 = 64 元；B：(80 − 10) × 0.9 = 63 元，B 比較便宜。',earn:50,hint:'兩個都算出來再比較。'}]},
+ {name:'第 3 天：存錢與投資',goal:'計算利息，認識投資風險',item:'存錢筒',qs:[
+  {q:'把 1000 元存銀行，年利率 2%（單利），3 年後利息共多少？',o:['20 元','60 元','600 元','1060 元'],a:1,e:'1000 × 0.02 × 3 = 60 元。',earn:60,hint:'本金 × 利率 × 年數。'},
+  {q:'若改成複利（每年利息也會生利息），1000 元年利率 10%，2 年後本利和是多少？',o:['1200 元','1210 元','1100 元','1020 元'],a:1,e:'第 1 年 1000 × 1.1 = 1100；第 2 年 1100 × 1.1 = 1210 元。',earn:80,hint:'每年都乘以 1.1。'},
+  {q:'同樣存 2 年、年利率 10%，複利比單利多賺多少？',o:['0 元','10 元','100 元','210 元'],a:1,e:'單利本利和 1200 元，複利 1210 元，多 10 元。',earn:80,hint:'把兩種算法都算出來相減。'},
+  {q:'小老闆有 1000 元，想讓錢慢慢變多，又不怕一次全部賠光。哪個做法最好？',o:['全部買同一家公司的股票','一部分存銀行，一部分分散投資不同標的','全部借給剛認識的網友','全部放在床底下'],a:1,e:'投資可能賺也可能賠；把錢分散在存款和不同的投資，就算其中一項賠錢，也不會全部損失，這叫「分散風險」。',earn:100,hint:'想想看：如果其中一項賠錢，會不會全部都沒了？'}]}];
+const SURVEY=['這個遊戲能吸引我的注意力。','遊戲內容和我的生活有關。','我有信心算對百分率的題目。','完成遊戲讓我覺得有成就感。'];
+
+/* ===== 狀態 ===== */
+const S={seat:'',pre:[],post:[],game:[],money:0,heart:3,survey:[],t0:0,step:'start',d:0,i:0};
+const $=s=>document.querySelector(s);const V=$('#view');
+const hud=()=>{$('#hSeat').textContent='座號 '+(S.seat||'—');$('#hMoney').innerHTML='💰 <span class="coin">'+S.money+'</span> 元';$('#hHeart').textContent='❤️'.repeat(S.heart)+'🤍'.repeat(3-S.heart);};
+/* 音效：Web Audio 產生（之後可換成 AI 生成音效） */
+let ac;const beep=(f,d=.12,t='sine')=>{try{ac=ac||new AudioContext();const o=ac.createOscillator(),g=ac.createGain();o.type=t;o.frequency.value=f;g.gain.value=.08;o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+d);}catch(e){}};
+const good=()=>{beep(660);setTimeout(()=>beep(880),120);},bad=()=>beep(200,.25,'square');
+/* 攤位插圖（SVG 占位素材） */
+const STALL=item=>`<svg viewBox="0 0 200 170" aria-hidden="true"><rect x="20" y="70" width="160" height="90" rx="8" fill="#e8473b"/><path d="M10 70h180l-14-40H24z" fill="#ffcf3a"/><path d="M24 30h152" stroke="#1f2340" stroke-width="4"/>${[0,1,2,3,4].map(i=>`<path d="M${10+i*36} 70q18 20 36 0" fill="${i%2?'#fff':'#ffcf3a'}" stroke="#1f2340" stroke-width="2"/>`).join('')}<rect x="50" y="96" width="100" height="34" rx="6" fill="#fff8e6"/><text x="100" y="120" text-anchor="middle" font-size="18" font-weight="900" fill="#1f2340">${item}</text><circle cx="40" cy="22" r="10" fill="#ffcf3a"><animate attributeName="opacity" values="1;.5;1" dur="1.2s" repeatCount="indefinite"/></circle><circle cx="160" cy="22" r="10" fill="#ffcf3a"><animate attributeName="opacity" values=".5;1;.5" dur="1.2s" repeatCount="indefinite"/></circle></svg>`;
+
+/* ===== 畫面 ===== */
+const start=()=>{S.step='start';V.innerHTML=`<div class="scene">${STALL('夜市')}<div><h1>夜市小老闆</h1><p>在夜市擺攤三天：定價、打折、存錢與投資。每答對一題就能賺錢，答錯會失去一顆愛心，但會看到解析。</p><p><b>學習目標：</b>能用百分率計算利潤、折扣與利息，並知道投資有風險、要分散。</p></div></div>
+ <div class="row" style="margin-top:18px"><label style="font-size:20px;font-weight:700">輸入座號 <input class="seat" id="seat" inputmode="numeric" placeholder="例：12"></label><button class="btn pri" id="go">開始前測 →</button></div>`;
+ $('#go').onclick=()=>{S.seat=$('#seat').value.trim();if(!S.seat){$('#seat').focus();return;}S.t0=Date.now();hud();quiz('pre',0);};};
+const quiz=(k,i)=>{const L=k==='pre'?PRE:POST;const it=L[i];V.innerHTML=`<h2>${k==='pre'?'前測':'後測'}　第 ${i+1} / ${L.length} 題</h2><div class="prog"><i style="width:${i/L.length*100}%"></i></div><p class="q">${it.q}</p><div class="opts">${it.o.map((o,j)=>`<button class="opt" data-j="${j}">${'ABCD'[j]}. ${o}</button>`).join('')}</div>`;
+ V.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{S[k][i]=+b.dataset.j;i+1<L.length?quiz(k,i+1):(k==='pre'?intro(0):survey());});};
+const score=k=>(k==='pre'?PRE:POST).filter((it,i)=>S[k][i]===it.a).length;
+const intro=d=>{const D=DAYS[d];V.innerHTML=`<div class="scene">${STALL(D.item)}<div><h2>${D.name}</h2><p>今天的任務：<b>${D.goal}</b></p><p>共 ${D.qs.length} 題，答對賺錢，答錯扣愛心。</p><button class="btn pri" id="go">開張！</button></div></div>`;$('#go').onclick=()=>play(d,0);};
+const play=(d,i)=>{const D=DAYS[d],it=D.qs[i];V.innerHTML=`<div class="row"><h2 style="margin:0">${D.name}</h2><span class="sp"></span><span style="font-weight:700;color:var(--muted)">第 ${i+1} / ${D.qs.length} 題</span></div><div class="prog"><i style="width:${(DAYS.slice(0,d).reduce((n,x)=>n+x.qs.length,0)+i)/DAYS.reduce((n,x)=>n+x.qs.length,0)*100}%"></i></div>
+ <div class="scene">${STALL(D.item)}<p class="q">${it.q}</p></div><div class="opts">${it.o.map((o,j)=>`<button class="opt" data-j="${j}">${'ABCD'[j]}. ${o}</button>`).join('')}</div><div class="fb" id="fb"></div>`;
+ V.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const j=+b.dataset.j,ok=j===it.a;V.querySelectorAll('.opt').forEach(x=>x.disabled=true);b.classList.add(ok?'ok':'no');V.querySelectorAll('.opt')[it.a].classList.add('ok');
+  S.game.push({d,i,j,ok});if(ok){S.money+=it.earn;good();}else{S.heart=Math.max(0,S.heart-1);bad();}hud();
+  const fb=$('#fb');fb.className='fb show '+(ok?'ok':'no');fb.innerHTML=(ok?`<b>答對了！賺進 ${it.earn} 元 🎉</b><br>`:`<b>差一點！提示：${it.hint}</b><br>`)+'解析：'+it.e+`<div style="margin-top:10px"><button class="btn pri" id="nx">${i+1<D.qs.length?'下一題 →':d+1<DAYS.length?'收攤，前往下一天 →':'完成三天，前往後測 →'}</button></div>`;
+  $('#nx').onclick=()=>{if(S.heart===0&&d+1<DAYS.length){S.heart=1;hud();}i+1<D.qs.length?play(d,i+1):d+1<DAYS.length?intro(d+1):quiz('post',0);};});};
+const survey=()=>{V.innerHTML=`<h2>小問卷（1 非常不同意 ～ 5 非常同意）</h2>${SURVEY.map((q,i)=>`<p style="margin-top:14px"><b>${i+1}. ${q}</b></p><div class="likert">${[1,2,3,4,5].map(n=>`<button data-q="${i}" data-n="${n}" aria-pressed="false">${n}</button>`).join('')}</div>`).join('')}<button class="btn pri" id="go">送出，看成績 →</button>`;
+ V.querySelectorAll('.likert button').forEach(b=>b.onclick=()=>{S.survey[b.dataset.q]=+b.dataset.n;V.querySelectorAll(`[data-q="${b.dataset.q}"]`).forEach(x=>x.setAttribute('aria-pressed',x===b));});
+ $('#go').onclick=end;};
+const end=()=>{const pre=score('pre'),post=score('post'),mins=Math.max(1,Math.round((Date.now()-S.t0)/60000));const wrong=S.game.filter(g=>!g.ok).map(g=>DAYS[g.d].qs[g.i]);
+ try{localStorage.setItem('finance_'+S.seat,JSON.stringify({...S,pre:pre,post:post,at:new Date().toISOString()}));}catch(e){}
+ V.innerHTML=`<h1>收攤結算 🏮</h1><div class="row" style="gap:28px;margin:10px 0 16px"><div><div class="big">${pre} → ${post}</div><p>前測 → 後測（滿分 5）</p></div><div><div class="big">💰 ${S.money}</div><p>三天總收入（元）</p></div><div><div class="big">${'⭐'.repeat(post>=5?3:post>=3?2:1)}</div><p>星等</p></div></div>
+ <p><b>座號 ${S.seat}</b>｜遊玩約 ${mins} 分鐘｜${post>pre?'進步了 '+(post-pre)+' 題，太棒了！':post===pre?'和前測一樣，再玩一次挑戰滿分！':'回顧錯題，再試一次吧！'}</p>
+ ${wrong.length?`<h2 style="margin-top:14px">錯題回顧</h2><table>${wrong.map(w=>`<tr><td>${w.q}</td><td>${w.e}</td></tr>`).join('')}</table>`:'<p>遊戲中全部答對！</p>'}
+ <div class="row" style="margin-top:18px"><button class="btn pri" onclick="location.reload()">再玩一次</button><span style="color:var(--muted)">請截圖這個畫面繳交給老師。</span></div>`;};
+hud();start();
+</script>
+</body>
+</html>

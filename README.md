@@ -1,12 +1,14 @@
 # AI 教育遊戲開發任務地圖
 
-**作者：吳智鴻 教授｜國立清華大學 數理教育研究所**
+**國立清華大學數理教育研究所 吳智鴻教授開發**｜版本 v4.2｜開發日期 2026-11-22｜最後更新 2026-11-30
 
 互動式 checklist 學習單，帶老師與學生用 10 個關卡規劃一個 AI 教育遊戲。
 
 **網站：https://profchwu.github.io/AIgameplan/**
 
-**課程教材（HTML）：https://profchwu.github.io/AIgameplan/course.html**　用這個專案的完整開發過程，教學生用 AI 規劃、開發並部署網站。
+**課程教材（網頁簡報）：https://profchwu.github.io/AIgameplan/course.html**　十個規劃階段的重點與 AI 輔助方式，並以小學生理財遊戲「夜市小老闆」一步一步示範，附實際網站截圖與教學影片。
+
+**範例遊戲：https://profchwu.github.io/AIgameplan/examples/finance/**（給 AI 的完整提示詞：[examples/finance/PROMPT.txt](examples/finance/PROMPT.txt)）
 
 ## 十個關卡
 
@@ -23,7 +25,11 @@
 
 ## 功能
 
+- 多數選項直接勾選；空白欄位按 Tab 帶入預設值，每關也有「本關全部帶入預設值」
+- 92 種遊戲類型各有一張動態示意圖，方便理解與選擇
 - 每一關都有可複製的 AI 提示詞，會自動帶入你填寫的資料
+- 一鍵產生課堂學習單：個人或分組、A4 一頁的討論與檢核清單，可線上填寫或下載 Word／PDF，完成後自動產生 AI 提示詞
+- 匯出頁整合十關內容為「給 AI 的完整開發提示詞」，可複製、下載 .txt 或列印，直接貼給 Claude／ChatGPT／Gemini 製作遊戲
 - 列印／另存 PDF（A4 學習單版面，未填欄位留空白可當紙本使用）
 - 下載規劃檔（.md）、下載與匯入備份檔（.json）
 - 填寫內容只存在使用者自己的瀏覽器，不上傳任何資料
@@ -36,7 +42,9 @@
 
 ## 作者與版權
 
-© 2026 吳智鴻（國立清華大學數理教育研究所）. All rights reserved.
+Copyright (c) 2026~  National Tsing Hua University, Professor Chih-Hung Wu. All rights reserved.
+
+© 2026 吳智鴻（國立清華大學數理教育研究所）
 
 本網站、課程教材與開發紀錄之著作權屬作者所有。歡迎教師於非商業教學場合使用，請註明出處：
 
