@@ -16,6 +16,8 @@
 - 同一組重複繳交會**更新同一列**，不會重複。
 - 以 `=`、`+`、`-`、`@` 開頭的內容會自動加上 `'`，避免被當成公式。
 - 修改程式後要「部署 → 管理部署作業 → 編輯 → 版本選新版本」，網址不變。
+- **換了網址之後，一定要重新複製學生連結或 QR Code**：學生連結裡包含收件網址，舊連結會送到舊程式。
+- 學生按「繳交」後，網站會再向程式查詢該組是否真的寫入（`?check=識別碼`），確認後才顯示「已繳交」。
 
 ## 注意事項
 
@@ -69,8 +71,26 @@ function doPost(e) {
   }
 }
 
-function doGet() {
-  return out({ ok: true, msg: '學習單收件程式運作中' });
+function doGet(e) {
+  let res = { ok: true, msg: '學習單收件程式運作中' };
+  const cb = e && e.parameter && e.parameter.callback;
+  const check = e && e.parameter && e.parameter.check;
+  if (check) {
+    // 查詢某個識別碼是否已繳交（學生端用來確認真的寫入了）
+    try {
+      const ss = SHEET_ID ? SpreadsheetApp.openById(SHEET_ID) : SpreadsheetApp.getActiveSpreadsheet();
+      const sh = ss.getSheetByName(SHEET_NAME);
+      const n = sh ? sh.getLastRow() - 1 : 0;
+      const ids = n > 0 ? sh.getRange(2, 2, n, 1).getValues().map(r => String(r[0])) : [];
+      const i = ids.indexOf(String(check));
+      res = { ok: true, found: i >= 0, row: i >= 0 ? i + 2 : null, total: n };
+    } catch (err) { res = { ok: false, error: String(err) }; }
+  }
+  if (cb && /^[\w$]+$/.test(cb)) {
+    return ContentService.createTextOutput(cb + '(' + JSON.stringify(res) + ')')
+      .setMimeType(ContentService.MimeType.JAVASCRIPT);
+  }
+  return out(res);
 }
 
 function out(o) {
