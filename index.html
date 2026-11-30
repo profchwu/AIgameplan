@@ -281,8 +281,24 @@ footer a{color:var(--teal)}
 @media(max-width:600px){.grid{grid-template-columns:minmax(0,1fr)}.fig{height:300px}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:2px 0}}
 @media(prefers-reduced-motion:reduce){.toast{transition:none}}
 
+body.pvmode{background:#6b6f7a}body.pvmode #wsfill{display:block;padding:0}
+.pvbar{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:14px;padding:10px 16px;background:#1b1d24;color:#fff;font-size:14px}.pvbar b{font-size:16px}.pvbar span{color:#cfd6e0;flex:1}.pvbar button{min-height:36px;padding:6px 14px;border-radius:8px;background:#f2b84b;color:#111;border:0;font-weight:700}.pvbar button+button{background:#2c3140;color:#fff}
+.pvsheet{display:flex;justify-content:center;padding:24px 10px 40px}.pvsheet .wsdocp{background:#fff;width:210mm;min-height:297mm;box-shadow:0 10px 40px rgba(0,0,0,.4);box-sizing:border-box}
+@media print{.pvbar,.pvsheet{display:none}}
+.pvbox{margin-top:18px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+
 /* ===== 任務江湖 ===== */
-#quest .qgame{position:relative;background:#111318;border-radius:18px;overflow:hidden;border:2px solid #1d1b2e;display:grid;grid-template-columns:minmax(0,1fr) 230px}
+#quest .qgame{position:relative;background:#111318;overflow:hidden;display:grid}
+body.qmode header,body.qmode footer,body.qmode nav,body.qmode main{display:none!important}
+body.qmode{overflow:hidden}
+#quest{position:fixed;inset:0;z-index:60;background:#0d0f14;display:none;flex-direction:column;padding:0;margin:0}#quest.cur{display:flex}body.wsmode #quest{display:none!important}
+#quest .qtop{display:flex;align-items:center;gap:14px;padding:8px 14px;background:#1b1d24;color:#fff;border-bottom:1px solid #2f3340;font-size:13px;flex-wrap:wrap}
+#quest .qtop b{font-size:17px;color:#f2b84b}#quest .qsub{color:#9aa3b5}#quest .qkeys{color:#dfe5ee;margin-left:auto}#quest kbd{background:#2c3140;border:1px solid #4a5062;border-radius:5px;padding:1px 6px;font-size:12px}
+#quest .qback{color:#fff;text-decoration:none;background:#2c3140;padding:6px 12px;border-radius:8px;font-weight:700}#quest .qback:hover{background:#3a4050}
+#quest .qhelp{position:relative}#quest .qhelp summary{cursor:pointer;list-style:none;background:#2c3140;padding:6px 10px;border-radius:8px;color:#fff}#quest .qhelp div{position:absolute;right:0;top:36px;width:320px;background:#1b1d24;border:1px solid #4a5062;border-radius:10px;padding:10px 12px;line-height:1.6;z-index:5;color:#dfe5ee}
+#quest .qgame{flex:1;min-height:0;border:0;border-radius:0;grid-template-columns:minmax(0,1fr) 240px}#qwrap{height:100%}#qcv{height:100%}
+@media(max-width:860px){#quest .qgame{grid-template-rows:minmax(0,1fr) 150px;grid-template-columns:1fr}#qside{max-height:none}#quest .qkeys{display:none}}
+
 #qwrap{position:relative;min-height:300px}#qcv{display:block;width:100%;height:auto;background:#0d0f14;image-rendering:pixelated;image-rendering:crisp-edges}
 #qhint{position:absolute;left:50%;top:12px;transform:translateX(-50%);background:#f2b84b;color:#1a1a1a;font-weight:900;font-size:14px;padding:6px 14px;border-radius:999px;box-shadow:0 3px 0 #1a1a1a;white-space:nowrap;pointer-events:none}
 #qflash{position:absolute;left:50%;top:56px;transform:translateX(-50%);background:#c0392b;color:#fff;font-weight:700;font-size:14px;padding:6px 14px;border-radius:999px;pointer-events:none}
@@ -308,7 +324,7 @@ footer a{color:var(--teal)}
 <body>
 <header class="band">
  <div class="wrap">
-  <p class="devline"><b>國立清華大學數理教育研究所 吳智鴻教授開發</b><span>版本 v4.7</span><span>更新 2026-11-30</span></p>
+  <p class="devline"><b>國立清華大學數理教育研究所 吳智鴻教授開發</b><span>版本 v4.7.1</span><span>更新 2026-11-30</span></p>
   <h1>AI 教育遊戲開發任務地圖</h1>
   <p class="headlinks"><a class="hbtn pri" href="#s1">▶ 從第 1 關開始</a><a class="hbtn" href="course.html">🎓 課程教材</a><a class="hbtn" href="course.html#38">▶ 教學影片</a><a class="hbtn" href="examples/finance/">🎮 範例遊戲</a><button class="hbtn" id="loadEx" type="button">載入理財範例</button><button class="hbtn" id="tourBtn" type="button">新手導覽</button></p>
   <div class="toolrow"><span class="tl">獨立工具</span><a class="tool-a" href="#ws"><b>📝 課堂學習單</b><small>一鍵產生上課用學習單</small></a><a class="tool-a" href="#an"><b>📊 成效分析</b><small>上傳 CSV 算前後測</small></a><a class="tool-a" href="#rand"><b>🎲 隨機遊戲</b><small>只填單元，隨機產生提示詞</small></a><a class="tool-a" href="#quest"><b>🏮 任務江湖</b><small>Gather 風 RPG：找 10 位 NPC 完成規劃</small></a></div>
@@ -354,13 +370,11 @@ footer a{color:var(--teal)}
  <p class="optnote" style="margin-top:12px">資料只在你的瀏覽器中計算，不會上傳。</p></div>
 </section>
 <section class="band" id="quest">
- <div class="wrap"><p class="back"><a href="#s1">← 回到 10 個關卡</a></p><h2>🏮 任務江湖 <small style="font-size:14px;font-weight:400">Gather Town 風 · 中式 RPG</small></h2>
- <p class="lead">用方向鍵／WASD 在江湖小鎮走動，靠近 NPC 按 <b>空白鍵</b> 或 <b>X</b> 對話（也可以點右側名單直接傳送）。10 位 NPC 對應 10 個關卡，大多用選的就能作答；答案會同步寫進 10 個關卡。全部完成後到「魔窟」挑戰混沌魔，擊退牠就能拿到完整的 AI 開發提示詞。</p>
+ <div class="qtop"><a class="qback" href="#s1" onclick="setTimeout(()=>location.reload(),60)">← 回到任務地圖</a><b>🏮 任務江湖</b><span class="qsub">Gather Town 風 · 中式 RPG</span><span class="qkeys">方向鍵／WASD 走動 · 靠近 NPC 按 <kbd>空白鍵</kbd> 或 <kbd>X</kbd> 對話 · 右側名單可直接傳送</span><details class="qhelp"><summary>？說明</summary><div>10 位 NPC 對應 10 個關卡，大多用選的就能作答；答案會同步寫進 10 個關卡與學習單。全部完成後到「魔窟」挑戰混沌魔，擊退牠就能拿到完整的 AI 開發提示詞。<br>🎲 目前主題：中式江湖；三隻小豬、太空冒險主題製作中，完成後會隨機切換。</div></details></div>
  <div class="qgame"><div id="qwrap"><canvas id="qcv" width="960" height="560"></canvas><div id="qhint" hidden></div><div id="qflash" hidden></div><div id="qdlg" hidden></div>
   <div id="qpad"><span></span><button data-pad="u">▲</button><span></span><button data-pad="l">◀</button><button data-pad="d">▼</button><button data-pad="r">▶</button><button class="x" data-pad="x">對話</button></div></div>
   <aside id="qside"></aside></div>
- <p class="note" style="font-size:13px;margin-top:10px">🎲 目前主題：中式江湖。三隻小豬、太空冒險主題製作中，完成後會隨機切換。</p>
- </div></section>
+</section>
 <section class="band" id="rand">
  <div class="wrap"><p class="back"><a href="#s1">← 回到 10 個關卡</a></p><h2>🎲 隨機遊戲</h2>
  <p class="lead">只要設定一個單元主題，遊戲類型、玩法、故事、評量、問卷、風格、色票、發布平台都會隨機產生，組成一則完整的開發提示詞。不滿意就再抽一次；喜歡的話可以套用到 10 個關卡再細修。</p>
@@ -676,7 +690,7 @@ const WSCSS=`§{font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",sa
 § h2.ap{font-size:12pt;margin:0 0 5pt;padding:5pt 9pt;background:#2b2d6e;color:#fff;border:2pt solid #1d1b2e;box-shadow:2pt 2pt 0 #1d1b2e}
 § pre.ap{white-space:pre-wrap;word-break:break-word;font-family:inherit;font-size:8.4pt;line-height:1.5;border:2pt solid #1d1b2e;padding:7pt;margin:0;background:#fff}`;
 const wsCss=pref=>WSCSS.replace(/§/g,pref);
-(()=>{const st=document.createElement('style');st.textContent=wsCss('.paper .wsd')+'\n'+wsCss('#printView .wsd')+'\n.paper .wsd{font-size:13px}';document.head.appendChild(st);
+(()=>{const st=document.createElement('style');st.textContent=wsCss('.paper .wsd')+'\n'+wsCss('.pvsheet .wsd')+'\n'+wsCss('#printView .wsd')+'\n.paper .wsd{font-size:13px}';document.head.appendChild(st);
  if(!document.querySelector('link[data-pixfont]')){const l=document.createElement('link');l.rel='stylesheet';l.dataset.pixfont='1';l.href='https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap';document.head.appendChild(l);}})();
 const wsDoc=(cfg,W)=>{const f=W?wsF(W):{};const M=(W&&W.meta)||{};const mem=M.mem||[];
  const bx=on=>`<span class="bx">${on?'✓':''}</span>`;const tasks=STEPS.filter(s=>cfg.s.includes(s.id));
@@ -703,7 +717,7 @@ const dlDoc=(cfg,W)=>{const html=`<html xmlns:o="urn:schemas-microsoft-com:offic
  dl((cfg.t||'學習單').replace(/[\\/:*?"<>|\s]+/g,'')+who+'_'+stamp()+'.doc','﻿'+html,'application/msword');};
 let printDoc=null;
 const printWsDoc=(cfg,W)=>{printDoc=wsDoc(cfg,W);$('#printView').innerHTML=`<div class="wsdocp">${printDoc}</div>`;try{window.print();}catch(e){toast('請用瀏覽器選單的「列印」');}setTimeout(()=>{printDoc=null;},1500);};
-const wsLink=()=>location.origin+location.pathname+'?ws='+b64e(wsCfg);
+const wsLink=()=>location.origin+location.pathname+'?ws='+b64e(wsCfg);const pvLink=()=>location.origin+location.pathname+'?pv='+b64e(wsCfg);
 
 /* ===== 5. 標準 .docx（docx 函式庫）===== */
 const loadScript=src=>new Promise((ok,no)=>{if(document.querySelector(`script[data-src="${src}"]`)){ok();return;}const s=document.createElement('script');s.src=src;s.dataset.src=src;s.onload=ok;s.onerror=()=>no(new Error(src));document.head.appendChild(s);});
@@ -877,8 +891,8 @@ const renderWsGen=()=>{const c=wsCfg;$('#wsGen').innerHTML=`
   <div class="mpbtns"><button type="button" id="gasTest">測試連線</button><span id="gasSt" class="subst"></span></div>
   <p class="optnote"><b>注意：</b>學生連結與 QR Code 裡包含這個網址。<b>每次更換網址後，都要重新複製學生連結或 QR Code</b>，舊連結會送到舊的程式。</p>
   <p class="optnote">學生按「繳交到老師的試算表」後，會寫入「學習單繳交」工作表：組別、組員、每個任務的勾選與構想、完成度、AI 開發提示詞。同一組重複繳交會更新同一列。網址請只透過學習單連結提供給學生。</p></details>
- <h3 style="margin-top:18px">預覽</h3><div class="paper" id="wsPrev">${wsDoc(c,null)}</div>`;};
-const refreshWsGen=()=>{saveCfg();const tg=document.querySelector('.gasbox summary .tag');if(tg)tg.hidden=!wsCfg.gas;$('#wsPrev').innerHTML=wsDoc(wsCfg,null);$('#wsOpen').href=wsLink();$('#wsnWrap').hidden=wsCfg.m!=='g';};
+ <div class="pvbox"><a class="btn pri" id="wsPv" target="_blank" rel="noopener" href="${esc(pvLink())}">👁 全頁預覽學習單（新分頁）</a><span class="optnote">以整頁顯示，和列印／PDF 完全相同；修改設定後重新點一次即可。</span></div>`;};
+const refreshWsGen=()=>{saveCfg();const tg=document.querySelector('.gasbox summary .tag');if(tg)tg.hidden=!wsCfg.gas;$('#wsOpen').href=wsLink();$('#wsPv').href=pvLink();$('#wsnWrap').hidden=wsCfg.m!=='g';};
 
 /* 學生端：線上填寫 */
 let WS=null,WSKEY='';
@@ -1267,7 +1281,7 @@ const renderInst=()=>{const sel=INST.filter(i=>state.sv.includes(i.id));
  <div class="row"><button data-allcite="${I.id}">複製本量表全部文獻</button></div></div>`;};
 
 let page='s1';
-const show=()=>{const h=location.hash.slice(1);page=(STEPS.some(s=>s.id===h)||['finish','ws','an','rand','quest'].includes(h))?h:'s1';document.body.classList.toggle('toolmode',['ws','an','rand','quest'].includes(page));document.querySelectorAll('.tool-a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+page));document.querySelectorAll('section.step,#finish,#ws,#an,#rand,#quest').forEach(x=>x.classList.toggle('cur',x.id===page));document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('cur',a.getAttribute('href')==='#'+page));const t=$('#t-'+page)||document.querySelector(`nav a[href="#${page}"]`);t&&t.scrollIntoView&&t.scrollIntoView({block:'nearest',inline:'center'});drawMap();if(page==='finish')updMaster();if(QUEST){if(page==='quest')QUEST.start();else QUEST.stop();}};
+const show=()=>{const h=location.hash.slice(1);page=(STEPS.some(s=>s.id===h)||['finish','ws','an','rand','quest'].includes(h))?h:'s1';document.body.classList.toggle('toolmode',['ws','an','rand','quest'].includes(page));document.body.classList.toggle('qmode',page==='quest');document.querySelectorAll('.tool-a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+page));document.querySelectorAll('section.step,#finish,#ws,#an,#rand,#quest').forEach(x=>x.classList.toggle('cur',x.id===page));document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('cur',a.getAttribute('href')==='#'+page));const t=$('#t-'+page)||document.querySelector(`nav a[href="#${page}"]`);t&&t.scrollIntoView&&t.scrollIntoView({block:'nearest',inline:'center'});drawMap();if(page==='finish')updMaster();if(QUEST){if(page==='quest')QUEST.start();else QUEST.stop();}};
 const done=s=>s.checks.every((c,j)=>state.c[s.id+'-'+j]);
 const frac=s=>s.checks.filter((c,j)=>state.c[s.id+'-'+j]).length/s.checks.length;
 const svg=$('#mapSvg');
@@ -1451,8 +1465,11 @@ document.addEventListener('keydown',e=>{const g=e.target.closest&&e.target.close
 
 addEventListener('hashchange',()=>{show();scrollTo(0,0);});
 renderGames();renderStyles();renderInst();renderMech();renderPrompts();progress();show();renderPal();
-const WSP=new URLSearchParams(location.search).get('ws');
-if(WSP){try{wsCfg=Object.assign({t:'AI 教育遊戲開發學習單',tc:'',d:'',m:'i',n:4,s:STEPS.map(s=>s.id),lock:null},b64d(WSP));}catch(e){wsCfg=null;}
+const WSP=new URLSearchParams(location.search).get('ws');const PVP=new URLSearchParams(location.search).get('pv');
+if(PVP){let cfg=null;try{cfg=Object.assign({t:'AI 教育遊戲開發學習單',tc:'',d:'',m:'i',n:4,s:STEPS.map(s=>s.id),lock:null},b64d(PVP));}catch(e){}document.body.classList.add('wsmode','pvmode');document.title=(cfg?cfg.t:'學習單')+'｜預覽';
+ $('#wsfill').innerHTML=cfg?`<div class="pvbar"><b>📝 學習單預覽</b><span>${esc(cfg.t)}　·　${cfg.m==='g'?'分組（每組 '+cfg.n+' 人）':'個人'}　·　${cfg.s.length} 個任務</span><button type="button" id="pvPrint">🖨 列印／存成 PDF</button><button type="button" id="pvClose">關閉</button></div><div class="pvsheet"><div class="wsdocp">${wsDoc(cfg,null)}</div></div>`:'<div class="wrap"><h1>預覽連結不完整</h1></div>';
+ if(cfg){$('#pvPrint').addEventListener('click',()=>printWsDoc(cfg,null));$('#pvClose').addEventListener('click',()=>window.close());}}
+else if(WSP){try{wsCfg=Object.assign({t:'AI 教育遊戲開發學習單',tc:'',d:'',m:'i',n:4,s:STEPS.map(s=>s.id),lock:null},b64d(WSP));}catch(e){wsCfg=null;}
  document.body.classList.add('wsmode');
  if(!wsCfg){$('#wsfill').innerHTML='<div class="wrap"><h1>學習單連結不完整</h1><p>請向老師重新取得連結。</p></div>';}
  else{WSKEY='aiEduWS_'+hashStr(WSP);WS={meta:{grp:'',mem:[]},sel:{},oth:{},txt:{},sv:[],c:{},k:{}};try{const r=localStorage.getItem(WSKEY);if(r)WS=Object.assign(WS,JSON.parse(r));}catch(e){}
@@ -1621,7 +1638,7 @@ const bossPick=o=>{const r=B.rounds[B.round];if(o===r.ans){B.hp--;B.round++;rend
 const flash=t=>{el.flash.textContent=t;el.flash.hidden=false;clearTimeout(el.flash._t);el.flash._t=setTimeout(()=>el.flash.hidden=true,1600)};
 const burst=()=>{const b=document.createElement('div');b.className='qburst';b.innerHTML='<span>✦ 任務完成 ✦</span>';el.wrap.appendChild(b);setTimeout(()=>b.remove(),1500)};
 const renderSide=()=>{const e=expOf();el.side.innerHTML=`<h4>任務卷軸 <span>${STEPS.filter(done).length} / 10</span></h4>${STEPS.map((s,i)=>`<button class="qn ${done(s)?'ok':''}" data-tp="${i}"><i>${done(s)?'✓':i+1}</i>${NPC[s.id].n}<small>${s.short}</small></button>`).join('')}<button class="qn boss ${allDone()?'':'lock'}" data-tp="boss"><i>☠</i>混沌魔<small>${allDone()?'可以挑戰':'完成 10 關後解鎖'}</small></button><div class="qxp"><span>EXP ${e.xp} / ${e.max}</span><i style="width:${Math.round(e.xp/e.max*100)}%"></i></div>`};
-const resize=()=>{const r=el.wrap.getBoundingClientRect();cv.width=Math.max(320,Math.floor(r.width));if(innerWidth>860){const sh=el.side.scrollHeight;cv.height=Math.max(sh,Math.floor(Math.min(innerHeight*0.72,r.width*0.62)))}else cv.height=Math.max(360,Math.floor(Math.min(innerHeight*0.6,520)))};
+const resize=()=>{const r=el.wrap.getBoundingClientRect();cv.width=Math.max(320,Math.floor(r.width));cv.height=Math.max(240,Math.floor(r.height))};
 const goTo=i=>{if(i==='boss'){P.x=(BOSS.x+BOSS.w/2)*TS-10;P.y=(BOSS.y+BOSS.h)*TS+12}else{const n=npcPos(i);P.x=n.x;P.y=n.y+30}};
 const start=()=>{if(!cv){cv=document.getElementById('qcv');ctx=cv.getContext('2d');el={wrap:document.getElementById('qwrap'),dlg:document.getElementById('qdlg'),hint:document.getElementById('qhint'),side:document.getElementById('qside'),flash:document.getElementById('qflash')};buildMap();
   addEventListener('keydown',e=>{if(!run)return;if(dlgOpen){if(e.key==='Escape')act('close');return}if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown',' '].includes(e.key))e.preventDefault();keys[e.key]=true;if(e.key===' '||e.key==='x'||e.key==='X'){if(near>=0)openNpc(near);else if(nearBoss)openBoss()}});
