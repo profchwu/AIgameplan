@@ -39,6 +39,7 @@
 
 - [docs/PROMPTS.md](docs/PROMPTS.md)：開發時下給 AI 的提示詞原文
 - [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md)：開發時間軸、設計決定、程式架構與更新方式
+- [docs/CONVERSATION-SUMMARY.md](docs/CONVERSATION-SUMMARY.md)：開發對話重點整理（每一輪的需求、產出、問題與解法，以及待決定的優化建議）
 - [docs/CHATGPT-OPTIMIZE.md](docs/CHATGPT-OPTIMIZE.md)：交給 ChatGPT 繼續優化的提示詞範本
 
 ## 作者與版權
