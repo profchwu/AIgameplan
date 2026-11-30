@@ -4,7 +4,8 @@
 
 - 網站：https://profchwu.github.io/AIgameplan/
 - 課程教材：https://profchwu.github.io/AIgameplan/course.html
-- 原始碼：網站本體只有一個檔案 `index.html`（HTML＋CSS＋JavaScript，約 120 KB，不需要建置工具）
+- 原始碼：網站本體是 `index.html`（HTML＋CSS＋JavaScript，約 220 KB，不需要建置工具）；`vendor/` 放 .docx 與 QR Code 的第三方套件
+- Google 試算表收件：[GAS.md](GAS.md)
 - 範例遊戲：`examples/finance/`；課程圖片與影片：`course/img/`、`course/video/`
 - 對應的提示詞原文：[PROMPTS.md](PROMPTS.md)
 - 交給 ChatGPT 優化的提示詞：[CHATGPT-OPTIMIZE.md](CHATGPT-OPTIMIZE.md)
@@ -32,6 +33,7 @@
 | 20–21 | 匯出列印應是能直接給 AI 的提示詞；頁首頁尾加開發者、日期、版本 | 新增 `masterPrompt()` 把十關整合成一則完整開發提示詞（交付要求、教學設定、玩法、前後測與後台、問卷題目、風格、素材、發布、驗收清單），匯出頁可預覽、複製、下載 .txt、列印；未填的必填項標示【待填】並可點回該關；頁首頁尾加入開發者、版本與日期 | v4.1 |
 | 22–27 | 選項改勾選、Tab 帶入預設值；一鍵產生課堂學習單（一頁、分組、Word／PDF）；92 種遊戲類型動態示意圖；課程教材改版，加入小學生理財遊戲範例、實際截圖與教學影片；教材加作者資訊 | 新增共用選項表 `OPTS`（主網站 chips 與學習單共用）與預設值 `DEF`；新增 `#ws` 學習單產生器與 `?ws=` 學生線上填寫頁；新增 `gIcon()` 92 個 SMIL 動畫 SVG；製作 examples/finance 範例遊戲；用無頭 Chrome 截圖、ffmpeg 合成 3 分鐘教學影片；course.html 重寫為 35 頁 | v4.2 |
 | 28–32 | 頁首作者資訊、學習單按鈕、Tab 帶入；成效分析要有學理與理論問卷；遊戲要規劃記錄變數；學習單精美排版；強化學生的評量設計能力 | 頁首作者列置頂並加入學習單／教材／範例按鈕；Tab 帶入後直接跳下一欄；第 4 關改為「遊戲內評量設計」（證據中心設計 ECD：目標→可觀察行為→記錄變數→指標；結果／歷程／投入三類變數）；第 5 關改為「構面→理論→量表」並寫理由；第 10 關加入 Kirkpatrick 架構、研究設計與分析方法（t 檢定、Cohen’s d、Hake 學習增益）及 APA 文獻；學習單改為依階段配色的精美一頁版；範例遊戲加入逐題記錄與 CSV 下載；教材新增 3 頁評量設計投影片、影片重製 | v4.2.1 |
+| 37–45 | 標準 .docx、QR Code、成效分析小工具、新手導覽與載入範例、分享預覽圖；學習單收件到 Google 試算表；44 種風格示意圖；色票自動產生；學習單彩色像素遊戲風；所有輸入框 Tab 帶入；影片配音 | `vendor/` 內建 docx 與 qrcode；`dlDocx()`、`showQR()`；`#an` 成效分析頁（成對 t 檢定、Cohen’s d、Hake g、各目標答對率）；`showTour()`、`loadExample()`；og.png、favicon；`GAS_CODE` 與 `wsSubmit()`（同一組重交更新同一列，見 docs/GAS.md）；`sIcon()` 44 個 SVG；`genPals()` 依風格與色彩學產生色票並檢查對比；學習單改為 STAGE／XP／寶箱的像素任務看板，列印與預覽共用同一份 HTML；`tabFill()` 適用全站輸入框；影片以 MeloTTS 離線產生中文配音 | v4.3 |
 
 ## 2. 重要設計決定
 
