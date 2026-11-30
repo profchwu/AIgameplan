@@ -109,7 +109,7 @@ body.wsmode #wsfill{display:block}
 #wsMP{width:100%;min-height:320px;margin-top:10px;font:13px/1.6 ui-monospace,Menlo,Consolas,monospace;padding:12px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:inherit;box-sizing:border-box}
 #wsMiss span{display:inline-block;margin:2px 4px;padding:1px 8px;border-radius:999px;background:#fff3c4;color:#5c4400}
 .linkbtn{background:none;border:0;color:var(--coral,#e8473b);text-decoration:underline;cursor:pointer;font:inherit;padding:0 4px;min-height:0}
-nav a.wstab{margin-left:auto;font-weight:700}
+nav a.wstab{font-weight:700}
 .wsintro{margin:8px 0 0;font-size:14px;color:var(--muted)}
 .wdet{margin-top:10px;border-top:1px dashed var(--line);padding-top:8px}.wdet summary{cursor:pointer;font-weight:700;font-size:14px;color:var(--coral,#e8473b)}
 .paper .onepage h1{font-size:20px}.paper .meta{font-size:13px;margin:0 0 4px}.paper table.one td.ck{line-height:1.8}.paper table.one td.idea{height:52px}.paper table.res td{height:40px}.paper .pb{border-top:2px dashed #aaa;margin:16px 0}
@@ -117,7 +117,12 @@ nav a.wstab{margin-left:auto;font-weight:700}
 @media (prefers-reduced-motion:reduce){.gicon *{animation:none!important}}
 .fillbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin:10px 0;padding:8px 12px;border:1.5px dashed var(--line);border-radius:12px;font-size:13.5px;color:var(--muted)}
 .fillbar button{min-height:36px;padding:4px 12px;font-size:14px}kbd{display:inline-block;padding:0 6px;border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;font:12px ui-monospace,monospace;background:var(--bg)}
-.devline{margin:2px 0 6px;font-size:13px;font-weight:700;opacity:.85}
+.devline{margin:0 0 4px;font-size:14px;font-weight:700}
+html body header .devline,html body header .headlinks{grid-column:1/-1}
+.headlinks{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 0}
+.hbtn{display:inline-flex;align-items:center;min-height:38px;padding:4px 14px;border-radius:999px;border:2px solid var(--bandink,#1d1b2e);color:var(--bandink,#1d1b2e);text-decoration:none;font-weight:700;font-size:14px;background:rgba(255,255,255,.55)}
+.hbtn.pri{background:var(--bandink,#1d1b2e);color:#fff}
+nav a.wstab{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .devline span{margin-left:10px;padding:1px 8px;border-radius:999px;background:rgba(0,0,0,.08);font-weight:600}
 .mp{margin-top:14px;padding:16px;border:2px solid currentColor;border-radius:16px;background:var(--panel)}
 .mphead{display:flex;flex-wrap:wrap;gap:10px;align-items:baseline;justify-content:space-between;margin-bottom:8px}
@@ -235,8 +240,9 @@ footer a{color:var(--teal)}
 <body>
 <header class="band">
  <div class="wrap">
+  <p class="devline"><b>國立清華大學數理教育研究所 吳智鴻教授開發</b><span>版本 v4.2</span><span>更新 2026-11-30</span></p>
   <h1>AI 教育遊戲開發任務地圖</h1>
-  <p class="devline">國立清華大學數理教育研究所 吳智鴻教授開發<span>版本 v4.2</span><span>更新 2026-11-30</span></p>
+  <p class="headlinks"><a class="hbtn pri" href="#ws">📝 一鍵產生課堂學習單</a><a class="hbtn" href="course.html">🎓 課程教材</a><a class="hbtn" href="examples/finance/">🎮 範例遊戲</a></p>
   <p class="sub">十個關卡帶你從選單元走到上線與成效分析，一關一頁。勾完一關的檢核項目就算過關；你填的資料會自動帶進每一關的 AI 提示詞。</p>
   <div class="hud"><span class="big" id="pct">0%</span><span id="cleared">已過 0 / 10 關</span><span id="saveNote"></span></div>
   <div class="fig" id="map"><svg id="mapSvg" role="img" aria-label="十個關卡的進度地圖"></svg></div>
@@ -432,12 +438,15 @@ const DEF={subject:'自然科學',grade:'國小五年級，28 人',unit:'植物�
  bug1:'平板上拖曳沒有反應',bug2:'第 2 關太難，多數學生卡關',bug3:'答錯音效太大聲',
  r1:'很快產生可以玩的原型、題目與素材',r2:'題目答案與解析要逐題核對；圖片風格要統一',r3:'加入排行榜與錯題本',why:'這個類型能讓學生反覆練習，符合學習目標的層次'};
 const defPh=k=>DEF[k]?`按 Tab 帶入：${DEF[k].split('\n')[0]}`:'';
-const tabFill=e=>{if(e.key!=='Tab'||e.shiftKey)return;const el=e.target;const k=el.dataset.k||el.dataset.wtxt;if(!k||!DEF[k]||el.tagName==='SELECT'||String(el.value).trim())return;
- el.value=DEF[k];el.dispatchEvent(new Event('input',{bubbles:true}));};
+const tabFill=e=>{if(e.key!=='Tab'||e.shiftKey)return;const el=e.target;const k=el.dataset.k||el.dataset.wtxt;if(!k||el.tagName==='SELECT')return;
+ if(DEF[k]&&!String(el.value).trim()){el.value=DEF[k];el.dispatchEvent(new Event('input',{bubbles:true}));}
+ /* 直接跳到下一個文字欄位（略過選項按鈕） */
+ const sel=el.dataset.k?'input[data-k],textarea[data-k]':'input[data-wtxt],textarea[data-wtxt]';const all=[...document.querySelectorAll(sel)].filter(x=>x.offsetParent!==null);const nx=all[all.indexOf(el)+1];
+ if(nx){e.preventDefault();nx.focus();}};
 document.addEventListener('keydown',tabFill);
 const SEP='、';
 const splitV=v=>String(v||'').split(/[、,，]\s*/).map(x=>x.trim()).filter(Boolean);
-const chipsHTML=k=>{const o=OPTS[k];if(!o)return '';const cur=splitV(state.f[k]);return `<div class="chips optchips" role="group" aria-label="${o[0]?'可複選':'單選'}">${o[1].map(v=>`<button type="button" data-ok="${k}" data-ov="${esc(v)}" aria-pressed="${cur.includes(v)}">${o[0]?'☐ ':''}${esc(v)}</button>`).join('')}<small class="optnote">${o[0]?'可複選，也可在上方輸入其他':'單選，也可在上方輸入其他'}</small></div>`;};
+const chipsHTML=k=>{const o=OPTS[k];if(!o)return '';const cur=splitV(state.f[k]);return `<div class="chips optchips" role="group" aria-label="${o[0]?'可複選':'單選'}">${o[1].map(v=>`<button type="button" tabindex="-1" data-ok="${k}" data-ov="${esc(v)}" aria-pressed="${cur.includes(v)}">${o[0]?'☐ ':''}${esc(v)}</button>`).join('')}<small class="optnote">${o[0]?'可複選，也可在上方輸入其他':'單選，也可在上方輸入其他'}</small></div>`;};
 const toggleOpt=(k,v)=>{const o=OPTS[k];let cur=splitV(state.f[k]);if(o[0])cur=cur.includes(v)?cur.filter(x=>x!==v):[...cur,v];else{const others=cur.filter(x=>!o[1].includes(x));cur=cur.includes(v)?others:[v,...others];}
  state.f[k]=cur.join(SEP);const el=$('#f-'+k);if(el)el.value=state.f[k];save();renderPrompts();
  document.querySelectorAll(`[data-ok="${k}"]`).forEach(b=>{const on=splitV(state.f[k]).includes(b.dataset.ov);b.setAttribute('aria-pressed',on);b.textContent=(o[0]?(on?'☑ ':'☐ '):'')+b.dataset.ov;});};
@@ -698,12 +707,12 @@ const custom={
 
 $('#steps').innerHTML=STEPS.map((s,i)=>`<section class="step band" id="${s.id}"><div class="wrap">
  <div class="sh"><div class="num">${i+1}</div><h2>${s.title}</h2></div><p class="lead">${s.lead}</p>
- ${s.custom?custom[s.custom]():''}${s.fields?`<div class="fillbar"><span>空白欄位按 <kbd>Tab</kbd> 就會帶入預設值，再依需要修改。</span><button type="button" data-fillall="${s.id}">本關全部帶入預設值</button></div>`:''}${fieldHTML(s)}
+ ${s.custom?custom[s.custom]():''}${s.fields?`<div class="fillbar"><span>⌨️ <b>不用打字：</b>點進空白欄位按 <kbd>Tab</kbd>，就會帶入灰色的預設值並跳到下一欄；有選項的欄位直接點選。</span><button type="button" data-fillall="${s.id}">本關全部帶入預設值</button></div>`:''}${fieldHTML(s)}
  <ul class="checks">${s.checks.map((c,j)=>`<li><label><input type="checkbox" data-c="${s.id}-${j}" ${state.c[s.id+'-'+j]?'checked':''}><span>${c}</span></label></li>`).join('')}</ul>
  ${s.prompts.map((p,j)=>`<div class="prompt"><div class="ph"><span>AI 提示詞：${p[0]}</span><button data-copy="${s.id}-${j}">複製</button></div><pre id="p-${s.id}-${j}"></pre></div>`).join('')}
  <div class="pager">${i?`<a class="btn" href="#${STEPS[i-1].id}">← 上一關：${STEPS[i-1].short}</a>`:'<span></span>'}<a class="btn pri" href="#${i<STEPS.length-1?STEPS[i+1].id:'finish'}">${i<STEPS.length-1?'下一關：'+STEPS[i+1].short+' →':'前往匯出 →'}</a></div>
 </div></section>`).join('');
-$('#tabs').innerHTML=STEPS.map((s,i)=>`<a href="#${s.id}" id="t-${s.id}">${i+1} ${s.short}</a>`).join('')+'<a href="#finish">匯出／列印</a><a href="#ws" class="wstab">課堂學習單</a>';
+$('#tabs').innerHTML='<a href="#ws" class="wstab">📝 課堂學習單</a>'+STEPS.map((s,i)=>`<a href="#${s.id}" id="t-${s.id}">${i+1} ${s.short}</a>`).join('')+'<a href="#finish">匯出／列印</a>';
 
 const promptText=(sid,j)=>STEPS.find(s=>s.id===sid).prompts[j][1]().replace(/⟦([^⟧]*)⟧/g,'【$1】');
 const renderPrompts=()=>STEPS.forEach(s=>s.prompts.forEach((p,j)=>{$('#p-'+s.id+'-'+j).innerHTML=esc(p[1]()).replace(/⟦([^⟧]*)⟧/g,'<mark>【$1】</mark>')}));
