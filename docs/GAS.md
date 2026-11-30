@@ -14,6 +14,7 @@
 工作表「學習單繳交」，每一組（或每位學生）一列：繳交時間、識別碼、學習單、授課教師、上課日期、作答方式、組別、座號／姓名／分工、思考檢核完成數、十個任務各自的「已想過」與「構想」、必填未完成、給 AI 的完整開發提示詞、原始資料（JSON）。
 
 - 同一組重複繳交會**更新同一列**，不會重複。
+- 建立表頭時會自動設定欄寬與換行：「給 AI 的完整開發提示詞」欄 600 px 並自動換行，「構想」欄 260 px，「原始資料」欄縮窄並裁切。已有表頭的試算表不會重設；要套用請刪除工作表讓它重建，或手動調整。
 - 以 `=`、`+`、`-`、`@` 開頭的內容會自動加上 `'`，避免被當成公式。
 - 修改程式後要「部署 → 管理部署作業 → 編輯 → 版本選新版本」，網址不變。
 - **換了網址之後，一定要重新複製學生連結或 QR Code**：學生連結裡包含收件網址，舊連結會送到舊程式。
@@ -52,7 +53,9 @@ function doPost(e) {
     if (sh.getLastRow() === 0) {
       sh.appendRow(header);
       sh.setFrozenRows(1);
+      sh.setFrozenColumns(2);
       sh.getRange(1, 1, 1, header.length).setFontWeight('bold').setBackground('#ffcf3a');
+      formatColumns(sh, header);
     }
     // 避免儲存格內容被當成公式
     const safe = v => (typeof v === 'string' && /^[=+\-@]/.test(v)) ? "'" + v : v;
@@ -69,6 +72,24 @@ function doPost(e) {
   } finally {
     lock.releaseLock();
   }
+}
+
+// 依欄位名稱設定欄寬與自動換行（只在建立表頭時執行一次；之後可自行調整）
+function formatColumns(sh, header) {
+  header.forEach((h, i) => {
+    const col = i + 1;
+    let w = 120, wrap = false;
+    if (/繳交時間/.test(h)) w = 150;
+    else if (/識別碼|原始資料/.test(h)) w = 90;
+    else if (/學習單|授課教師|上課日期|作答方式|組別|必填/.test(h)) w = 110;
+    else if (/座號／姓名/.test(h)) { w = 220; wrap = true; }
+    else if (/已想過/.test(h)) { w = 200; wrap = true; }
+    else if (/構想/.test(h)) { w = 260; wrap = true; }
+    else if (/完整開發提示詞/.test(h)) { w = 600; wrap = true; }
+    sh.setColumnWidth(col, w);
+    const strat = wrap ? SpreadsheetApp.WrapStrategy.WRAP : SpreadsheetApp.WrapStrategy.CLIP;
+    sh.getRange(1, col, sh.getMaxRows(), 1).setWrapStrategy(strat).setVerticalAlignment('top');
+  });
 }
 
 function doGet(e) {
