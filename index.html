@@ -115,6 +115,9 @@ nav a.wstab{font-weight:700}
 .paper .onepage h1{font-size:20px}.paper .meta{font-size:13px;margin:0 0 4px}.paper table.one td.ck{line-height:1.8}.paper table.one td.idea{height:52px}.paper table.res td{height:40px}.paper .pb{border-top:2px dashed #aaa;margin:16px 0}
 .gicon{display:block;width:100%;height:auto;max-height:76px;margin:-2px 0 6px;border-radius:8px}
 @media (prefers-reduced-motion:reduce){.gicon *{animation:none!important}}
+.guide{margin:6px 0 14px;padding:14px 16px;border:1.5px solid var(--line);border-radius:14px;background:var(--panel)}.guide h3{margin:0 0 10px}
+.ecdflow{display:flex;flex-wrap:wrap;align-items:stretch;gap:6px;margin-bottom:12px}.ecdflow div{flex:1 1 150px;padding:10px;border-radius:12px;background:var(--bg);border:1.5px solid var(--line);font-size:14px}.ecdflow b{display:block;font-size:15px}.ecdflow small{display:block;color:var(--muted);margin-top:4px}.ecdflow span{align-self:center;font-weight:900;font-size:20px}
+.refs{margin:10px 0;font-size:14px}.refs summary{cursor:pointer;font-weight:700}.refs li{margin:6px 0}
 .fillbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin:10px 0;padding:8px 12px;border:1.5px dashed var(--line);border-radius:12px;font-size:13.5px;color:var(--muted)}
 .fillbar button{min-height:36px;padding:4px 12px;font-size:14px}kbd{display:inline-block;padding:0 6px;border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;font:12px ui-monospace,monospace;background:var(--bg)}
 .devline{margin:0 0 4px;font-size:14px;font-weight:700}
@@ -371,13 +374,14 @@ const STEPS=[
  fields:[['story','故事／情境','例：幫助小種子長成大樹'],['role','玩家角色與任務','玩家是誰？要達成什麼？'],['control','操作方式','點選／拖曳／鍵盤／觸控'],['levels','關卡數與難度遞進','例：3 關，辨認 → 分類 → 應用'],['score','計分規則','答對幾分？連擊加分？'],['limit','限制條件','生命值／倒數計時／不限時'],['right','答對的回饋','音效、動畫、稱讚語'],['wrong','答錯的回饋','給提示或解析，不只是「錯了」'],['reward','過關條件與獎勵','徽章、星等、解鎖角色'],['ending','結束畫面','分數、錯題回顧、再玩一次']],
  checks:['每個關卡都對應到至少一個學習目標','答錯時有學習型回饋','一般學生能在預計時間內玩完','已畫出流程：開始 → 前測 → 關卡 → 後測 → 結束','已用紙上原型跟同學試玩一次'],
  prompts:[['產生遊戲設計文件（GDD）',()=>`你是教育遊戲企劃。請根據以下資訊寫一份遊戲設計文件（GDD）：\n- 對象：${v('grade','年級')}，單元：${v('unit','單元')}\n- 學習目標：${v('goals','學習目標')}\n- 遊戲類型：${v('gametype','遊戲類型')}，遊玩時間：${v('time','10 分鐘')}\n- 我的初步規劃：\n  ${play()}\n內容要包含：故事與任務、核心循環、各關卡設計（對應目標、難度、題數）、計分與限制、答對答錯回饋文字（答錯給提示不直接給答案）、結束畫面、可能讓學生卡關或無聊的地方與改善建議。請用表格與條列呈現。`]]},
-{id:'s4',short:'前後測後台',title:'規劃前後測評量與後台儲存',lead:'前後測用同樣的學習目標、相近難度的題目，分數差異才能說明遊戲的學習成效。後台決定成績怎麼回到老師手上。',
- fields:[['preN','前測題數','例：10'],['postN','後測題數','例：10'],['qtype','題型','選擇／是非／配對／簡答'],['bank','題庫來源','課本習作、自編、AI 生成後核對']],custom:'store',
- checks:['前後測題目不完全相同但難度相當','AI 生成的題目已逐題核對','後台只收座號或代碼，不收真實姓名','已用 2–3 筆測試資料確認後台有收到'],
+{id:'s4',short:'前後測後台',title:'遊戲內評量設計：前後測與記錄變數',lead:'學習評量不只是前後測。依「證據中心設計」（ECD）想清楚：要證明學生學會什麼（目標）→ 遊戲中看到什麼行為才算證據 → 記錄哪些變數 → 用什麼指標判斷。再規劃前後測與資料怎麼回到老師手上。',
+ fields:[['preN','前測題數','例：10'],['postN','後測題數','例：10'],['qtype','題型','選擇／是非／配對／簡答'],['bank','題庫來源','課本習作、自編、AI 生成後核對'],['ecd','評量設計表（每個學習目標一行：目標 → 可觀察行為 → 記錄變數 → 衡量指標）','','w'],['logvars','遊戲要記錄的變數（結果／歷程／投入）','每個變數都要能對應學習目標或成效指標','w']],custom:'ecdstore',
+ checks:['每個學習目標都寫出遊戲中可觀察的行為','已列出記錄變數（結果、歷程、投入），並對應到目標','每個變數都有衡量指標或達成標準','前後測題目不完全相同但難度相當','AI 生成的題目已逐題核對','後台只收座號或代碼，不收真實姓名','已用 2–3 筆測試資料確認後台有收到'],
  prompts:[['生成前後測題庫',()=>`你是${v('grade','年級')}${v('subject','學科')}命題專家。請依下列學習目標出題：${v('goals','學習目標')}\n1. 出 ${(+state.f.preN||10)+(+state.f.postN||10)} 題${v('qtype','四選一')}題庫，每題標示對應目標與難度（易／中／難）\n2. 錯誤選項要反映常見迷思：${v('prior','學生常見迷思')}，並寫出解析\n3. 分成前測 A 卷 ${v('preN','10')} 題、後測 B 卷 ${v('postN','10')} 題，兩卷目標分配與難度分布相同\n4. 用詞符合${v('grade','年級')}閱讀程度\n5. 輸出成 JSON（question、options、answer、explanation、objective、level）`],
- ['建立後台儲存',()=>`我是沒有程式背景的老師。請用「${v('storage','Google 試算表 + Apps Script')}」幫我建立教育遊戲的成績後台：\n1. 欄位：時間戳記、座號、前測分數、後測分數、錯題題號、遊玩秒數\n2. 給我接收資料的完整程式碼與設定步驟（每一步要點哪裡）\n3. 給我遊戲端送出資料的 JavaScript\n4. 提醒我哪些設定會影響安全與學生個資`]]},
-{id:'s5',short:'問卷評量',title:'問卷評量工具（學術量表）',lead:'知識成就用前後測測驗衡量；動機、態度、介面可用性與遊戲體驗則用下列 Likert 量表。點量表看中英對照題目，按「加入問卷」選入，最後一鍵複製。',custom:'survey',
- checks:['已依評量目的選定 2–3 個量表','總題數約 20–30 題，10 分鐘內可答完','前後測要比較的量表（動機、自我效能）題目完全相同','已用 Google Scholar 核對文獻','問卷已經指導教授或專家審閱'],
+ ['建立後台儲存',()=>`我是沒有程式背景的老師。請用「${v('storage','Google 試算表 + Apps Script')}」幫我建立教育遊戲的成績後台：\n1. 欄位：時間戳記、${v('logvars','座號、前測分數、後測分數、各題對錯、作答時間、遊玩秒數')}\n2. 給我接收資料的完整程式碼與設定步驟（每一步要點哪裡）\n3. 給我遊戲端送出資料的 JavaScript\n4. 提醒我哪些設定會影響安全與學生個資`]]},
+{id:'s5',short:'問卷評量',title:'遊戲後問卷：選構面、選理論、選量表',lead:'問卷要有學理基礎：先決定要測哪個構面（認知、情意、技能、介面 UI、遊戲體驗、科技接受），再選該構面的理論，最後選依該理論發展的量表，並寫出選擇理由。',custom:'theorysurvey',
+ fields:[['svdim','評量構面','可複選'],['svwhy','選擇理論的理由（對應哪個研究問題或學習目標）','','w']],
+ checks:['已決定要評量的構面（認知／情意／技能／UI…）','已選定依據的理論，並能說明理由','已依評量目的選定 2–3 個量表','總題數約 20–30 題，10 分鐘內可答完','前後測要比較的量表（動機、自我效能）題目完全相同','已用 Google Scholar 核對文獻','問卷已經指導教授或專家審閱'],
  prompts:[ ['組合問卷並規劃分析',()=>`你是教育研究法專家。我要評估一個給${v('grade','年級')}${v('subject','學科')}使用的教育遊戲。\n請幫我組合問卷，包含：${svNames()}。\n要求：\n1. 每題中英對照，用 5 點 Likert 量表，用詞適合${v('grade','學生')}閱讀程度\n2. 標示每題構面與是否為反向題\n3. 列出每個量表的原始引用來源（APA 第 7 版），只列你確定存在的文獻\n4. 轉成可貼入 Google 表單的格式\n5. 說明分析方法：Cronbach's α、前後測比較（成對樣本 t 檢定或 Wilcoxon 符號等級檢定）、效果量`]]},
 {id:'s6',short:'視覺風格',title:'規劃遊戲主視覺風格',lead:'選一種主風格，它的英文關鍵字會自動填入；之後每張圖都用同一組關鍵字，素材才會一致。',custom:'styles',
  fields:[['keywords','風格關鍵字（英文）','點選上方風格會自動填入，可再修改'],['palette','色票（主／輔／強調）','例：#4CAF50、#FFF8E1、#FF7043'],['font','字型','思源黑體、jf open 粉圓等可免費商用字型'],['hero','主角角色設定','外型、個性、口頭禪'],['ratio','畫面比例','橫向 16:9 或直向'],['ui','介面元件','按鈕、分數列、對話框、過關畫面']],
@@ -398,10 +402,10 @@ const STEPS=[
  fields:[['bug1','試玩問題 1','例：平板上拖曳沒有反應','w'],['bug2','試玩問題 2','例：第 2 關太難，多數學生卡關','w'],['bug3','試玩問題 3','','w']],
  checks:['沒有會卡住的 bug','難度適中：多數學生能過關但需要思考','學生不看說明也知道怎麼玩'],
  prompts:[['請 AI 修正問題',()=>`以下是我的教育遊戲程式碼與試玩回饋。請幫我修正，且不要改動其他正常的功能：\n問題 1：${v('bug1','試玩發現的問題')}\n問題 2：${v('bug2','試玩發現的問題')}\n問題 3：${v('bug3','試玩發現的問題')}\n修正後請給我完整程式碼，並條列你改了哪些地方。\n⟦貼上程式碼⟧`]]},
-{id:'s10',short:'成效分析',title:'課堂實施與成效分析',lead:'用 Kirkpatrick 四層次檢視：反應（喜歡嗎）→ 學習（進步嗎）→ 行為（會運用嗎）→ 結果（班級改變）。',custom:'kirk',
- fields:[['r1','這次使用 AI 最有幫助的地方','','w'],['r2','AI 產出中需要我修正或把關的地方','','w'],['r3','下一版想增加或改進的功能','','w']],
- checks:['已完成前後測比較','已根據錯題規劃補救教學','已收集學生意見，列入下一版改進'],
- prompts:[['分析後台資料',()=>`附件是學生玩教育遊戲的後台資料（欄位：座號、前測分數、後測分數、錯題題號、遊玩時間），以及問卷結果（${svNames()}）。\n請幫我分析：\n1. 全班前後測平均分、進步幅度與統計檢定結果（附效果量）\n2. 錯誤率最高的 3 題及可能迷思\n3. 需要個別補救的學生座號\n4. 問卷各構面平均與信度（Cronbach's α）\n5. 下一堂課的補強方式（2–3 個具體活動）\n請用表格呈現。`]]}];
+{id:'s10',short:'成效分析',title:'課堂實施與成效分析',lead:'成效分析要有理論基礎：以 Kirkpatrick 四層次為架構，第 1 層用理論問卷（ARCS、SUS、EGameFlow…）、第 2 層用前後測與遊戲紀錄變數，再選定研究設計與統計方法。',custom:'kirk',
+ fields:[['theory','理論架構','可複選'],['design','研究設計','單選'],['analysis','分析方法','可複選','w'],['r1','這次使用 AI 最有幫助的地方','','w'],['r2','AI 產出中需要我修正或把關的地方','','w'],['r3','下一版想增加或改進的功能','','w']],
+ checks:['已說明理論架構，並對應到選用的問卷量表','已確認遊戲紀錄的變數足以計算前後測與歷程指標','已完成前後測比較（含效果量或學習增益）','已根據錯題與迷思規劃補救教學','已收集學生意見，列入下一版改進'],
+ prompts:[['分析後台資料',()=>`附件是學生玩教育遊戲的後台資料（欄位：${v('logvars','座號、前測分數、後測分數、各題對錯、作答時間')}），以及問卷結果（${svNames()}）。\n理論架構：${v('theory','Kirkpatrick 四層次')}；研究設計：${v('design','單組前後測設計')}；預定分析方法：${v('analysis','成對樣本 t 檢定、效果量')}。\n請幫我分析：\n1. 全班前後測平均分、進步幅度與統計檢定結果（附效果量）\n2. 錯誤率最高的 3 題及可能迷思\n3. 需要個別補救的學生座號\n4. 問卷各構面平均與信度（Cronbach's α）\n5. 下一堂課的補強方式（2–3 個具體活動）\n請用表格呈現。`]]}];
 
 /* ===== 共用選項（主網站勾選 chips 與課堂學習單共用）===== */
 const OPTS={
@@ -428,7 +432,12 @@ const OPTS={
  tCode:[1,['Claude','ChatGPT Canvas','Gemini Canvas','GitHub Copilot','Cursor']],
  tImg:[1,['ChatGPT 圖像','Gemini','Adobe Firefly','Midjourney','Canva AI']],
  tSound:[1,['Suno','ElevenLabs Sound Effects','Udio']],
- tVoice:[1,['ElevenLabs','Google TTS','Azure TTS']]
+ tVoice:[1,['ElevenLabs','Google TTS','Azure TTS']],
+ logvars:[1,['座號／組別','前測總分','後測總分','各題對錯（對應學習目標）','關卡完成與通關時間','遊戲得分／星等','每題作答時間','嘗試次數','提示使用次數','錯誤選項（對應迷思）','生命值消耗','總遊玩時間','重玩次數','中途放棄的關卡','問卷各題分數']],
+ svdim:[1,['認知（知識理解、認知負荷）','情意（動機、態度、自我效能）','技能（操作、表現）','介面 UI／UX（可用性）','遊戲體驗（心流、沉浸）','科技接受（有用性、易用性）']],
+ theory:[1,['Kirkpatrick 四層次評鑑模式','ARCS 動機模式','心流理論（EGameFlow）','認知負荷理論','科技接受模式 TAM','Bloom 認知目標分類']],
+ design:[0,['單組前後測設計','實驗組／對照組前後測（準實驗）','前後測＋延宕後測（2–4 週）']],
+ analysis:[1,['成對樣本 t 檢定（前後測）','效果量 Cohen’s d','標準化學習增益 g（Hake, 1998）','各學習目標答對率比較','迷思錯誤率前後變化','問卷構面平均數與信度（Cronbach’s α）','遊戲歷程變數與後測相關分析','獨立樣本 t 檢定／ANCOVA（有對照組時）']]
 };
 const DEF={subject:'自然科學',grade:'國小五年級，28 人',unit:'植物的構造與功能',time:'5–10 分鐘',goals:'學生能說出根、莖、葉的主要功能。\n學生能依特徵將植物器官正確分類。',prior:'已認識常見植物；常把地下莖誤認為根，以為葉子只負責呼吸。',context:'課中練習',device:'平板',
  story:'幫助小種子長成大樹',role:'玩家是小園丁，每答對一題，種子就長大一點',control:'點選、拖曳',levels:'3 關（辨認 → 分類 → 應用）',score:'答對加分、連擊加分',limit:'生命值',right:'音效、動畫、稱讚語',wrong:'給提示、顯示解析',reward:'星等、徽章',ending:'總分、錯題回顧、再玩一次',
@@ -436,7 +445,10 @@ const DEF={subject:'自然科學',grade:'國小五年級，28 人',unit:'植物�
  keywords:'flat vector illustration, clean shapes',palette:'#4CAF50、#FFF8E1、#FF7043',font:'思源黑體 Noto Sans TC',hero:'戴草帽的小園丁，個性樂觀，口頭禪「一起長大吧！」',ratio:'橫向 16:9',ui:'開始按鈕、分數列、對話框、過關畫面',
  tCode:'Claude',tImg:'ChatGPT 圖像',tSound:'Suno',tVoice:'ElevenLabs',url:'https://你的帳號.github.io/遊戲名稱/',
  bug1:'平板上拖曳沒有反應',bug2:'第 2 關太難，多數學生卡關',bug3:'答錯音效太大聲',
- r1:'很快產生可以玩的原型、題目與素材',r2:'題目答案與解析要逐題核對；圖片風格要統一',r3:'加入排行榜與錯題本',why:'這個類型能讓學生反覆練習，符合學習目標的層次'};
+ r1:'很快產生可以玩的原型、題目與素材',r2:'題目答案與解析要逐題核對；圖片風格要統一',r3:'加入排行榜與錯題本',logvars:'座號／組別、前測總分、後測總分、各題對錯（對應學習目標）、錯誤選項（對應迷思）、每題作答時間、提示使用次數、總遊玩時間、問卷各題分數',
+ theory:'Kirkpatrick 四層次評鑑模式、ARCS 動機模式',
+ ecd:'目標 1 說出根、莖、葉的功能 → 在配對關卡把功能拖到正確器官 → 各題對錯、作答時間、嘗試次數 → 該目標答對率 ≥ 80%，平均嘗試 ≤ 1.5 次\n目標 2 依特徵分類植物器官 → 在分類關卡把圖片放進正確籃子 → 錯誤選項（迷思代碼）、提示使用次數 → 迷思錯誤率由前測到後測下降',
+ svdim:'情意（動機、態度、自我效能）、介面 UI／UX（可用性）',svwhy:'研究問題是「遊戲能否提升學習動機」，所以用 ARCS 動機模式（IMMS）；同時用 SUS 確認介面好用，避免介面問題影響學習。',design:'單組前後測設計',analysis:'成對樣本 t 檢定（前後測）、效果量 Cohen’s d、標準化學習增益 g（Hake, 1998）、各學習目標答對率比較',why:'這個類型能讓學生反覆練習，符合學習目標的層次'};
 const defPh=k=>DEF[k]?`按 Tab 帶入：${DEF[k].split('\n')[0]}`:'';
 const tabFill=e=>{if(e.key!=='Tab'||e.shiftKey)return;const el=e.target;const k=el.dataset.k||el.dataset.wtxt;if(!k||el.tagName==='SELECT')return;
  if(DEF[k]&&!String(el.value).trim()){el.value=DEF[k];el.dispatchEvent(new Event('input',{bubbles:true}));}
@@ -444,6 +456,24 @@ const tabFill=e=>{if(e.key!=='Tab'||e.shiftKey)return;const el=e.target;const k=
  const sel=el.dataset.k?'input[data-k],textarea[data-k]':'input[data-wtxt],textarea[data-wtxt]';const all=[...document.querySelectorAll(sel)].filter(x=>x.offsetParent!==null);const nx=all[all.indexOf(el)+1];
  if(nx){e.preventDefault();nx.focus();}};
 document.addEventListener('keydown',tabFill);
+const KIRKREF=['Cohen, J. (1988). Statistical power analysis for the behavioral sciences (2nd ed.). Lawrence Erlbaum Associates.',
+ 'Fu, F.-L., Su, R.-C., & Yu, S.-C. (2009). EGameFlow: A scale to measure learners’ enjoyment of e-learning games. Computers & Education, 52(1), 101–112. https://doi.org/10.1016/j.compedu.2008.07.004',
+ 'Hake, R. R. (1998). Interactive-engagement versus traditional methods: A six-thousand-student survey of mechanics test data for introductory physics courses. American Journal of Physics, 66(1), 64–74. https://doi.org/10.1119/1.18809',
+ 'Keller, J. M. (2010). Motivational design for learning and performance: The ARCS model approach. Springer. https://doi.org/10.1007/978-1-4419-1250-3',
+ 'Kirkpatrick, D. L., & Kirkpatrick, J. D. (2006). Evaluating training programs: The four levels (3rd ed.). Berrett-Koehler.',
+ 'Paas, F. G. W. C. (1992). Training strategies for attaining transfer of problem-solving skill in statistics: A cognitive-load approach. Journal of Educational Psychology, 84(4), 429–434. https://doi.org/10.1037/0022-0663.84.4.429'];
+const ECDREF=['Mislevy, R. J., Almond, R. G., & Lukas, J. F. (2003). A brief introduction to evidence-centered design (ETS Research Report No. RR-03-16). Educational Testing Service. https://doi.org/10.1002/j.2333-8504.2003.tb01908.x',
+ 'Shute, V. J. (2011). Stealth assessment in computer-based games to support learning. In S. Tobias & J. D. Fletcher (Eds.), Computer games and instruction (pp. 503–523). Information Age Publishing.',
+ 'Shute, V. J., & Ventura, M. (2013). Stealth assessment: Measuring and supporting learning in video games. MIT Press. https://doi.org/10.7551/mitpress/9589.001.0001'];
+const THEORYMAP=[['認知','Bloom 修訂版認知目標分類（Anderson & Krathwohl, 2001; Krathwohl, 2002）','認知目標自評（Bloom 修訂版）','學生自覺學到記憶、理解還是應用？'],
+ ['認知','認知負荷理論（Paas, 1992; Leppink et al., 2013）','認知負荷量表','遊戲會不會太難、介面是否干擾學習？'],
+ ['情意','ARCS 動機模式（Keller, 1987, 2010）','學習動機（ARCS／IMMS）','遊戲能否提升注意、關聯、信心、滿足？'],
+ ['情意','社會認知／自我調整學習（Pintrich et al., 1991）','自我效能（MSLQ 分量表）','學生對學會這個單元有沒有信心？'],
+ ['技能','動作技能分類（Simpson, 1972; Dave, 1970; Harrow, 1972）','技能層次自評（動作技能分類）','操作、實驗、表現類技能做到哪個層次？'],
+ ['介面 UI／UX','可用性（Brooke, 1996）；啟發式評估（Nielsen, 1994）','SUS（學生填）、Nielsen 啟發式評估（專家填）','介面好不好用？哪裡違反設計原則？'],
+ ['遊戲體驗','心流理論 → EGameFlow（Fu et al., 2009）；遊戲經驗（IJsselsteijn et al., 2013）；教育遊戲品質（Petri et al., 2019）','EGameFlow、GEQ、MEEGA+','學生是否投入、沉浸、覺得有挑戰？'],
+ ['科技接受','科技接受模式 TAM（Davis, 1989）','TAM 科技接受量表','學生覺得有用、好用，以後還想用嗎？'],
+ ['專家審查','內容效度（Lynn, 1986; Polit & Beck, 2006）','內容效度專家檢核（CVI）','題目與內容是否適切？（請專家評）']];
 const SEP='、';
 const splitV=v=>String(v||'').split(/[、,，]\s*/).map(x=>x.trim()).filter(Boolean);
 const chipsHTML=k=>{const o=OPTS[k];if(!o)return '';const cur=splitV(state.f[k]);return `<div class="chips optchips" role="group" aria-label="${o[0]?'可複選':'單選'}">${o[1].map(v=>`<button type="button" tabindex="-1" data-ok="${k}" data-ov="${esc(v)}" aria-pressed="${cur.includes(v)}">${o[0]?'☐ ':''}${esc(v)}</button>`).join('')}<small class="optnote">${o[0]?'可複選，也可在上方輸入其他':'單選，也可在上方輸入其他'}</small></div>`;};
@@ -478,29 +508,62 @@ const wsF=W=>{const f={};STEPS.forEach(s=>wsItems(s).forEach(([k,,t])=>{if(t==='
 const wsState=W=>({f:wsF(W),sv:W.sv||[]});
 /* 產生學習單文件 HTML（空白或含作答），Word 與列印共用 */
 const WSC={s1:['學科與年級','單元','1–3 個學習目標','先備知識／迷思','使用情境與設備'],s2:['遊戲大類','具體類型','符合目標層次','製作難度可行'],s3:['故事與角色','操作方式','關卡與難度','計分與限制','對錯回饋','獎勵與結束畫面'],
- s4:['前後測題數與題型','題目對應目標','題庫來源與核對','成績儲存方式'],s5:['想測什麼（動機、可用性…）','選定量表','施測時間'],s6:['主風格','色票與字型','主角設定','畫面比例'],
- s7:['程式工具','圖片','音效／音樂','語音','授權與提示詞紀錄'],s8:['發布平台','網址','學生如何進入'],s9:['找 3–5 人試玩','記錄問題','交給 AI 修正'],s10:['反應（喜歡嗎）','學習（前後測）','行為（會運用嗎）','反思與改進']};
+ s4:['目標 → 可觀察行為','記錄變數（結果／歷程／投入）','衡量指標與標準','前後測對應目標','資料儲存方式'],s5:['評量構面（認知／情意／技能／UI）','依據的理論','對應的量表','選擇理由','施測時機'],s6:['主風格','色票與字型','主角設定','畫面比例'],
+ s7:['程式工具','圖片','音效／音樂','語音','授權與提示詞紀錄'],s8:['發布平台','網址','學生如何進入'],s9:['找 3–5 人試玩','記錄問題','交給 AI 修正'],s10:['理論架構（Kirkpatrick 等）','理論問卷（ARCS、SUS…）','前後測＋遊戲紀錄變數','研究設計與分析方法','反思與改進']};
 const wsDecide=(s,f)=>wsItems(s).map(([k,l,t])=>t==='survey'?'':(f[k]||'').trim()?`${l.replace(/（.*?）/g,'')}：${f[k].split('\n')[0]}`:'').filter(Boolean);
-const wsDoc=(cfg,W)=>{const f=W?wsF(W):{};const box=on=>on?'☑':'☐';const M=(W&&W.meta)||{};const mem=M.mem||[];
- const who=cfg.m==='g'?`組別：${esc(M.grp||'＿＿')}　組員：${Array.from({length:cfg.n},(_,i)=>{const m=mem[i]||{};return m.name?`${esc(m.no||'')} ${esc(m.name)}${m.role?`（${esc(m.role)}）`:''}`:'＿＿＿＿＿';}).join('、')}`
-  :`座號：${esc((mem[0]||{}).no||'＿＿')}　姓名：${esc((mem[0]||{}).name||'＿＿＿＿＿＿')}`;
+const PHASE={s1:['規劃','#137a7f','#e3f2f2'],s2:['規劃','#137a7f','#e3f2f2'],s3:['規劃','#137a7f','#e3f2f2'],s4:['評量','#c2410c','#fdeee4'],s5:['評量','#c2410c','#fdeee4'],
+ s6:['製作','#6741d9','#efeafc'],s7:['製作','#6741d9','#efeafc'],s8:['製作','#6741d9','#efeafc'],s9:['驗證','#c2255c','#fce8ef'],s10:['成效','#c2255c','#fce8ef']};
+const WSCSS=`§{font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif;color:#1d1b2e;font-size:9.5pt;line-height:1.38}
+§ table{border-collapse:collapse;width:100%}
+§ .hd td{vertical-align:middle;padding:0;border:0}
+§ .hd .tt{background:#1d1b2e;color:#fff;padding:7pt 12pt;border-radius:0}
+§ .hd .tt b{display:block;font-size:17pt;line-height:1.2;letter-spacing:.5pt}
+§ .hd .tt span{font-size:8.5pt;color:#ffcf3a}
+§ .hd .mt{background:#ffcf3a;padding:6pt 10pt;font-size:9pt;line-height:1.6;width:36%}
+§ .mem{margin-top:5pt}
+§ .mem td{border:0.75pt solid #1d1b2e;padding:4pt 6pt;font-size:9pt;height:16pt}
+§ .mem .k{background:#f3f1ea;font-weight:700;width:11%;text-align:center}
+§ .how{margin:5pt 0 4pt;font-size:8.8pt;color:#444}
+§ .how b{display:inline-block;background:#1d1b2e;color:#fff;border-radius:8pt;padding:0 6pt;margin-right:3pt;font-size:8pt}
+§ .lock{margin:0 0 4pt;padding:3pt 7pt;background:#fff8dc;border-left:3pt solid #ffcf3a;font-size:8.6pt}
+§ .tk th{background:#1d1b2e;color:#fff;font-size:8.8pt;padding:3pt 6pt;text-align:left;border:0.75pt solid #1d1b2e}
+§ .tk td{border:0.75pt solid #b9b4a5;padding:3pt 6pt;vertical-align:top}
+§ .tk .no{width:15%;color:#fff;font-weight:900;font-size:10pt;line-height:1.25}
+§ .tk .no i{display:block;font-style:normal;font-size:7.5pt;font-weight:700;opacity:.85}
+§ .tk .ck{width:46%;font-size:8.8pt;line-height:1.75}
+§ .tk .ck span{white-space:nowrap;margin-right:7pt}
+§ .tk .bx{display:inline-block;width:8pt;height:8pt;border:0.9pt solid #1d1b2e;border-radius:1.5pt;vertical-align:-1pt;margin-right:2pt;text-align:center;line-height:7pt;font-size:7pt;font-weight:900}
+§ .tk .idea{font-size:8.8pt;height:54pt;background-image:repeating-linear-gradient(transparent 0 13pt,#d9d4c6 13pt 13.75pt)}
+§ .res{margin-top:5pt}
+§ .res td{border:1pt solid #1d1b2e;padding:4pt 7pt;font-size:8.8pt;vertical-align:top}
+§ .res .k{background:#ffcf3a;font-weight:900;width:15%}
+§ .res .sc{width:28%;background:#f3f1ea}
+§ .ft{margin-top:4pt;font-size:7.5pt;color:#666;border-top:0.75pt solid #b9b4a5;padding-top:2pt}
+§ .pb{break-before:page;page-break-before:always;height:0}
+§ h2.ap{font-size:12pt;margin:0 0 4pt;padding:4pt 8pt;background:#1d1b2e;color:#fff}
+§ pre.ap{white-space:pre-wrap;word-break:break-word;font-family:inherit;font-size:8.6pt;line-height:1.5;border:0.75pt solid #b9b4a5;padding:6pt;margin:0}`;
+const wsCss=pref=>WSCSS.replace(/§/g,pref);
+(()=>{const st=document.createElement('style');st.textContent=wsCss('.paper .wsd')+'\n'+wsCss('#printView .wsd')+'\n.paper .wsd{font-size:13px}';document.head.appendChild(st);})();
+const wsDoc=(cfg,W)=>{const f=W?wsF(W):{};const M=(W&&W.meta)||{};const mem=M.mem||[];
+ const bx=on=>`<span class="bx">${on?'✓':'&nbsp;'}</span>`;
  const tasks=STEPS.filter(s=>cfg.s.includes(s.id));
- let h=`<div class="onepage"><h1>${esc(cfg.t||'AI 教育遊戲開發學習單')}</h1><p class="meta">授課教師：${esc(cfg.tc||'＿＿＿＿＿＿')}　日期：${esc(cfg.d||'')}　${cfg.m==='g'?`分組（每組 ${cfg.n} 人）`:'個人'}</p><p class="meta who">${who}</p>`;
- if(cfg.lock)h+=`<p class="meta lockline"><b>本次指定</b>　${LOCKK.filter(([k])=>cfg.lock[k]).map(([k,l])=>`${l}：${esc(cfg.lock[k].split('\n')[0])}`).join('｜')}</p>`;
- h+=`<p class="meta">先討論，再勾選：每個方框都代表「我們已經想過、也有共識」。右欄寫下構想或決定。</p><table class="one"><thead><tr><th style="width:15%">任務</th><th style="width:45%">思考檢核（想過就打勾）</th><th>我們的構想／決定</th></tr></thead><tbody>`;
- tasks.forEach((s,idx)=>{const chk=(WSC[s.id]||[]).map((c,j)=>`${box(W&&W.k&&W.k[s.id+'-'+j])}&nbsp;${esc(c)}`).join('　');
-  const idea=W?[((W.txt&&W.txt['idea_'+s.id])||'').trim(),...wsDecide(s,f).slice(0,4)].filter(Boolean).map(esc).join('；'):'';
-  h+=`<tr><td><b>${idx+1}. ${esc(s.short)}</b></td><td class="ck">${chk}</td><td class="idea">${idea}</td></tr>`;});
- h+=`</tbody></table><table class="one res"><tr><th style="width:15%">成果</th><td>${W?'見下一頁「給 AI 的完整開發提示詞」，整段貼給 Claude／ChatGPT／Gemini 即可開始製作。':'到線上學習單按「產生成果」取得給 AI 的完整開發提示詞；或寫下本組最重要的一句需求：'}</td></tr></table><p class="pfoot">${esc(DEVNOTE)}</p></div>`;
- if(W)h+=`<div class="pb"></div><h2>附件：給 AI 的完整開發提示詞</h2><pre class="mpp">${esc(masterPrompt(wsState(W)))}</pre>`;
+ let h=`<div class="wsd"><table class="hd"><tr><td class="tt"><span>AI 教育遊戲開發任務地圖｜課堂學習單</span><b>${esc(cfg.t||'AI 教育遊戲開發學習單')}</b></td><td class="mt">授課教師：${esc(cfg.tc||'＿＿＿＿＿＿')}<br>日　　期：${esc(cfg.d||'＿＿＿＿＿＿')}<br>作答方式：${cfg.m==='g'?`分組（每組 ${cfg.n} 人）`:'個人'}</td></tr></table>`;
+ if(cfg.m==='g'){const cells=Array.from({length:cfg.n},(_,i)=>{const m=mem[i]||{};return m.name?`${esc(m.no||'')} ${esc(m.name)}${m.role?`<br><small>${esc(m.role)}</small>`:''}`:'';});
+  h+=`<table class="mem"><tr><td class="k">組別</td><td style="width:9%">${esc(M.grp||'')}</td><td class="k">組員</td>${cells.map(c=>`<td>${c}</td>`).join('')}</tr></table>`;}
+ else{const m=mem[0]||{};h+=`<table class="mem"><tr><td class="k">座號</td><td>${esc(m.no||'')}</td><td class="k">姓名</td><td>${esc(m.name||'')}</td></tr></table>`;}
+ h+=`<p class="how"><b>1 討論</b>每個任務先討論　<b>2 打勾</b>想過、有共識就打勾　<b>3 寫下</b>右欄記下構想或決定</p>`;
+ if(cfg.lock)h+=`<p class="lock"><b>本次指定</b>　${LOCKK.filter(([k])=>cfg.lock[k]).map(([k,l])=>`${l}：${esc(cfg.lock[k].split('\n')[0])}`).join('｜')}</p>`;
+ h+=`<table class="tk"><tr><th>任務</th><th>思考檢核（想過就打勾）</th><th>我們的構想／決定</th></tr>`;
+ tasks.forEach((s,idx)=>{const ph=PHASE[s.id]||['','#1d1b2e','#f3f1ea'];
+  const chk=(WSC[s.id]||[]).map((c,j)=>`<span>${bx(W&&W.k&&W.k[s.id+'-'+j])}${esc(c)}</span>`).join(' ');
+  const idea=W?[((W.txt&&W.txt['idea_'+s.id])||'').trim(),...wsDecide(s,f).slice(0,3)].filter(Boolean).map(esc).join('；'):'';
+  h+=`<tr><td class="no" style="background:${ph[1]}"><i>${ph[0]}</i>${idx+1}. ${esc(s.short)}</td><td class="ck" style="background:${ph[2]}">${chk}</td><td class="idea">${idea}</td></tr>`;});
+ h+=`</table><table class="res"><tr><td class="k">成果</td><td>${W?'附件：給 AI 的完整開發提示詞（下一頁），整段貼給 Claude／ChatGPT／Gemini 即可開始製作。':'線上學習單按「產生成果」取得給 AI 的完整開發提示詞。本組最重要的一句需求：'}</td><td class="sc">自評：☆☆☆☆☆<br>教師評語：</td></tr></table>`;
+ h+=`<p class="ft">${esc(DEVNOTE)}</p></div>`;
+ if(W)h+=`<div class="wsd"><div class="pb"></div><h2 class="ap">附件：給 AI 的完整開發提示詞</h2><pre class="ap">${esc(masterPrompt(wsState(W)))}</pre></div>`;
  return h;};
-const DOCCSS=`body{font-family:"Microsoft JhengHei","PingFang TC","Noto Sans TC",sans-serif;font-size:10pt;color:#000;line-height:1.4}
-h1{font-size:16pt;margin:0 0 2pt}h2{font-size:12pt;margin:0 0 4pt}.meta{font-size:9.5pt;margin:0 0 3pt}.who{font-size:10pt}
-table.one{width:100%;border-collapse:collapse;margin:4pt 0}table.one th,table.one td{border:0.75pt solid #666;padding:3pt 5pt;vertical-align:top;text-align:left;font-size:9.5pt}
-table.one th{background:#eee}table.one td.ck{line-height:1.7}table.one td.idea{height:46pt}table.res td{height:34pt}
-pre.mpp{white-space:pre-wrap;word-break:break-word;font-family:inherit;font-size:9pt;border:0.75pt solid #999;padding:6pt}.pb{page-break-before:always;break-before:page}
-.pfoot{margin-top:4pt;font-size:8pt;color:#555}`;
-const dlDoc=(cfg,W)=>{const html=`<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40"><head><meta charset="utf-8"><title>${esc(cfg.t)}</title><!--[if gte mso 9]><xml><w:WordDocument><w:View>Print</w:View><w:Zoom>100</w:Zoom></w:WordDocument></xml><![endif]--><style>@page{size:21cm 29.7cm;margin:2cm 2cm 2cm 2cm}${DOCCSS}</style></head><body>${wsDoc(cfg,W)}</body></html>`;
+const DOCCSS=wsCss('.wsd');
+const dlDoc=(cfg,W)=>{const html=`<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40"><head><meta charset="utf-8"><title>${esc(cfg.t)}</title><!--[if gte mso 9]><xml><w:WordDocument><w:View>Print</w:View><w:Zoom>100</w:Zoom></w:WordDocument></xml><![endif]--><style>@page{size:21cm 29.7cm;margin:1.4cm 1.5cm 1.4cm 1.5cm}${DOCCSS}</style></head><body>${wsDoc(cfg,W)}</body></html>`;
  const who=W?(cfg.m==='g'?(W.meta&&W.meta.grp?'_第'+W.meta.grp+'組':''):((W.meta&&W.meta.mem&&W.meta.mem[0]&&W.meta.mem[0].name)?'_'+W.meta.mem[0].name:'')):'_空白';
  dl((cfg.t||'學習單').replace(/[\\/:*?"<>|\s]+/g,'')+who+'_'+stamp()+'.doc','﻿'+html,'application/msword');};
 let printDoc=null;
@@ -693,17 +756,32 @@ let gSuper=null,gCat='全部',sCat='全部',inst='';
 const custom={
  games:()=>`<h3>先選大類，再選類型（共 ${SUPER.length} 大類、${GAMES.length} 種）</h3><div id="gBox"></div><p class="pick">已選：<em id="gPick"></em></p>`,
  styles:()=>`<h3>視覺風格總表（${STYLES.length} 種）</h3><div class="chips" id="sChips"></div><div class="cards" id="sCards"></div><p class="pick">已選：<em id="sPick"></em></p><h3>風格細節</h3>`,
+ ecdstore:()=>`<div class="guide"><h3>遊戲內評量設計（證據中心設計 ECD）</h3>
+ <div class="ecdflow"><div><b>① 能力模型</b>要證明學生<br>學會什麼？<small>學習目標</small></div><span>→</span><div><b>② 任務模型</b>遊戲中哪個任務<br>能引出這個能力？<small>關卡、題目、操作</small></div><span>→</span><div><b>③ 證據模型</b>看到什麼行為、<br>記錄什麼變數？<small>變數與計分規則</small></div><span>→</span><div><b>④ 指標</b>怎樣算學會？<small>達成標準、前後測比較</small></div></div>
+ <div class="scroll"><table class="stack"><thead><tr><th>變數類型</th><th>例子（可在下方勾選）</th><th>衡量什麼</th></tr></thead><tbody>
+ <tr><td><b>結果變數</b></td><td>前測／後測總分、各題對錯（對應目標）、通關、得分</td><td>知識或技能是否掌握（學習成效）</td></tr>
+ <tr><td><b>歷程變數</b></td><td>每題作答時間、嘗試次數、提示使用次數、錯誤選項（對應迷思）</td><td>熟練度、解題策略、迷思概念</td></tr>
+ <tr><td><b>投入變數</b></td><td>總遊玩時間、重玩次數、中途放棄的關卡</td><td>投入程度、難度是否合適</td></tr>
+ <tr><td><b>情意變數</b></td><td>遊戲後問卷（第 5 關）</td><td>動機、態度、體驗</td></tr></tbody></table></div>
+ <p class="lead"><b>範例（夜市小老闆）</b>：目標「計算打折後的價格」→ 第 2 天折扣任務 → 記錄各題對錯、作答時間、是否選了「減去 80%」的迷思選項 → 後測折扣題答對率 ≥ 80%，迷思選項比例下降。</p>
+ <details class="refs"><summary>參考文獻（APA 7）</summary><ul>${ECDREF.map(r=>`<li>${esc(r).replace(/(https:\/\/doi\.org\/\S+)/,'<a href="$1">$1</a>')} <button class="mini" data-copytext="${esc(r)}">複製</button></li>`).join('')}</ul></details></div>`+custom.store(),
+ theorysurvey:()=>`<div class="guide"><h3>問卷的學理基礎：構面 → 理論 → 量表</h3><div class="scroll"><table class="stack"><thead><tr><th>構面</th><th>理論</th><th>對應量表（下方可選）</th><th>適合回答的問題</th></tr></thead><tbody>
+ ${THEORYMAP.map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td></tr>`).join('')}</tbody></table></div>
+ <p class="lead">選法：先寫下研究問題（例如「遊戲能否提升學習動機？」）→ 找到對應構面（情意）→ 選理論（ARCS）→ 選量表（IMMS）。知識成就本身用第 4 關的前後測，不用問卷測。</p></div>`+custom.survey(),
  store:()=>`<h3>後台儲存方式</h3><div class="opts">${STORE.map(([id,n,d])=>`<label class="opt"><input type="radio" name="storage" value="${n}" ${state.f.storage===n?'checked':''}><span>${n}<small>${d}</small></span></label>`).join('')}</div><h3>測驗設計</h3>`,
  survey:()=>`<div class="likert">${L5.map(x=>`<span>${x}</span>`).join('')}</div>
  <div class="catbar" id="catBar"></div><div class="icards" id="iCards"></div>
  <div class="selbar" id="selBar"></div>
  <div id="instBody"></div><h3>本關檢核</h3>`,
  plat:()=>`<h3>發布平台</h3><div class="opts">${PLAT.map(([n,d])=>`<label class="opt"><input type="radio" name="platform" value="${n}" ${state.f.platform===n?'checked':''}><span>${n}<small>${d}</small></span></label>`).join('')}</div>`,
- kirk:()=>`<div class="scroll"><table class="stack"><thead><tr><th>層次</th><th>問的問題</th><th>對應工具</th></tr></thead><tbody>
- <tr><td>1 反應 Reaction</td><td>學生喜歡嗎？好用嗎？</td><td>SUS、EGameFlow、TAM、ARCS 滿足構面</td></tr>
- <tr><td>2 學習 Learning</td><td>知識與技能有沒有進步？</td><td>前後測測驗、Bloom 自評、自我效能</td></tr>
- <tr><td>3 行為 Behavior</td><td>學生後續有沒有運用？</td><td>課堂觀察、後續作業、延宕後測（隔 2–4 週）</td></tr>
- <tr><td>4 結果 Results</td><td>班級或學校有什麼改變？</td><td>段考成績趨勢、學習參與度</td></tr></tbody></table></div><h3>反思</h3>`};
+ kirk:()=>`<p class="lead" style="margin-top:0"><b>成效分析架構</b>：每一層都要有理論、工具與資料來源；第 2 層的資料就是第 4 關規劃的「遊戲紀錄變數」。</p><div class="scroll"><table class="stack"><thead><tr><th>Kirkpatrick 層次</th><th>問的問題</th><th>理論與量表</th><th>資料來源（遊戲紀錄變數）</th><th>分析方法</th></tr></thead><tbody>
+ <tr><td>1 反應 Reaction</td><td>學生喜歡嗎？好用嗎？投入嗎？</td><td>ARCS 動機（IMMS）、SUS 可用性、EGameFlow 心流、GEQ、MEEGA+、TAM</td><td>問卷各題分數、總遊玩時間、中途離開</td><td>構面平均數、Cronbach’s α</td></tr>
+ <tr><td>2 學習 Learning</td><td>知識與技能有沒有進步？</td><td>Bloom 認知層次、認知負荷（Paas）</td><td>前測／後測總分、各題對錯（對應目標）、錯誤選項（對應迷思）、提示次數、作答時間</td><td>成對 t 檢定、Cohen’s d、學習增益 g、各目標答對率、迷思錯誤率變化</td></tr>
+ <tr><td>3 行為 Behavior</td><td>學生後續有沒有運用？</td><td>遷移（transfer）</td><td>延宕後測（2–4 週）、課堂觀察、後續作業</td><td>重複量數比較、質性編碼</td></tr>
+ <tr><td>4 結果 Results</td><td>班級或學校有什麼改變？</td><td>—</td><td>段考成績趨勢、學習參與度</td><td>趨勢比較</td></tr></tbody></table></div>
+ <details class="refs"><summary>公式與參考文獻（APA 7）</summary>
+ <p><b>標準化學習增益</b> g = (後測% − 前測%) ÷ (100% − 前測%)；g ≥ .7 高、.3–.7 中、&lt; .3 低（Hake, 1998）。<b>效果量</b> d：.2 小、.5 中、.8 大（Cohen, 1988）。</p>
+ <ul>${KIRKREF.map(r=>`<li>${esc(r).replace(/(https:\/\/doi\.org\/\S+)/,'<a href="$1">$1</a>')} <button class="mini" data-copytext="${esc(r)}">複製</button></li>`).join('')}</ul></details><h3>成效分析規劃與反思</h3>`};
 
 $('#steps').innerHTML=STEPS.map((s,i)=>`<section class="step band" id="${s.id}"><div class="wrap">
  <div class="sh"><div class="num">${i+1}</div><h2>${s.title}</h2></div><p class="lead">${s.lead}</p>
@@ -809,10 +887,13 @@ const masterPrompt=(S=state)=>{const F=(k,hint)=>{const x=(S.f[k]||'').trim();re
  o+=H('前後測與資料儲存')+`- 流程：開始畫面輸入座號 → 前測（${opt('preN','10')} 題）→ 遊戲 → 後測（${opt('postN','10')} 題）${sel.length?'→ 問卷 ':''}→ 結束畫面。
 - 前後測對應相同的學習目標、難度相近但題目不同；題型：${opt('qtype','選擇題')}。
 - 題庫來源：${opt('bank','請依學習目標出題')}。每題附正確答案、解析，並標註對應的學習目標。
-- 記錄：座號、前測分數、後測分數、各題作答、遊玩時間、完成時間。
+- 評量設計（證據中心設計 ECD；每個學習目標：目標 → 可觀察行為 → 記錄變數 → 衡量指標）：
+${opt('ecd','請依學習目標，為每個目標設計能觀察到的遊戲行為與記錄變數')}
+- 要記錄的變數（用來衡量學習成效）：${opt('logvars','座號、前測總分、後測總分、各題對錯（對應學習目標）、錯誤選項（對應迷思）、每題作答時間、提示使用次數、總遊玩時間')}。
+- 每個變數都要存成結構化資料；結束畫面提供「下載 CSV」（一列一位學生、一欄一個變數），方便老師做統計分析。
 - 後台：${store||'未選'}。${storeReq}
 `;
- if(sel.length)o+=H('遊戲後問卷（Likert 5 點：1 非常不同意 ～ 5 非常同意）')+`請在後測之後加入問卷頁，每題以 1–5 按鈕作答，結果與成績一起儲存。\n\n`+sel.map(I=>`【${I.name}】\n`+I.items.map((r,k)=>`${k+1}. ${r[1]}`).join('\n')).join('\n\n')+'\n';
+ if(sel.length)o+=H('遊戲後問卷（Likert 5 點：1 非常不同意 ～ 5 非常同意）')+`請在後測之後加入問卷頁，每題以 1–5 按鈕作答，結果與成績一起儲存。\n評量構面：${opt('svdim','（未填）')}\n理論依據與選擇理由：${opt('svwhy','（未填）')}\n\n`+sel.map(I=>`【${I.name}】\n`+I.items.map((r,k)=>`${k+1}. ${r[1]}`).join('\n')).join('\n\n')+'\n';
  o+=H('視覺風格')+`- 主風格：${F('style','視覺風格')}
 - 風格關鍵字：${opt('keywords',st?st[2]:'依主風格決定')}
 - 色票：${opt('palette','依主風格選擇高對比、色盲友善的配色')}
@@ -823,6 +904,11 @@ const masterPrompt=(S=state)=>{const F=(k,hint)=>{const x=(S.f[k]||'').trim();re
 `;
  const tools=['tImg','tSound','tVoice'].map((k,i)=>S.f[k]?`- ${['圖片','音樂／音效','語音'][i]}工具：${S.f[k]}`:'').filter(Boolean).join('\n');
  o+=H('AI 素材清單')+`程式完成後，另外列一張素材清單表格：檔名、用途、尺寸、可直接貼給圖片或音效 AI 的英文提示詞。所有圖片提示詞都加上上面的風格關鍵字，確保風格一致。${tools?'\n'+tools:''}
+`;
+ o+=H('成效分析規劃（請讓資料能支援以下分析）')+`- 理論架構：${opt('theory','Kirkpatrick 四層次評鑑模式')}
+- 研究設計：${opt('design','單組前後測設計')}
+- 分析方法：${opt('analysis','成對樣本 t 檢定、效果量 Cohen’s d、標準化學習增益 g')}
+- 每一題標註對應的學習目標與迷思代碼，讓老師能算出「各目標答對率」與「迷思錯誤率前後變化」。
 `;
  o+=H('發布')+`- 發布平台：${F('platform','GitHub Pages、Netlify 等')}
 - 程式完成後，用條列步驟教我把 index.html 發布到這個平台（寫給完全沒有經驗的老師看）。
@@ -864,6 +950,7 @@ document.addEventListener('input',e=>{const k=e.target.dataset.k;if(k){state.f[k
 document.addEventListener('change',e=>{const t=e.target;if(t.dataset.c){state.c[t.dataset.c]=t.checked;save();progress();}if(t.name==='storage'||t.name==='platform'){state.f[t.name]=t.value;save();renderPrompts();}});
 document.addEventListener('click',e=>{const b=e.target.closest('button,[data-go]');if(!b)return;const d=b.dataset;
  if(d.ok){toggleOpt(d.ok,d.ov);}
+ else if(d.copytext){copy(d.copytext);}
  else if(d.fillall){let n=0;STEPS.find(x=>x.id===d.fillall).fields.forEach(([k])=>{if(DEF[k]&&!(state.f[k]||'').trim()){state.f[k]=DEF[k];const el=$('#f-'+k);if(el)el.value=DEF[k];n++;}});save();renderPrompts();syncChips();toast(n?`已帶入 ${n} 個預設值`:'這一關都已填寫');}
  else if(d.go){location.hash=d.go;}
  else if(d.copy){const [sid,j]=d.copy.split('-');copy(promptText(sid,+j));}
