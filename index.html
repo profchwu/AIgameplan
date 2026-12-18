@@ -4,6 +4,7 @@
 <style>/* compact banner */html body header.band{padding-block:10px 4px}html body header .wrap{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;column-gap:20px}html body header h1{font-size:clamp(20px,2.4vw,28px);margin:0}html body header .sub{display:none}html body header .hud{margin:0;gap:2px 14px;font-size:14px;justify-content:flex-end}html body header .big{font-size:24px}html body header .fig{grid-column:1/-1;height:130px;margin-top:14px}html body header .fig>svg{overflow:visible}@media(max-width:600px){html body header .wrap{grid-template-columns:minmax(0,1fr)}html body header .hud{justify-content:flex-start}html body header .fig{display:none}}</style>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script defer src="studio/gallery.js"></script>
 <title>AI 教育遊戲開發任務地圖｜國立清華大學數理教育研究所 吳智鴻教授</title>
 <meta name="description" content="十個關卡帶你規劃一個 AI 教育遊戲：勾選選項、自動產生給 AI 的完整開發提示詞、一鍵產生課堂學習單、成效分析工具。國立清華大學數理教育研究所 吳智鴻教授開發。">
 <meta name="author" content="吳智鴻（國立清華大學數理教育研究所）">
@@ -321,7 +322,7 @@ body.qmode{overflow:hidden}
 @media(max-width:860px){#quest .qgame{grid-template-columns:1fr}#qside{max-height:200px}}
 </style>
 <style>
-#tech{scroll-margin-top:82px;margin:18px 0;padding:clamp(12px,2vw,24px);border:2px solid #137a7f;border-radius:18px;background:var(--paper)}
+game-lab{display:block;min-width:0}#tech{scroll-margin-top:82px;margin:18px 0;padding:clamp(12px,2vw,24px);border:2px solid #137a7f;border-radius:18px;background:var(--paper)}
 .techhead,.techfoot{display:flex;align-items:center;flex-wrap:wrap;gap:10px;justify-content:space-between}
 .techhead h3,#tech p{margin:5px 0}
 #tech fieldset{border:0;min-width:0;padding:0;margin:16px 0}
@@ -341,7 +342,7 @@ body.qmode{overflow:hidden}
  <div class="wrap">
   <p class="devline"><b>國立清華大學數理教育研究所 吳智鴻教授開發</b><span>版本 v4.7.1</span><span>更新 2026-11-30</span></p>
   <h1>AI 教育遊戲開發任務地圖</h1>
-  <p class="headlinks"><a class="hbtn pri" href="#s1">▶ 從第 1 關開始</a><a class="hbtn" href="course.html">🎓 課程教材</a><a class="hbtn" href="course.html#38">▶ 教學影片</a><a class="hbtn" href="examples/finance/">🎮 範例遊戲</a><button class="hbtn" id="loadEx" type="button">載入理財範例</button><button class="hbtn" id="tourBtn" type="button">新手導覽</button></p>
+  <p class="headlinks"><a class="hbtn pri" href="#s1">▶ 從第 1 關開始</a><a class="hbtn" href="studio/">六堂遊戲實作課</a><a class="hbtn" href="course.html">🎓 課程教材</a><a class="hbtn" href="course.html#38">▶ 教學影片</a><a class="hbtn" href="examples/finance/">🎮 範例遊戲</a><button class="hbtn" id="loadEx" type="button">載入理財範例</button><button class="hbtn" id="tourBtn" type="button">新手導覽</button></p>
   <div class="toolrow"><span class="tl">獨立工具</span><a class="tool-a" href="#ws"><b>📝 課堂學習單</b><small>一鍵產生上課用學習單</small></a><a class="tool-a" href="#an"><b>📊 成效分析</b><small>上傳 CSV 算前後測</small></a><a class="tool-a" href="#rand"><b>🎲 隨機遊戲</b><small>只填單元，隨機產生提示詞</small></a><a class="tool-a" href="#quest"><b>🏮 任務江湖</b><small>Gather 風 RPG：找 10 位 NPC 完成規劃</small></a></div>
   <p class="sub">十個關卡帶你從選單元走到上線與成效分析，一關一頁。勾完一關的檢核項目就算過關；你填的資料會自動帶進每一關的 AI 提示詞。</p>
   <div class="hud"><span class="big" id="pct">0%</span><span id="cleared">已過 0 / 10 關</span><span id="hudExp" class="hudexp"></span><span id="saveNote"></span></div>
@@ -554,6 +555,7 @@ function renderTech(){
  box.innerHTML=`<div class="techhead"><h3>建議框架與工具</h3><button type="button" class="mini" id="techReset">恢復自動推薦</button></div>
  <p>${esc(state.f.gametype)}　${rec.why}</p><p class="optnote">${state.tech||state.deluxe?'已保留手動選項，其餘依遊戲類型更新。':'已自動勾選。換遊戲類型時會重新推薦。'} 選擇會帶入 AI 素材與完整開發提示詞。</p>
  <fieldset><legend>開發框架 · 單選</legend><div class="techgrid">${picks.map(choice).join('')}</div><details><summary>其他框架</summary><div class="techgrid">${all.filter(k=>!picks.includes(k)).map(choice).join('')}</div></details></fieldset>
+ <game-lab engine="${engine}"></game-lab>
  <fieldset><legend>配套工具 · 可複選</legend><div class="techgrid">${Object.entries(TOOLKIT).sort(([a],[b])=>Number(preferred.includes(b))-Number(preferred.includes(a))).map(([k,n])=>`<label><input type="checkbox" data-tool="${k}" ${tools.includes(k)?'checked':''}>${n}</label>`).join('')}</div></fieldset>
  <div class="techfoot"><b>${ENGINES[engine][0]}${deluxe?' · 精緻版':''}</b>　<a href="#s7">AI 素材</a>　<a href="#finish">查看完整提示詞 →</a></div>`;
 }
@@ -1331,7 +1333,7 @@ const superOf=cat=>SUPER.find(x=>x[3].includes(cat));
 const CAT_S=(()=>{const c=[...new Set(STYLES.map(g=>g[0]))];const pri=['像素復古','平面插畫','卡通動漫','手繪繪本','手作材質','3D 立體','寫實','主題世界','遊戲風格','國家／地區風','文化在地','介面風格','其他'];return ['全部',...pri.filter(x=>c.includes(x)),...c.filter(x=>!pri.includes(x))];})();
 let gSuper=null,gCat='全部',sCat='全部',inst='';
 const custom={
- games:()=>`<h3>先選大類，再選類型（共 ${SUPER.length} 大類、${GAMES.length} 種）</h3><div id="gBox"></div><p class="pick">已選：<em id="gPick"></em></p><div id="tech" hidden></div>`,
+ games:()=>`<h3>先選大類，再選類型（共 ${SUPER.length} 大類、${GAMES.length} 種）</h3><a class="btn" href="studio/#lab">先看各框架實機比較 ↗</a><div id="gBox"></div><p class="pick">已選：<em id="gPick"></em></p><div id="tech" hidden></div>`,
  styles:()=>`<h3>視覺風格總表（${STYLES.length} 種）</h3><div class="chips" id="sChips"></div><div class="cards" id="sCards"></div><p class="pick">已選：<em id="sPick"></em></p><h3>風格細節</h3>`,
  mech:()=>`<div class="guide"><div class="blk"><span class="bn">①</span><h3>選擇主要玩法</h3><span class="optnote">點一張卡片；不確定就按「AI 建議」，或複製下方「請 AI 建議主要玩法」提示詞問 AI。</span></div>
  <div class="mpbtns" style="margin:6px 0 10px"><button type="button" id="mechAI">✨ AI 建議（依目標與類型）</button><span id="mechHint" class="optnote"></span></div><div id="mechBox"></div></div>
