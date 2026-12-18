@@ -320,6 +320,7 @@ body.qmode{overflow:hidden}
 @media(hover:none),(max-width:700px){#qpad{display:grid}}
 @media(max-width:860px){#quest .qgame{grid-template-columns:1fr}#qside{max-height:200px}}
 </style>
+<style>.deluxe{margin:14px 0;border-left:5px solid #137a7f}.deluxe label{display:flex;align-items:center;gap:10px;cursor:pointer}.deluxe input{width:21px;height:21px;accent-color:#137a7f;flex-shrink:0}.deluxe span{line-height:1.7}</style>
 </head>
 <body>
 <header class="band">
@@ -338,10 +339,11 @@ body.qmode{overflow:hidden}
 <section class="band" id="finish">
  <div class="wrap">
   <h2>匯出：給 AI 的完整開發提示詞</h2>
-  <p class="lead">十個關卡的內容已整合成<b>一則完整提示詞</b>。整份複製，貼到 Claude、ChatGPT 或 Gemini，AI 就會依你的規劃直接做出遊戲。下載與列印的也是這份提示詞。</p>
+  <p class="lead">十個關卡的內容已整合成<b>一則完整提示詞</b>。整份複製，貼到 Claude、ChatGPT 或 Gemini，請 AI 依照你的規劃製作並回報實測結果。下載與列印的也是這份提示詞。</p>
   <div class="mp">
    <div class="mphead"><b>完整開發提示詞</b><span id="mpStat"></span></div>
    <div id="mpMiss" class="mpmiss"></div>
+   <div id="deluxeFinish"></div>
    <textarea id="mpText" readonly aria-label="完整開發提示詞"></textarea>
    <div class="mpbtns"><button class="pri" id="mpCopy">複製提示詞</button><button id="mpTxt">下載 .txt</button><button id="printBtn">列印／另存 PDF</button></div>
   </div>
@@ -473,6 +475,30 @@ const cite=I=>I.name.split('（')[0];
 const play=()=>['故事：'+v('story','故事情境'),'玩家任務：'+v('role','玩家角色與任務'),'操作：'+v('control','點選／拖曳'),'關卡：'+v('levels','3 關，由易到難'),'計分：'+v('score','計分規則'),'限制：'+v('limit','生命值／計時'),'答錯回饋：'+v('wrong','給提示與解析')].join('\n  ');
 const svNames=()=>state.sv.length?INST.filter(i=>state.sv.includes(i.id)).map(i=>i.name).join('、'):'⟦要用的量表，如 SUS、ARCS⟧';
 
+// The optional 3D brief is shared by the asset stage, the final prompt and exports.
+const deluxeBrief=S=>`請以遊戲美術總監、3D 建模師、燈光師、動畫師及遊戲工程師的分工，用 PlayCanvas＋Blender 製作高品質 2.5D 網頁教育遊戲。
+【美術風格】
+以${S.f.style||'精緻可愛的 Theme Park 主題樂園'}為主風格，搭配${S.f.palette||'清晰且具對比的配色'}。用一致的角色比例、立體材質與電影感光影建立層次，避免粗糙低多邊形、積木感和過度簡化的模型。
+
+【製作流程】
+1. 用 ImageGen 製作角色定裝圖及遊戲鏡位的場景概念圖。
+2. 依定裝圖統一輪廓、色票、比例與材質規範。
+3. 在 Blender 精修主角、建築與道具，先做好玩家最靠近的區域。
+4. 展開 UV，製作 PBR 基礎色、法線與粗糙度貼圖。
+5. 使用 Blender Cycles 烘焙間接光照，檢查接縫與漏光。
+6. 匯出 GLB，將模型、貼圖與光照圖整合至 PlayCanvas。鎖定 2.5D 玩法視角，讓主角與互動目標保持清楚。
+7. 用實際瀏覽器驗收畫面及效能。若工具或裝置無法使用，列出未測項目，不得捏造結果。
+
+【建築與環境】
+依有權使用的實景參考與比例建模，呈現窗框、玻璃、倒角、磚縫、屋頂、排水管、遮陽板、階梯和可見室內。依場景安排植被、草地、花卉、落葉、腳踏車、汽車、路燈與動態物件。變化尺度與朝向，保留通道和教學焦點。
+
+【光影與角色】
+結合自然光、間接反彈光、環境遮蔽、柔和陰影、局部反射與色彩分級。人物與場景共用照明方向，腳底要有接觸陰影。使用精細拓撲、完整骨骼、逆向運動學（IK）與動畫混合，檢查跑步、轉身和互動時的重心及腳步。若有射擊，槍口、面向與彈道須一致。
+
+【品質驗收】
+先完成 20 × 20 公尺可玩樣區，驗收前不擴充其他區域。以 1920 × 1080、60 FPS 為目標，註明測試裝置、瀏覽器、實測幀率和最長幀時間。交付相同鏡位的前後對照與實機錄影，包含連續跑動、轉向和互動。逐項檢查模型、材質、光影、構圖、動畫和鏡頭穩定性。概念圖須獨立標示，不得充作實機。逐項列明素材來源、授權及署名，確認可公開使用後才發布。`;
+const deluxeText=S=>S.pe?.['s7-4']?.trim()||deluxeBrief(S);
+const deluxeChoice=()=>`<div class="tool deluxe"><label><input type="checkbox" data-deluxe ${state.deluxe?'checked':''}> <b>2.5D 精緻版 · PlayCanvas＋Blender</b></label><span>勾選後，完整開發提示詞會加入「AI 素材」關的建模、光影、動畫與驗收要求，改用多檔專案。取消勾選可回到單檔版。</span></div>`;
 const STEPS=[
 {id:'s1',short:'單元對象',title:'選擇單元、對象',lead:'先決定教誰、教什麼、玩完要學會什麼，遊戲才不會偏離教學目標。這裡填的內容會帶進後面所有提示詞。',
  fields:[['subject','學科／領域','例：自然'],['grade','年級／對象','例：國小五年級，28 人'],['unit','單元名稱','例：植物的構造與功能'],['time','遊玩時間','建議 5–15 分鐘'],['goals','學習目標（1–3 項）','用「學生能…」開頭，可對應課綱學習表現與學習內容','w'],['prior','先備知識與常見迷思','學生已會什麼？常錯在哪？','w'],['context','使用情境','課堂引起動機／課中練習／課後複習'],['device','使用設備','平板／Chromebook／手機']],
@@ -495,7 +521,8 @@ const STEPS=[
  prompts:[['生成主角角色圖',()=>`請繪製一個教育遊戲的主角角色：${v('hero','主角外型')}。\n風格：${v('keywords','風格關鍵字')}。\n配色以 ${v('palette','色票')} 為主。\n全身、正面、純白背景、無文字，方便去背。\n另外給我同一角色的「開心、難過、思考」三種表情，風格完全一致。`],
  ['生成遊戲背景',()=>`請繪製教育遊戲背景：${v('story','故事場景')}。\n風格與角色圖一致：${v('keywords','風格關鍵字')}。\n比例 ${v('ratio','16:9')}，畫面中央留空以放題目對話框，不要有任何文字。`],
  ['生成音效與音樂',()=>`音效：答對時的歡樂叮咚聲，短促約 1 秒，配合「${v('style','卡通')}」風格。\n音效：答錯時溫和的提示聲，不刺耳，約 1 秒。\n音樂：適合${v('grade','國小')}的輕快循環配樂，無人聲，約 60 秒。`],
- ['整合成遊戲程式',()=>`你是教育遊戲工程師。請用單一 HTML 檔（含 CSS 與 JavaScript）製作網頁遊戲：\n- 對象：${v('grade','年級')}，單元：${v('unit','單元')}\n- 遊戲類型：${v('gametype','遊戲類型')}\n- 玩法：\n  ${play()}\n- 流程：開始畫面 → 前測 ${v('preN','N')} 題 → 關卡 → 後測 ${v('postN','N')} 題 → 結束畫面（顯示前後測分數與錯題）\n- 視覺：${v('keywords','風格關鍵字')}，色票 ${v('palette','色票')}，字型 ${v('font','思源黑體')}\n- 圖片 player.png、bg.png，音效 correct.mp3、wrong.mp3，先用佔位圖形代替也可以\n- 題目放在程式開頭的 JSON 陣列，方便老師修改\n- 支援觸控，在${v('device','平板')}上正常顯示；介面文字用繁體中文\n請給我完整程式碼，並說明要修改題目時要改哪裡。`]]},
+ ['整合成遊戲程式',()=>state.deluxe?masterPrompt():`你是教育遊戲工程師。請用單一 HTML 檔（含 CSS 與 JavaScript）製作網頁遊戲：\n- 對象：${v('grade','年級')}，單元：${v('unit','單元')}\n- 遊戲類型：${v('gametype','遊戲類型')}\n- 玩法：\n  ${play()}\n- 流程：開始畫面 → 前測 ${v('preN','N')} 題 → 關卡 → 後測 ${v('postN','N')} 題 → 結束畫面（顯示前後測分數與錯題）\n- 視覺：${v('keywords','風格關鍵字')}，色票 ${v('palette','色票')}，字型 ${v('font','思源黑體')}\n- 圖片 player.png、bg.png，音效 correct.mp3、wrong.mp3，先用佔位圖形代替也可以\n- 題目放在程式開頭的 JSON 陣列，方便老師修改\n- 支援觸控，在${v('device','平板')}上正常顯示；介面文字用繁體中文\n請給我完整程式碼，並說明要修改題目時要改哪裡。`],
+ ['2.5D 精緻版製作與驗收',()=>deluxeBrief(state)]]},
 {id:'s4',short:'前後測後台',title:'遊戲內評量設計：前後測與記錄變數',lead:'學習評量不只是前後測。依「證據中心設計」（ECD）想清楚：要證明學生學會什麼（目標）→ 遊戲中看到什麼行為才算證據 → 記錄哪些變數 → 用什麼指標判斷。再規劃前後測與資料怎麼回到老師手上。',
  fields:[['preN','前測題數','例：10'],['postN','後測題數','例：10'],['qtype','題型','選擇／是非／配對／簡答'],['bank','題庫來源','課本習作、自編、AI 生成後核對'],['ecd','評量設計表（每個學習目標一行：目標 → 可觀察行為 → 記錄變數 → 衡量指標）','','w'],['logvars','遊戲要記錄的變數（結果／歷程／投入）','每個變數都要能對應學習目標或成效指標','w']],custom:'ecdstore',
  checks:['每個學習目標都寫出遊戲中可觀察的行為','已列出記錄變數（結果、歷程、投入），並對應到目標','每個變數都有衡量指標或達成標準','前後測題目不完全相同但難度相當','AI 生成的題目已逐題核對','後台只收座號或代碼，不收真實姓名','已用 2–3 筆測試資料確認後台有收到'],
@@ -508,7 +535,7 @@ const STEPS=[
 {id:'s8',short:'發布平台',title:'規劃發布平台',lead:'建議：遊戲本體放 GitHub Pages 或 Netlify，再把網址嵌入 Google Sites 當課程入口，兼顧穩定與管理方便。',custom:'plat',
  fields:[['url','遊戲網址','上線後填入']],
  checks:['已在學生實際使用的設備上測試','已在學校網路環境測試（有些學校會擋特定網域）','已製作短網址與 QR Code','程式碼與公開頁面中沒有學生個資或後台密鑰'],
- prompts:[['一步步教我發布',()=>`我是沒有程式背景的老師，手上有一個 index.html ＋ images 資料夾的網頁遊戲。\n請一步一步教我用「${v('platform','GitHub Pages')}」發布，每一步告訴我要點哪個按鈕。\n發布後再教我：1. 如何嵌入 Google Sites 2. 如何更新檔案 3. 如何做成 QR Code 讓學生掃描。`]]},
+ prompts:[['一步步教我發布',()=>`我是沒有程式背景的老師，手上有一個${state.deluxe?'包含 index.html、PlayCanvas 程式、GLB、貼圖和音效的多檔':' index.html ＋ images 資料夾的'}網頁遊戲。\n請一步一步教我用「${v('platform','GitHub Pages')}」發布，每一步告訴我要點哪個按鈕。\n發布後再教我：1. 如何嵌入 Google Sites 2. 如何更新檔案 3. 如何做成 QR Code 讓學生掃描。`]]},
 {id:'s9',short:'試玩修正',title:'試玩測試與修正',lead:'上線前至少讓 3–5 位學生或同事試玩，把發現的問題交給 AI 修正，並要求它不要動到正常的功能。',
  fields:[['bug1','試玩問題 1','例：平板上拖曳沒有反應','w'],['bug2','試玩問題 2','例：第 2 關太難，多數學生卡關','w'],['bug3','試玩問題 3','','w']],
  checks:['沒有會卡住的 bug','難度適中：多數學生能過關但需要思考','學生不看說明也知道怎麼玩'],
@@ -1247,6 +1274,7 @@ const custom={
 
 $('#steps').innerHTML=STEPS.map((s,i)=>`<section class="step band" id="${s.id}"><div class="wrap">
  <div class="sh"><div class="num">${i+1}</div><h2>${s.title}</h2></div><p class="lead">${s.lead}</p>
+ ${s.id==='s7'?deluxeChoice():''}
  ${s.custom?custom[s.custom]():''}${s.fields?`<div class="fillbar"><span>⌨️ <b>不用打字：</b>點進空白欄位按 <kbd>Tab</kbd>，就會帶入灰色的預設值並跳到下一欄；有選項的欄位直接點選。</span><button type="button" data-fillall="${s.id}">本關全部帶入預設值</button></div>`:''}${fieldHTML(s)}
  <div class="ckhead"><h3>✅ 檢核：是否已考慮這些因素？</h3><span>每一項都想過、確認了就打勾；全部打勾才算過關（<b id="ckn-${s.id}">${s.checks.filter((c,j)=>state.c[s.id+'-'+j]).length}</b> / ${s.checks.length}）</span></div>
  <ul class="checks">${s.checks.map((c,j)=>`<li><label><input type="checkbox" data-c="${s.id}-${j}" ${state.c[s.id+'-'+j]?'checked':''}><span>${c}</span></label></li>`).join('')}</ul>
@@ -1255,6 +1283,16 @@ $('#steps').innerHTML=STEPS.map((s,i)=>`<section class="step band" id="${s.id}">
 </div></section>`).join('');
 $('#tabs').innerHTML=STEPS.map((s,i)=>`<a href="#${s.id}" id="t-${s.id}">${i+1} ${s.short}</a>`).join('')+'<a href="#finish">匯出／列印</a>';
 
+$('#deluxeFinish').innerHTML=deluxeChoice();
+document.addEventListener('change',e=>{
+ if(!e.target.matches('[data-deluxe]'))return;
+ setDeluxe(e.target.checked);
+});
+function setDeluxe(enabled){
+ state.deluxe=enabled;state.f.buildMode=enabled?'PlayCanvas＋Blender 精緻版':'單檔網頁版';
+ document.querySelectorAll('[data-deluxe]').forEach(el=>el.checked=state.deluxe);
+ save();renderPrompts();updMaster();
+}
 const autoText=(sid,j)=>STEPS.find(s=>s.id===sid).prompts[j][1]().replace(/⟦([^⟧]*)⟧/g,'【$1】');
 const promptText=(sid,j)=>{const e=(state.pe||{})[sid+'-'+j];return typeof e==='string'?e:autoText(sid,j);};
 const renderPrompts=()=>STEPS.forEach(s=>s.prompts.forEach((p,j)=>{const id=s.id+'-'+j,ed=typeof (state.pe||{})[id]==='string';const pre=$('#p-'+id),ta=$('#pe-'+id),w=$('#pw-'+id);if(!pre)return;
@@ -1281,7 +1319,7 @@ const renderInst=()=>{const sel=INST.filter(i=>state.sv.includes(i.id));
  <div class="row"><button data-allcite="${I.id}">複製本量表全部文獻</button></div></div>`;};
 
 let page='s1';
-const show=()=>{const h=location.hash.slice(1);page=(STEPS.some(s=>s.id===h)||['finish','ws','an','rand','quest'].includes(h))?h:'s1';document.body.classList.toggle('toolmode',['ws','an','rand','quest'].includes(page));document.body.classList.toggle('qmode',page==='quest');document.querySelectorAll('.tool-a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+page));document.querySelectorAll('section.step,#finish,#ws,#an,#rand,#quest').forEach(x=>x.classList.toggle('cur',x.id===page));document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('cur',a.getAttribute('href')==='#'+page));const t=$('#t-'+page)||document.querySelector(`nav a[href="#${page}"]`);t&&t.scrollIntoView&&t.scrollIntoView({block:'nearest',inline:'center'});drawMap();if(page==='finish')updMaster();if(QUEST){if(page==='quest')QUEST.start();else QUEST.stop();}};
+const show=()=>{document.querySelectorAll('[data-deluxe]').forEach(el=>el.checked=!!state.deluxe);const h=location.hash.slice(1);page=(STEPS.some(s=>s.id===h)||['finish','ws','an','rand','quest'].includes(h))?h:'s1';document.body.classList.toggle('toolmode',['ws','an','rand','quest'].includes(page));document.body.classList.toggle('qmode',page==='quest');document.querySelectorAll('.tool-a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+page));document.querySelectorAll('section.step,#finish,#ws,#an,#rand,#quest').forEach(x=>x.classList.toggle('cur',x.id===page));document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('cur',a.getAttribute('href')==='#'+page));const t=$('#t-'+page)||document.querySelector(`nav a[href="#${page}"]`);t&&t.scrollIntoView&&t.scrollIntoView({block:'nearest',inline:'center'});drawMap();if(page==='finish')updMaster();if(QUEST){if(page==='quest')QUEST.start();else QUEST.stop();}};
 const done=s=>s.checks.every((c,j)=>state.c[s.id+'-'+j]);
 const frac=s=>s.checks.filter((c,j)=>state.c[s.id+'-'+j]).length/s.checks.length;
 const svg=$('#mapSvg');
@@ -1321,7 +1359,7 @@ const allText=()=>{let o=`# AI 教育遊戲開發規劃\n完成度：${$('#pct')
  s.checks.forEach((c,j)=>o+=`- [${state.c[s.id+'-'+j]?'x':' '}] ${c}\n`)});if(state.sv.length)o+=`\n## 問卷題目\n${surveyText()}\n\n## 參考文獻（APA 7）\n${selRefs().map(r=>'- '+r).join('\n')}\n`;return o;};
 const F=(k,hint)=>{const x=(state.f[k]||'').trim();return x||`【待填：${hint}】`;};
 const MP_REQ=[['subject','s1','學科'],['grade','s1','年級／對象'],['unit','s1','單元'],['goals','s1','學習目標'],['gametype','s2','遊戲類型'],['mech','s3','主要玩法'],['story','s3','故事情境'],['control','s3','操作方式'],['levels','s3','關卡與難度'],['score','s3','計分規則'],['storage','s4','後台儲存'],['style','s6','視覺風格'],['platform','s8','發布平台']];
-const mpMissing=(S=state)=>MP_REQ.filter(([k])=>!(S.f[k]||'').trim());
+const mpMissing=(S=state)=>MP_REQ.filter(([k])=>!(S.deluxe&&k==='style')&&!(S.f[k]||'').trim());
 const masterPrompt=(S=state)=>{const F=(k,hint)=>{const x=(S.f[k]||'').trim();return x||`【待填：${hint}】`;};const g=GAMES.find(x=>x[1]===S.f.gametype),st=STYLES.find(x=>x[1]===S.f.style),sel=INST.filter(i=>(S.sv||[]).includes(i.id));
  const opt=(k,def)=>(S.f[k]||'').trim()||def;
  const sup=g?((superOf(g[0])||[''])[0]):'';
@@ -1334,11 +1372,11 @@ const masterPrompt=(S=state)=>{const F=(k,hint)=>{const x=(S.f[k]||'').trim();re
   :'（尚未決定：請先用 localStorage 暫存，並在結束畫面顯示成績）';
  const N=['一','二','三','四','五','六','七','八','九','十','十一'];let n=0;const H=t=>`\n# ${N[n++]}、${t}\n`;
  let o=`你是一位熟悉教育心理學與網頁遊戲開發的工程師兼教學設計師。請依照以下規劃，幫我做出一個可以直接在課堂使用的教育遊戲。\n`;
- o+=H('交付要求')+`1. 交付「單一個 index.html 檔」（HTML、CSS、JavaScript 全部寫在同一檔），不需要建置工具；需要外部函式庫時只用 CDN。
+ o+=H('交付要求')+`1. ${S.deluxe?'交付可由靜態伺服器執行的 PlayCanvas 多檔專案，包含 index.html、程式、GLB、貼圖、音效及啟動說明。另附 Blender 原始檔供編修。':'交付「單一個 index.html 檔」（HTML、CSS、JavaScript 全部寫在同一檔），不需要建置工具；需要外部函式庫時只用 CDN。'}
 2. 一次輸出完整程式碼，不要省略任何段落，也不要用「其餘同上」之類的寫法。
 3. 介面全部使用繁體中文（台灣用語），文字難度與字體大小適合「${F('grade','年級')}」。
 4. 支援「${opt('device','平板與筆電')}」的觸控與滑鼠操作，畫面自適應，按鈕至少 44px。
-5. 圖片與音效先用 CSS、SVG、emoji 或 Web Audio 產生占位素材，並在程式中集中列出素材清單，方便之後替換成 AI 生成的素材。
+5. ${S.deluxe?'以樣區實際模型及已授權音效驗收，提供素材清單和相對路徑。':'圖片與音效先用 CSS、SVG、emoji 或 Web Audio 產生占位素材，並在程式中集中列出素材清單，方便之後替換成 AI 生成的素材。'}
 6. 加上中文註解；題目與關卡設定集中放在程式開頭的資料陣列，讓老師不會寫程式也能改題目。
 `;
  o+=H('教學設定')+`- 學科／領域：${F('subject','學科')}
@@ -1374,7 +1412,7 @@ ${opt('ecd','請依學習目標，為每個目標設計能觀察到的遊戲行�
 - 後台：${store||'未選'}。${storeReq}
 `;
  if(sel.length)o+=H('遊戲後問卷（Likert 5 點：1 非常不同意 ～ 5 非常同意）')+`請在後測之後加入問卷頁，每題以 1–5 按鈕作答，結果與成績一起儲存。\n評量構面：${opt('svdim','（未填）')}\n理論依據與選擇理由：${opt('svwhy','（未填）')}\n\n`+sel.map(I=>`【${I.name}】\n`+I.items.map((r,k)=>`${k+1}. ${r[1]}`).join('\n')).join('\n\n')+'\n';
- o+=H('視覺風格')+`- 主風格：${F('style','視覺風格')}
+ o+=H('視覺風格')+`- 主風格：${S.deluxe?opt('style','精緻可愛的 Theme Park 主題樂園'):F('style','視覺風格')}
 - 風格關鍵字：${opt('keywords',st?st[2]:'依主風格決定')}
 - 色票：${opt('palette','依主風格選擇高對比、色盲友善的配色')}
 - 字型：${opt('font','Noto Sans TC（Google Fonts）')}
@@ -1382,6 +1420,7 @@ ${opt('ecd','請依學習目標，為每個目標設計能觀察到的遊戲行�
 - 畫面比例：${opt('ratio','橫向 16:9，手機直向時自動調整')}
 - 介面元件：${opt('ui','開始按鈕、分數列、對話框、過關畫面')}
 `;
+ if(S.deluxe)o+='\n'+deluxeText(S)+'\n';
  const tools=['tImg','tSound','tVoice'].map((k,i)=>S.f[k]?`- ${['圖片','音樂／音效','語音'][i]}工具：${S.f[k]}`:'').filter(Boolean).join('\n');
  o+=H('AI 素材清單')+`程式完成後，另外列一張素材清單表格：檔名、用途、尺寸、可直接貼給圖片或音效 AI 的英文提示詞。所有圖片提示詞都加上上面的風格關鍵字，確保風格一致。${tools?'\n'+tools:''}
 `;
@@ -1391,7 +1430,7 @@ ${opt('ecd','請依學習目標，為每個目標設計能觀察到的遊戲行�
 - 每一題標註對應的學習目標與迷思代碼，讓老師能算出「各目標答對率」與「迷思錯誤率前後變化」。
 `;
  o+=H('發布')+`- 發布平台：${F('platform','GitHub Pages、Netlify 等')}
-- 程式完成後，用條列步驟教我把 index.html 發布到這個平台（寫給完全沒有經驗的老師看）。${(()=>{const P=PLAT.find(x=>x[0]===S.f.platform);if(!P)return '';const c=P[2];return `\n- 平台能力：${PLATCOLS.map((n,k)=>n+' '+c[k]).join('、')}（✓ 支援、△ 有條件、✗ 不支援、— 平台代管）。${c[4]==='✓'?'若需要呼叫 AI API，請把金鑰放在平台的 Secrets／環境變數，前端只呼叫自己的後端。':c[4]==='△'?'若需要呼叫 AI API，請先說明這個平台如何安全存放金鑰（例如 Secrets 設定）；確認之前不要把任何金鑰寫進前端程式。':'這個平台只能放前端程式，不能安全存放 AI API 金鑰；請不要在程式中放任何金鑰。若遊戲需要 AI，請告訴我替代做法。'}`;})()}
+- 程式完成後，用條列步驟教我把 ${S.deluxe?'整個網頁專案（保留資源目錄，不上傳 Blender 原始檔）':'index.html'} 發布到這個平台（寫給完全沒有經驗的老師看）。${(()=>{const P=PLAT.find(x=>x[0]===S.f.platform);if(!P)return '';const c=P[2];return `\n- 平台能力：${PLATCOLS.map((n,k)=>n+' '+c[k]).join('、')}（✓ 支援、△ 有條件、✗ 不支援、— 平台代管）。${c[4]==='✓'?'若需要呼叫 AI API，請把金鑰放在平台的 Secrets／環境變數，前端只呼叫自己的後端。':c[4]==='△'?'若需要呼叫 AI API，請先說明這個平台如何安全存放金鑰（例如 Secrets 設定）；確認之前不要把任何金鑰寫進前端程式。':'這個平台只能放前端程式，不能安全存放 AI API 金鑰；請不要在程式中放任何金鑰。若遊戲需要 AI，請告訴我替代做法。'}`;})()}
 `;
  o+=H('完成後請自我檢查並回報')+`- [ ] 前測 → 遊戲 → 後測${sel.length?' → 問卷':''} → 結束畫面，全程能走完、沒有錯誤
 - [ ] 每題都有正確答案與解析，內容符合年級程度與學習目標
@@ -1426,7 +1465,7 @@ const pv=()=>(printMode==='ws'?printHTML():printMP())+`<p class="pfoot">${esc(DE
 const doPrint=(m='mp')=>{printMode=m;$('#printView').innerHTML=pv();try{window.print();}catch(e){toast('請用瀏覽器選單的「列印」');}};
 addEventListener('beforeprint',()=>{if(printDoc!==null)return;$('#printView').innerHTML=pv();});
 
-document.addEventListener('input',e=>{if(e.target.dataset.pe){state.pe=state.pe||{};state.pe[e.target.dataset.pe]=e.target.value;save();return;}const k=e.target.dataset.k;if(k){state.f[k]=e.target.value;save();renderPrompts();if(OPTS[k])syncChips();if(k==='mech')document.querySelectorAll('.mech').forEach(x=>x.classList.toggle('on',x.dataset.mech===e.target.value));}});
+document.addEventListener('input',e=>{if(e.target.dataset.pe){state.pe=state.pe||{};state.pe[e.target.dataset.pe]=e.target.value;save();if(e.target.dataset.pe==='s7-4'&&state.deluxe){renderPrompts();updMaster();}return;}const k=e.target.dataset.k;if(k){state.f[k]=e.target.value;save();renderPrompts();if(OPTS[k])syncChips();if(k==='mech')document.querySelectorAll('.mech').forEach(x=>x.classList.toggle('on',x.dataset.mech===e.target.value));}});
 document.addEventListener('change',e=>{const t=e.target;if(t.dataset.c){const sid0=t.dataset.c.split('-')[0],st0=STEPS.find(x=>x.id===sid0),was=st0&&done(st0);state.c[t.dataset.c]=t.checked;save();progress();if(st0&&!was&&done(st0))celebrate(st0,STEPS.indexOf(st0));const sid=t.dataset.c.split('-')[0],st=STEPS.find(x=>x.id===sid),el=$('#ckn-'+sid);if(el&&st)el.textContent=st.checks.filter((c,j)=>state.c[sid+'-'+j]).length;}if(t.name==='storage'||t.name==='platform'){state.f[t.name]=t.value;save();renderPrompts();if(t.name==='platform')document.querySelectorAll('.plattab tbody tr').forEach((r,k)=>r.classList.toggle('on',PLAT[k][0]===t.value));}});
 document.addEventListener('click',e=>{const b=e.target.closest('button,[data-go]');if(!b)return;const d=b.dataset;
  if(d.mech!==undefined){const m=MECH.find(x=>x[1]===d.mech);state.f.mech=d.mech;if(m&&!(state.f.mechrule||'').trim()){state.f.mechrule=m[5];const r=$('#f-mechrule');if(r)r.value=m[5];}save();renderMech();renderPrompts();syncChips();}
@@ -1529,7 +1568,7 @@ const QS={
  s2:()=>[Q('gametype','依學習目標，選一種遊戲類型（★ 最容易上手）',G8(),{multi:false,more:GAMES.map(g=>g[1])}),Q('why','為什麼這個類型適合你的學習目標？',['能反覆練習、符合目標層次','製作最快、初次嘗試','學生最熟悉、容易上手','需要操作與模擬才能理解'],{multi:false})],
  s3:()=>[Q('mech','主要玩法選哪一種？',MECH.map(m=>m[1]),{multi:false,onpick:v=>{const m=MECH.find(x=>x[1]===v);if(m&&!state.f.mechrule)state.f.mechrule=m[5];}}),Q('mechrule','用一句話寫出規則（可修改）',[],{multi:false}),Q('story','故事／情境是什麼？',['幫助小種子長成大樹','夜市小老闆經營攤位','太空探險收集能量','拯救被迷霧籠罩的村莊'],{multi:false}),Q('role','玩家是誰？要達成什麼？',[],{multi:false}),Q('control','操作方式？'),Q('levels','關卡數與難度遞進？'),Q('score','計分規則？'),Q('limit','限制條件？'),Q('right','答對的回饋？'),Q('wrong','答錯的回饋？'),Q('reward','過關條件與獎勵？'),Q('ending','結束畫面要顯示什麼？')],
  s6:()=>[Q('style','主視覺風格選哪一種？',STYLES.slice(0,10).map(s=>s[1]),{multi:false,more:STYLES.map(s=>s[1]),onpick:v=>{const s=STYLES.find(x=>x[1]===v);if(s)state.f.keywords=s[2];}}),Q('palette','色票（主／輔／強調）',[],{multi:false,opts:()=>genPals().slice(0,6).map(palStr)}),Q('font','字型？'),Q('hero','主角角色設定（外型、個性、口頭禪）',[],{multi:false}),Q('ratio','畫面比例？'),Q('ui','需要哪些介面元件？')],
- s7:()=>[Q('tCode','遊戲程式用什麼工具？'),Q('tImg','圖片用什麼工具？'),Q('tSound','音樂／音效用什麼工具？'),Q('tVoice','語音用什麼工具？')],
+ s7:()=>[Q('buildMode','要做哪一種網頁遊戲？',['單檔網頁版','PlayCanvas＋Blender 精緻版'],{free:false,opt:true,onpick:o=>setDeluxe(o==='PlayCanvas＋Blender 精緻版')}),Q('tCode','遊戲程式用什麼工具？'),Q('tImg','圖片用什麼工具？'),Q('tSound','音樂／音效用什麼工具？'),Q('tVoice','語音用什麼工具？')],
  s4:()=>[Q('preN','前測幾題？'),Q('postN','後測幾題？'),Q('qtype','題型？'),Q('bank','題庫來源？'),Q('logvars','遊戲要記錄哪些變數？（結果／歷程／投入）'),Q('ecd','評量設計表：目標 → 可觀察行為 → 記錄變數 → 衡量指標',[],{multi:false,area:true}),Q('storage','成績後台怎麼存？',STORE.map(s=>s[1]),{multi:false,def:'Google 試算表 + Apps Script'})],
  s5:()=>[Q('svdim','問卷要評量哪些構面？'),Q('sv','依構面選量表（2–3 個）',[],{multi:true,inst:true,free:false}),Q('svwhy','選這些理論／量表的理由？',[],{multi:false,area:true})],
  s8:()=>[Q('platform','遊戲要發布到哪個平台？',PLAT.map(p=>p[0]),{multi:false,def:'GitHub Pages'}),Q('url','遊戲網址（上線後填，可先跳過）',[],{multi:false,opt:true})],
