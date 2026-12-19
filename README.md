@@ -8,6 +8,8 @@
 
 [六堂遊戲實作課](https://profchwu.github.io/AIgameplan/studio/)｜[實機觀察室](https://profchwu.github.io/AIgameplan/studio/#lab)｜[三關遊戲製作器](https://profchwu.github.io/AIgameplan/studio/#maker)
 
+[Phaser 夜市接金幣](studio/phaser/) 與 [A-Frame 校園尋寶](studio/aframe/) 共用三道利潤題。從實機觀察室的拖曳比較選「同題不同操作」，即可對照兩版。
+
 第 2 關選擇遊戲類型後，可直接看所選框架的實機案例與拖曳比較。觀察室獨立切換，不改動已選的開發計畫。教案每堂 90 分鐘，另附單堂體驗流程、任務單、評分表。使用本機靜態伺服器從專案根目錄開啟，影片於播放時才載入。
 
 **課程教材（網頁簡報）：https://profchwu.github.io/AIgameplan/course.html**　十個規劃階段的重點與 AI 輔助方式，並以小學生理財遊戲「夜市小老闆」一步一步示範，附實際網站截圖與有中文配音的教學影片（第 36 頁）。
