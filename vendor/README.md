@@ -8,3 +8,5 @@
 | meshopt_decoder.js | [meshoptimizer](https://github.com/zeux/meshoptimizer) | 0.23.0 | MIT · meshopt-LICENSE.md | 解碼模型 |
 
 前兩個檔案只在使用者按下對應按鈕時才載入。教學影片的中文配音以 [MeloTTS](https://github.com/myshell-ai/MeloTTS)（MIT，透過 sherpa-onnx 離線執行）產生。
+
+Three.js r180（MIT，見 three/LICENSE）使用官方核心模組和 GLTFLoader、RoundedBoxGeometry、BufferGeometryUtils。範例模組匯入路徑改為本機相對路徑。

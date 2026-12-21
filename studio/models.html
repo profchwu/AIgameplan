@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>3D 建模比較 · Meshy × Tripo｜AI 遊戲製作教學</title>
+<title>3D 建模比較 · Three.js、Blender、Tripo 與 Meshy｜AI 遊戲製作教學</title>
 <link rel="stylesheet" href="studio.css?v=tabs">
 <script>if(window.self!==window.top && new URLSearchParams(location.search).has('embed'))document.documentElement.classList.add('embedded')</script>
 <style>
@@ -30,27 +30,63 @@ small{display:block;line-height:1.5;color:#58556c}textarea{width:100%}code{overf
 
 @media(max-width:570px){.pair figcaption{padding:9px;font-size:14px}.pair small{font-size:12px}}
 
-#live{display:grid;grid-template-columns:1.35fr 1fr;gap:clamp(12px,3vw,42px);align-items:center;margin:26px 0}
-#live h2{font-size:clamp(23px,3vw,35px);line-height:1.3;margin:8px 0}
-#hero3d{display:block;width:100%;height:clamp(400px,61vh,640px);touch-action:pan-y;background:radial-gradient(ellipse at center,#536475,#1c2430);border-radius:18px;--progress-bar-color:#ffd059}
-#orbit{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
-#orbit button{font-size:15px;padding:8px 14px}#status{color:#087776;font-weight:bold;font-size:14px}
-@media(max-width:760px){#live{grid-template-columns:1fr}#hero3d{height:425px}}
+#live{padding:clamp(8px,1.7vw,22px);margin:18px 0;background:#202237;border-radius:21px;color:#faf6ee}
+#live button{border:1px solid #77788b;background:#343750;color:white;font-size:15px;padding:7px 11px}
+#live button:hover,#live button[aria-pressed=true]{background:#ffda62;color:#191b2b}
+#live label,#live small,#live h3{margin:0;color:inherit}
+#live label{display:flex;align-items:center;font-weight:700;gap:8px}#live input{width:18px;height:18px;accent-color:#0a8889}
+#orbit,.bar{display:flex;flex-wrap:wrap;align-items:center;gap:7px}
+.bar{margin:12px 0;justify-content:space-between}
+#deck{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;isolation:isolate}
+#stage{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+#deck article{border-radius:12px;overflow:hidden;min-width:0;background:#33364b}
+#deck article>div:first-child{padding:10px 12px}
+#deck small{color:#d6dbe2;font-size:13px}
+#deck h3{font-size:clamp(15px,1.55vw,19px);line-height:1.45}
+#deck .viewport,#deck .preview{height:clamp(290px,34vw,418px);display:grid;place-items:center;background:radial-gradient(#596779,#293142);color:white;overflow:hidden}
+.viewport{touch-action:none;cursor:grab}.viewport:active{cursor:grabbing}.viewport:focus-visible{outline:3px solid #ffda62;outline-offset:-4px}
+.preview img{height:100%;width:100%;object-fit:cover;max-height:inherit}
+#deck .preview{display:block}
+#deck footer{font-size:13px;margin:0;padding:8px;width:auto;text-align:center;color:#ffdf87;background:none}
+#live a{color:#ffdf87}#live p{font-size:15px;margin:8px 0}
+#live #status{color:#93e3d4;font-size:14px}
+@media(max-width:850px){#deck{grid-template-columns:1fr 1fr;gap:7px}#deck .viewport,#deck .preview{height:clamp(210px,55vw,345px)}#deck article>div:first-child{padding:7px}#live button{font-size:14px;padding:6px 9px}#deck footer,#deck small{font-size:12px}}
 </style></head><body>
 <header><div><a class="brand" href="../index.html">← 開發任務地圖</a><nav><a href="./#1">六堂教案</a><a href="./#lab">實機比較</a><a class="model-tab" href="#live" aria-current="page">3D 建模比較</a><a href="./#maker">遊戲製作器</a><a href="./#review">交件評量</a><a href="../course.html">投影片 ↗</a></nav></div></header>
 <main><div class="eyebrow">角色建模實驗　／　兩人一組 · 25 分鐘</div>
 <h1>關掉貼圖，還認得主角嗎？</h1>
-<p>同一張 620 × 1024 像素的原創主角正面全身圖，各生成一次無貼圖模型。先看臉，再看伸出的手。哪些形狀真的看得清楚？</p>
-<section id="live">
-<model-viewer id="hero3d" alt="Tripo HD 2.5 原創角色無貼圖模型，拖曳旋轉" camera-controls style="scroll-margin-top:6px" touch-action="pan-y" camera-orbit="90deg 82deg 108%" min-camera-orbit="auto auto 12%" max-camera-orbit="auto auto 185%" shadow-intensity="1" exposure="0.67" interaction-prompt="none" loading="eager"></model-viewer>
-<div><div class="eyebrow">實際 GLB　／　同圖追加測試</div><h2>把主角轉到側面看看</h2>
-<div id="status" role="status">正在載入 Tripo HD 2.5 模型…</div>
-<p>拖曳旋轉，滾輪或雙指縮放。先看下巴，再轉到背後找背帶。原圖沒有拍到的部分，都是模型推測的。</p>
-<div id="orbit"><button data-angle="90">正面</button><button data-angle="135">斜側</button><button data-angle="180">側面</button><button data-angle="270">背面</button><button id="head">看臉</button><button id="spin">自動旋轉</button></div>
-<p><b>Tripo HD 2.5</b>　15 點 · 239,782 個三角面 · 1.21 MB</p>
-<small>為了示範免費匯出，另用同一張圖生成第三份模型。下方 Meshy 7.5 與 Tripo HD 3.5 是各自的原廠預覽。此處是無骨架、無貼圖的靜態模型。點「看臉」可看到眼眶只有一道淺凹，眼皮和嘴角缺乏細節。側面可見背後多出裝備，不能當作原圖證實的設計。</small>
-<p><a href="#case">對照原圖與兩版預覽 ↓</a></p></div></section>
-<script type="module" src="viewer.js?v=25"></script>
+<p>Three.js 用程式塑形，Blender 展示北校門主角的網格與貼圖，Tripo 和 Meshy 從定裝圖生成模型。先看原色，再勾選灰模，分辨哪些細節來自真正的立體結構。</p>
+<section id="live" aria-label="四種工具建模比較">
+<div id="orbit"><button data-angle="0">正面</button><button data-angle="45">斜側</button><button data-angle="90">側面</button><button data-angle="180">背面</button><button id="spin" aria-pressed="false">自動旋轉</button>
+<label><input type="checkbox" id="clay">統一灰模</label></div>
+<div class="bar"><div class="bar" style="margin:0"><button data-focus="body" aria-pressed="true">全身</button><button data-focus="face" aria-pressed="false">看臉</button><button data-focus="gear" aria-pressed="false">裝備</button><button data-focus="shoes" aria-pressed="false">鞋子</button><button id="closer" aria-label="放大">＋</button><button id="farther" aria-label="縮小">−</button></div><span id="status" role="status">載入中，請使用支援 WebGL 2 的瀏覽器</span></div>
+<div id="deck">
+<canvas id="stage" aria-hidden="true"></canvas>
+<article id="three"><div><h3>Three.js</h3><small>讀取中</small></div><div class="viewport" tabindex="0" aria-label="Three.js 模型，拖曳或按方向鍵旋轉">載入中…</div><footer>程式建模 · 可旋轉</footer></article>
+<article id="blender"><div><h3>Blender</h3><small>讀取中</small></div><div class="viewport" tabindex="0" aria-label="Blender 模型，拖曳或按方向鍵旋轉">載入中…</div><footer>北校門主角 · 可旋轉</footer></article>
+<article id="tripo"><div><h3>Tripo HD 2.5</h3><small>讀取中</small></div><div class="viewport" tabindex="0" aria-label="Tripo HD 2.5 模型，拖曳或按方向鍵旋轉">載入中…</div><footer>單圖生成 · 可旋轉</footer></article>
+<article><div><h3>Meshy 7.5</h3><small>面數未開放</small></div><a class="preview" href="media/hero-meshy75.png"><img src="media/hero-meshy75.png" alt="Meshy 7.5 固定預覽，點開原圖"></a><footer>官方預覽 · 固定角度</footer></article>
+</div>
+<p>拖曳任一 3D 模型，三個視角會一起轉動。用滾輪或雙指縮放，按「全身」重設。Meshy 7.5 無免費匯出檔，固定預覽不跟著旋轉。</p>
+</section>
+<script src="../vendor/meshopt_decoder.js"></script><script type="module" src="viewer.js?v=four1"></script>
+<h2>怎麼看出工具的差別？</h2>
+<p>這四件作品共用角色設定，製作方式與姿勢各異。Three.js 負責顯示前三欄，只有第一欄的造型也用 Three.js 寫成。三角面數反映網格密度，不能直接當成精緻度分數。</p>
+<div style="overflow:auto"><table style="width:100%;min-width:560px;text-align:left;border-spacing:12px;background:#fff;border-radius:14px;line-height:1.55">
+<thead><tr><th>需求</th><th>這次可選的工具</th><th>請用畫面驗證</th></tr></thead>
+<tbody>
+<tr><td>批次調整角色比例</td><td>Three.js</td><td>看臉部近拍，找出由曲線和截面構成的髮束。</td></tr>
+<tr><td>精修遊戲人物</td><td>Blender</td><td>切換灰模，觀察鬍鬚、眉毛和外套布紋的變化。</td></tr>
+<tr><td>從平面設定檢查背面</td><td>Tripo HD 2.5</td><td>旋轉到背後，確認肩帶有沒有接上背包。</td></tr>
+<tr><td>快速評估正面輪廓</td><td>Meshy 7.5</td><td>放大原廠預覽，比對肩寬、手勢與鞋型，背面暫不評分。</td></tr>
+</tbody></table></div>
+<div class="labgrid">
+<article><h3>Three.js ／ 程式塑形</h3><p>輪廓截面建立臉型，曲線建立髮束、背帶和手指。轉到側面，看指節與無線電是否相碰。修改一個截面數值會怎樣？</p><a href="responder.js">查看建模原始碼</a></article>
+<article><h3>Blender ／ 北校門舊版</h3><p>沿用專案程式建立的角色網格，在 Blender 固定待機姿勢後匯出。比較原材質與灰模，檢查眼睛、髮型和衣服皺摺有多少靠貼圖表現。</p></article>
+<article><h3>Tripo ／ 單張圖重建</h3><p>可旋轉的是免費匯出的 HD 2.5。轉到背面觀察系統自行推測的裝備，切到近拍檢查眉眼。下方另列 HD 3.5 的原廠預覽。</p></article>
+<article><h3>Meshy ／ 單張圖重建</h3><p>7.5 的預覽可以看肩帶和衣服輪廓，但看不到背部和網格。請將無法判斷的項目留白，避免用預覽解析度推論模型品質。</p></article></div>
+<p>三個立體模型共用 Three.js 相機與燈光，按身高對齊。各自的製作時間、姿勢和參考資料不同。三角面數只能描述幾何量，不能單獨代表精緻度。</p>
+<h2>回到定裝圖，比較兩款 AI 原廠預覽</h2>
 <div id="case">
 <div id="focus" role="group" aria-label="比較部位"></div>
 <div class="pair">
@@ -90,4 +126,3 @@ small{display:block;line-height:1.5;color:#58556c}textarea{width:100%}code{overf
 <h2>03　哪一個值得帶進遊戲？</h2>
 <p>若臉部輪廓得 0 分，先修模型再做貼圖。若手臂與軀幹黏連，先拆開網格再綁骨。最後把可匯出的模型帶入同一個 UE5 場景，以同一套跑步、轉身和開火動作檢查肩膀與膝蓋。單次結果只代表這張輸入圖與這組設定。</p>
 </main><script src="models.js?v=hero2"></script></body></html>
-

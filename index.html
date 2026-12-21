@@ -359,7 +359,7 @@ game-lab{display:block;min-width:0}#tech{scroll-margin-top:82px;margin:18px 0;pa
 <nav class="tabs" aria-label="關卡與建模比較"><div class="scroll" id="tabs"></div></nav>
 <main id="steps"></main>
 <section id="models" aria-labelledby="models-heading">
- <div class="model-bar"><h2 id="models-heading">3D 建模比較</h2><a class="btn" href="studio/models.html?v=tabs" target="_blank" rel="noopener">獨立開啟 ↗</a></div>
+ <div class="model-bar"><h2 id="models-heading">3D 建模比較</h2><a class="btn" href="studio/models.html?v=four1" target="_blank" rel="noopener">獨立開啟 ↗</a></div>
  <iframe title="3D 建模比較與模型操作" id="models-frame" allowfullscreen></iframe>
 </section>
 <section class="band" id="finish">
@@ -567,7 +567,7 @@ function renderTech(){
  <p>${esc(state.f.gametype)}　${rec.why}</p><p class="optnote">${state.tech||state.deluxe?'已保留手動選項，其餘依遊戲類型更新。':'已自動勾選。換遊戲類型時會重新推薦。'} 選擇會帶入 AI 素材與完整開發提示詞。</p>
  <fieldset><legend>開發框架 · 單選</legend><div class="techgrid">${picks.map(choice).join('')}</div><details><summary>其他框架</summary><div class="techgrid">${all.filter(k=>!picks.includes(k)).map(choice).join('')}</div></details></fieldset>
  <game-lab engine="${engine}"></game-lab>
- <p><a class="btn" href="#models">3D 建模比較　Meshy × Tripo</a>　同一張定裝圖，怎麼看出臉型和網格的差別？</p>
+ <p><a class="btn" href="#models">3D 建模比較　Three.js × Blender × Tripo × Meshy</a>　同一張定裝圖，怎麼看出臉型和網格的差別？</p>
  <fieldset><legend>配套工具 · 可複選</legend><div class="techgrid">${Object.entries(TOOLKIT).sort(([a],[b])=>Number(preferred.includes(b))-Number(preferred.includes(a))).map(([k,n])=>`<label><input type="checkbox" data-tool="${k}" ${tools.includes(k)?'checked':''}>${n}</label>`).join('')}</div></fieldset>
  <div class="techfoot"><b>${ENGINES[engine][0]}${deluxe?' · 精緻版':''}</b>　<a href="#s7">AI 素材</a>　<a href="#finish">查看完整提示詞 →</a></div>`;
 }
@@ -1444,7 +1444,7 @@ function showModels(active){
  const tab=$('#t-models');
  if(active){
   tab.setAttribute('aria-current','page');
-  if(!modelFrame.hasAttribute('src'))modelFrame.src='studio/models.html?embed=1';
+  if(!modelFrame.hasAttribute('src'))modelFrame.src='studio/models.html?embed=1&v=four1';
  }else tab.removeAttribute('aria-current');
 }
 const show=()=>{renderTech();renderPrompts();const h=location.hash.slice(1);page=(STEPS.some(s=>s.id===h)||['finish','ws','an','rand','quest','models'].includes(h))?h:'s1';document.body.classList.toggle('toolmode',['ws','an','rand','quest'].includes(page));document.body.classList.toggle('qmode',page==='quest');document.querySelectorAll('.tool-a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+page));document.querySelectorAll('section.step,#finish,#ws,#an,#rand,#quest,#models').forEach(x=>x.classList.toggle('cur',x.id===page));document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('cur',a.getAttribute('href')==='#'+page));showModels(page==='models');const t=$('#t-'+page)||document.querySelector(`nav a[href="#${page}"]`);t&&t.scrollIntoView&&t.scrollIntoView({block:'nearest',inline:'center'});drawMap();if(page==='finish')updMaster();if(QUEST){if(page==='quest')QUEST.start();else QUEST.stop();}};

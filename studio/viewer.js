@@ -1,37 +1,110 @@
-const model=document.querySelector('#hero3d');
-const state=document.querySelector('#status');
-const spin=document.querySelector('#spin');
-function fail(){state.textContent='模型未載入。請確認瀏覽器支援 WebGL 2 並重新整理。下方仍可查看對照圖。'}
-model.addEventListener('error',fail);
-model.addEventListener('load',()=>{
- for(const mat of model.model.materials){
-  const surface=mat.pbrMetallicRoughness;
-  surface.setBaseColorFactor([.38,.41,.45,1]);
-  surface.setRoughnessFactor(.84);
-  surface.setMetallicFactor(0);
+import * as T from '../vendor/three/three.module.min.js';
+import {GLTFLoader} from '../vendor/three/GLTFLoader.js';
+import {createResponder} from './responder.js';
+
+const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)];
+const grid=$('#deck'),canvas=$('#stage'),grey=$('#clay'),spin=$('#spin');
+const renderer=new T.WebGLRenderer({canvas,alpha:true,antialias:true});
+renderer.setPixelRatio(Math.min(window.devicePixelRatio,1.65));
+renderer.autoClear=false;
+const loader=new GLTFLoader().setMeshoptDecoder(window.MeshoptDecoder);
+const clay=new T.MeshStandardMaterial({color:0xced6dd,roughness:.78,side:T.DoubleSide});
+let yaw=0,pitch=.065,zoom=1,focus='body',moving=false,visible=true,frame=0,last=0;
+const size=new T.Vector2();
+const figures=[],camera=new T.OrthographicCamera(-1,1,1,-1,.01,10);
+function draw(t){
+ frame=0;
+ if(!visible)return;
+ if(moving)yaw+=Math.min(50,t-last)*.00052;
+ last=t;
+ const area=grid.getBoundingClientRect();
+ renderer.getSize(size);
+ if(size.x!==area.width||size.y!==area.height)renderer.setSize(area.width,area.height,false);
+ renderer.setScissorTest(false);renderer.clear();renderer.setScissorTest(true);
+ for(const item of figures){
+  const {scene,panel,head}=item;
+  if(!panel.offsetWidth)continue;
+  const rect=panel.getBoundingClientRect(),w=rect.width,h=rect.height;
+  const x=Math.round(rect.left-area.left),y=Math.round(area.bottom-rect.bottom);
+  renderer.setViewport(x,y,w,h);renderer.setScissor(x,y,w,h);
+  const ratio=w/h;
+  const height=focus==='face'?.265:focus==='gear'?.58:focus==='shoes'?.53:1.11;
+  const span=height*Math.max(1,(focus==='body'?.51:.93)/ratio)/zoom;
+  camera.left=-span*ratio/2;camera.right=-camera.left;camera.top=span/2;camera.bottom=-camera.top;
+  const target=focus==='face'?head:new T.Vector3(0,focus==='gear'?.65:focus==='shoes'?.17:.5,0);
+  camera.position.setFromSphericalCoords(2.7,Math.PI/2-pitch,yaw).add(target);
+  camera.lookAt(target);camera.updateProjectionMatrix();
+  item.key.intensity=item.id==='blender'&&!grey.checked?3.2:2.12;
+  scene.overrideMaterial=grey.checked||item.id==='tripo'?clay:null;
+  renderer.render(scene,camera);
  }
- state.textContent='模型已載入 · 可自由旋轉';
- document.querySelectorAll('#orbit button').forEach(b=>b.disabled=false);
-});
-function rotate(on){
- model.autoRotate=on;
- spin.textContent=on?'停止旋轉':'自動旋轉';
- spin.setAttribute('aria-pressed',String(on));
+ if(moving)render();
 }
-spin.onclick=()=>rotate(!model.autoRotate);
-document.querySelectorAll('#orbit button').forEach(b=>{
- b.disabled=true;
- if(b===spin)return;
- b.onclick=()=>{
-  rotate(false);
-  model.resetTurntableRotation();
-  const head=b.id==='head';
-  model.cameraTarget=head?'-0.054m 0.43m 0.051m':'auto auto auto';
-  model.cameraOrbit=head?'90deg 86deg 21%':b.dataset.angle+'deg 82deg 108%';
+function render(){if(!frame&&visible)frame=requestAnimationFrame(draw)}
+function add(id,obj){
+ const panel=$('#'+id+' .viewport'),scene=new T.Scene();
+ if(id==='tripo')obj.rotation.y=-Math.PI/2;
+ obj.updateMatrixWorld(true);
+ const bounds=new T.Box3().setFromObject(obj,true),center=bounds.getCenter(new T.Vector3()),height=bounds.max.y-bounds.min.y;
+ const group=new T.Group();group.add(obj);group.scale.setScalar(1/height);
+ group.position.set(-center.x/height,-bounds.min.y/height,-center.z/height);
+ scene.add(group);
+ const head=new T.Vector3(...({three:[-.047,.89,.01],blender:[-.016,.915,.045],tripo:[-.05,.93,-.054]})[id]);
+ let n=0;
+ obj.traverse(o=>{if(o.isMesh)n+=(o.geometry.index||o.geometry.attributes.position).count/3});
+ const key=new T.DirectionalLight(0xfff0da,2.12),rim=new T.DirectionalLight(0xcde9ff,2.44);
+ key.position.set(-3,4,4);rim.position.set(2,2,-3);
+ scene.add(key,rim,new T.HemisphereLight(0xe7f3ff,0xffdfcf,1.52));
+ figures.push({id,scene,panel,head,key});
+ panel.textContent='';
+ $('#'+id+' small').textContent=n.toLocaleString('en-US')+' 個三角面';
+ $('#status').textContent=figures.length===3?'三個模型已載入，可同步旋轉':'已載入 '+figures.length+' / 3';
+ render();
+}
+const failed=id=>{ $('#'+id+' .viewport').textContent='載入失敗，請重新整理'; };
+try{add('three',createResponder())}catch(e){failed('three');console.error(e)}
+for(const [id,name] of [['tripo','tripo25'],['blender','blender']]){
+ loader.load('media/hero-'+name+'.glb',g=>add(id,g.scene),undefined,()=>failed(id));
+}
+const clamp=(v,min,max)=>Math.min(max,Math.max(min,v));
+function auto(on){moving=on;spin.setAttribute('aria-pressed',String(on));spin.textContent=on?'停止旋轉':'自動旋轉';render()}
+spin.onclick=()=>auto(!moving);
+grey.onchange=render;
+for(const b of all('#orbit [data-angle]'))b.onclick=()=>{
+ auto(false);yaw=Number(b.dataset.angle)*Math.PI/180;pitch=0;zoom=1;render();
+};
+for(const b of all('[data-focus]'))b.onclick=()=>{
+ focus=b.dataset.focus;zoom=1;pitch=0;
+ for(const item of all('[data-focus]'))item.setAttribute('aria-pressed',String(item===b));
+ if(focus==='body'){yaw=0;auto(false)}
+ render();
+};
+$('#closer').onclick=()=>{zoom=clamp(zoom*1.25,.65,6);render()};
+$('#farther').onclick=()=>{zoom=clamp(zoom/1.25,.65,6);render()};
+const pointers=new Map();
+let distance=0;
+function gap(){const [a,b]=pointers.values();return Math.hypot(a.x-b.x,a.y-b.y)}
+for(const v of all('.viewport')){
+ v.onpointerdown=e=>{
+  auto(false);v.setPointerCapture(e.pointerId);pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  if(pointers.size===2)distance=gap();
  };
-});
-try{
- await import('../vendor/model-viewer.min.js');
- customElements.get('model-viewer').meshoptDecoderLocation=new URL('../vendor/meshopt_decoder.js',import.meta.url).href;
- model.src='media/hero-tripo25.glb';
-}catch(e){fail();console.error(e)}
+ v.onpointermove=e=>{
+  const old=pointers.get(e.pointerId);if(!old)return;
+  pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  if(pointers.size===2){const d=gap();zoom=clamp(zoom*d/Math.max(1,distance),.65,6);distance=d}
+  else{yaw-=(e.clientX-old.x)*.012;pitch=clamp(pitch+(e.clientY-old.y)*.01,-1.34,1.34)}
+  render();
+ };
+ v.onlostpointercapture=v.onpointerup=v.onpointercancel=e=>pointers.delete(e.pointerId);
+ v.onwheel=e=>{e.preventDefault();zoom=clamp(zoom*Math.exp(-e.deltaY*.001),.65,6);render()};
+ v.onkeydown=e=>{
+  if(!e.key.startsWith('Arrow'))return;
+  e.preventDefault();auto(false);
+  yaw+=e.key==='ArrowRight'?.15:e.key==='ArrowLeft'?-.15:0;
+  pitch=clamp(pitch+(e.key==='ArrowUp'?.12:e.key==='ArrowDown'?-.12:0),-1.34,1.34);render();
+ };
+}
+new ResizeObserver(render).observe(grid);
+new IntersectionObserver(([e])=>{visible=e.isIntersecting;render()}).observe(grid);
+canvas.addEventListener('webglcontextrestored',render);
