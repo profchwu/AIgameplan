@@ -556,7 +556,7 @@ function renderTech(){
  <p>${esc(state.f.gametype)}　${rec.why}</p><p class="optnote">${state.tech||state.deluxe?'已保留手動選項，其餘依遊戲類型更新。':'已自動勾選。換遊戲類型時會重新推薦。'} 選擇會帶入 AI 素材與完整開發提示詞。</p>
  <fieldset><legend>開發框架 · 單選</legend><div class="techgrid">${picks.map(choice).join('')}</div><details><summary>其他框架</summary><div class="techgrid">${all.filter(k=>!picks.includes(k)).map(choice).join('')}</div></details></fieldset>
  <game-lab engine="${engine}"></game-lab>
- <p><a class="btn" href="studio/models.html?v=hero2">角色建模實測　Meshy × Tripo ↗</a>　同一張定裝圖，怎麼看出臉型和網格的差別？</p>
+ <p><a class="btn" href="studio/models.html?v=3d#live">角色建模實測　Meshy × Tripo ↗</a>　同一張定裝圖，怎麼看出臉型和網格的差別？</p>
  <fieldset><legend>配套工具 · 可複選</legend><div class="techgrid">${Object.entries(TOOLKIT).sort(([a],[b])=>Number(preferred.includes(b))-Number(preferred.includes(a))).map(([k,n])=>`<label><input type="checkbox" data-tool="${k}" ${tools.includes(k)?'checked':''}>${n}</label>`).join('')}</div></fieldset>
  <div class="techfoot"><b>${ENGINES[engine][0]}${deluxe?' · 精緻版':''}</b>　<a href="#s7">AI 素材</a>　<a href="#finish">查看完整提示詞 →</a></div>`;
 }
@@ -1334,7 +1334,7 @@ const superOf=cat=>SUPER.find(x=>x[3].includes(cat));
 const CAT_S=(()=>{const c=[...new Set(STYLES.map(g=>g[0]))];const pri=['像素復古','平面插畫','卡通動漫','手繪繪本','手作材質','3D 立體','寫實','主題世界','遊戲風格','國家／地區風','文化在地','介面風格','其他'];return ['全部',...pri.filter(x=>c.includes(x)),...c.filter(x=>!pri.includes(x))];})();
 let gSuper=null,gCat='全部',sCat='全部',inst='';
 const custom={
- games:()=>`<h3>先選大類，再選類型（共 ${SUPER.length} 大類、${GAMES.length} 種）</h3><a class="btn" href="studio/#lab">先看各框架實機比較 ↗</a> <a class="btn" href="studio/models.html?v=hero2">主角原圖與兩款模型 ↗</a><div id="gBox"></div><p class="pick">已選：<em id="gPick"></em></p><div id="tech" hidden></div>`,
+ games:()=>`<h3>先選大類，再選類型（共 ${SUPER.length} 大類、${GAMES.length} 種）</h3><a class="btn" href="studio/#lab">先看各框架實機比較 ↗</a> <a class="btn" href="studio/models.html?v=3d#live">主角 3D 成品與原圖 ↗</a><div id="gBox"></div><p class="pick">已選：<em id="gPick"></em></p><div id="tech" hidden></div>`,
  styles:()=>`<h3>視覺風格總表（${STYLES.length} 種）</h3><div class="chips" id="sChips"></div><div class="cards" id="sCards"></div><p class="pick">已選：<em id="sPick"></em></p><h3>風格細節</h3>`,
  mech:()=>`<div class="guide"><div class="blk"><span class="bn">①</span><h3>選擇主要玩法</h3><span class="optnote">點一張卡片；不確定就按「AI 建議」，或複製下方「請 AI 建議主要玩法」提示詞問 AI。</span></div>
  <div class="mpbtns" style="margin:6px 0 10px"><button type="button" id="mechAI">✨ AI 建議（依目標與類型）</button><span id="mechHint" class="optnote"></span></div><div id="mechBox"></div></div>
