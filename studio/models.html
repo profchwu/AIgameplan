@@ -13,14 +13,37 @@ main{padding:26px 0}h1{font-size:clamp(28px,5vw,54px);line-height:1.23;margin:14
 .rubric{display:grid;grid-template-columns:1fr 76px 76px;align-items:center;gap:8px;margin:12px 0}.rubric select{padding:7px;min-width:0;width:100%;color:#201f34;background:white}
 small{display:block;line-height:1.5;color:#58556c}textarea{width:100%}code{overflow-wrap:anywhere}#totals{font-weight:800;color:#086669}
 @media(max-width:670px){.labgrid{grid-template-columns:1fr}.frames{grid-template-columns:1fr 1fr;gap:6px}.slot:first-child{grid-column:1/-1}.slot:first-child img{aspect-ratio:2}.slot{padding:6px}.rubric{grid-template-columns:1fr 54px 54px}.panel{padding:10px}}
+
+#case{margin:1.4em 0 2em}#case h2{margin:.3em 0}.pair{display:grid;grid-template-columns:1fr 1fr;gap:clamp(6px,2vw,20px)}
+.pair figure{margin:0;min-width:0;overflow:hidden;border-radius:15px;background:#232535;color:#fff}
+.pair svg{display:block;width:100%;background:radial-gradient(ellipse at 50% 35%,#535b68,#252b38)}
+.pair figcaption{padding:12px 16px;line-height:1.5}.pair a{color:#ffdc7b}.pair small{color:#dddde7}
+#focus{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}#focus button{padding:7px 13px;font-size:16px}#focus button[aria-pressed=true]{background:#086669;color:white}
+#observation{border-left:5px solid #087776;padding:10px 15px;background:#e4f3eb;line-height:1.75}
+@media(min-width:920px){#case{display:grid;grid-template-columns:1.7fr 1fr;gap:24px;align-items:center}}
+@media(max-width:570px){.pair figcaption{padding:9px;font-size:14px}.pair small{font-size:12px}}
 </style></head><body>
 <header><div><a class="brand" href="./#lab">← 教師實作課</a><nav><a href="#compare">盲測評分</a><a href="../index.html">開發任務地圖</a></nav></div></header>
 <main><div class="eyebrow">角色建模實驗　／　兩人一組 · 25 分鐘</div>
 <h1>關掉貼圖，還認得主角嗎？</h1>
-<p>同一張定裝圖交給 Meshy 和 Tripo。把角色轉到側面，觀察鼻尖和下巴有沒有立體輪廓，再看斜背帶是否黏到外套。這次比較的是建模工具，兩個模型都用同一個檢視器。</p>
+<p>同一張 620 × 1024 像素的原創主角正面全身圖，各生成一次無貼圖模型。先看臉，再看伸出的手。哪些形狀真的看得清楚？</p>
+<div id="case">
+<div class="pair">
+<figure><svg viewBox="77 36 362 450" role="img" aria-label="Meshy 7.5 單圖建模預覽"><image width="512" height="512" href="media/hero-meshy75.png"/></svg><figcaption><b>Meshy 7.5</b><small>20 點 · 512 × 512</small><a href="media/hero-meshy75.png">看原始預覽</a></figcaption></figure>
+<figure><svg viewBox="36 61 527 655" role="img" aria-label="Tripo HD 3.5 單圖建模預覽"><image width="600" height="778" href="media/hero-tripo35.webp"/></svg><figcaption><b>Tripo HD 3.5</b><small>30 點 · 600 × 778</small><a href="media/hero-tripo35.webp">看原始預覽</a></figcaption></figure>
+</div>
+<div><div class="eyebrow">星星大學　／　主角建模實測</div><h2>哪一版適合繼續修？</h2>
+<div id="focus" role="group" aria-label="比較部位"></div>
+<p id="observation" aria-live="polite">兩版都保留了手持無線電、斜背包與跨步站姿。這次會優先拿 Tripo 的預覽討論臉型，但兩版都需要先檢查手指。</p>
+<p>課堂提問：如果只看鼻樑的陰影，就能確定模型的鼻子比較立體嗎？</p>
+<small>兩張都是平台生成的 AI 模型預覽，已按人物高度對齊。光線、相機和像素密度不同，放大只方便觀察。未取得兩份可供同場渲染的網格，無法判定側臉、面數、綁骨或 UE5 動畫品質。</small></div>
+</div>
+<details><summary>實測條件、點數與圖像來源</summary>
+<p>將原創定裝稿裁出一人，兩個 MCP 上傳同一個 PNG。保留原姿勢，不另做貼圖、修模或綁骨。Meshy 7.5 使用預設幾何設定，免費餘額 120 → 100。Tripo HD 3.5 使用標準幾何，免費餘額 200 → 170。不同平台的點數單價和方案不同，不能直接比較價格。</p>
+<p>左圖由 Meshy 7.5 生成，依 <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> 署名 Meshy。右圖由 Tripo Studio HD 3.5 生成，供本頁教學比較。兩張預覽均保留原檔，頁面僅切換檢視範圍。原始定裝稿與模型檔未公開於本站。</p></details>
 <div class="labgrid">
 <article><h3>Meshy</h3><p>先查帳戶的生成點數與可下載模型。免費方案對模型版本、貼圖和下載另有限制。只有預覽時，不能推斷網格適合綁骨。</p><small>免費作品依 CC BY 4.0 署名。<a href="https://help.meshy.ai/en/articles/15696428-what-is-included-on-the-free-plan">查閱方案與授權</a> · <a href="https://www.meshy.ai/mcp">MCP 串接</a></small></article>
-<article><h3>Tripo Studio</h3><p>Studio MCP 可用免費帳戶及每期 200 點，開發者 API 另外計費。免費作品會公開且不可商用，避開學生照片、未公開角色與第三方素材。</p><small><a href="https://www.tripo3d.ai/help/billing/free-plan-features-and-trial-information">查閱免費限制</a> · <a href="https://www.tripo3d.ai/blog/tripo-studio-mcp">MCP 串接</a></small></article>
+<article><h3>Tripo Studio</h3><p>Studio MCP 可用免費帳戶及每期 200 點，開發者 API 另外計費。免費輸出預設公開。方案說明標示非商用，<a href="https://www.tripo3d.ai/terms">條款第 5.2.1 節</a>另列公開授權，並排除原始輸入。商用前請核對適用條款，避免上傳學生照片。</p><small><a href="https://www.tripo3d.ai/help/billing/free-plan-features-and-trial-information">查閱免費限制</a> · <a href="https://www.tripo3d.ai/blog/tripo-studio-mcp">MCP 串接</a></small></article>
 </div>
 <h2>01　製作兩份可比較的樣本</h2>
 <ol><li><b>選圖，5 分鐘。</b> 用可公開的原創角色。從多視圖定裝稿只取正面全身，兩邊上傳相同 PNG。保留側面設定圖供驗收，不要放進生成輸入。</li>
@@ -40,4 +63,4 @@ small{display:block;line-height:1.5;color:#58556c}textarea{width:100%}code{overf
 <button id="save">下載比較紀錄</button></div>
 <h2>03　哪一個值得帶進遊戲？</h2>
 <p>若臉部輪廓得 0 分，先修模型再做貼圖。若手臂與軀幹黏連，先拆開網格再綁骨。最後把可匯出的模型帶入同一個 UE5 場景，以同一套跑步、轉身和開火動作檢查肩膀與膝蓋。單次結果只代表這張輸入圖與這組設定。</p>
-</main><script src="models.js"></script></body></html>
+</main><script src="models.js?v=hero1"></script></body></html>
