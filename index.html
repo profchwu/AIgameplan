@@ -359,7 +359,7 @@ game-lab{display:block;min-width:0}#tech{scroll-margin-top:82px;margin:18px 0;pa
 <nav class="tabs" aria-label="關卡與建模比較"><div class="scroll" id="tabs"></div></nav>
 <main id="steps"></main>
 <section id="models" aria-labelledby="models-heading">
- <div class="model-bar"><h2 id="models-heading">3D 建模比較</h2><a class="btn" href="studio/models.html?v=four1" target="_blank" rel="noopener">獨立開啟 ↗</a></div>
+ <div class="model-bar"><h2 id="models-heading">3D 建模比較</h2><a class="btn" href="studio/models.html?v=color25a" target="_blank" rel="noopener">獨立開啟 ↗</a></div>
  <iframe title="3D 建模比較與模型操作" id="models-frame" allowfullscreen></iframe>
 </section>
 <section class="band" id="finish">
@@ -1444,7 +1444,7 @@ function showModels(active){
  const tab=$('#t-models');
  if(active){
   tab.setAttribute('aria-current','page');
-  if(!modelFrame.hasAttribute('src'))modelFrame.src='studio/models.html?embed=1&v=four1';
+  if(!modelFrame.hasAttribute('src'))modelFrame.src='studio/models.html?embed=1&v=color25a';
  }else tab.removeAttribute('aria-current');
 }
 const show=()=>{renderTech();renderPrompts();const h=location.hash.slice(1);page=(STEPS.some(s=>s.id===h)||['finish','ws','an','rand','quest','models'].includes(h))?h:'s1';document.body.classList.toggle('toolmode',['ws','an','rand','quest'].includes(page));document.body.classList.toggle('qmode',page==='quest');document.querySelectorAll('.tool-a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+page));document.querySelectorAll('section.step,#finish,#ws,#an,#rand,#quest,#models').forEach(x=>x.classList.toggle('cur',x.id===page));document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('cur',a.getAttribute('href')==='#'+page));showModels(page==='models');const t=$('#t-'+page)||document.querySelector(`nav a[href="#${page}"]`);t&&t.scrollIntoView&&t.scrollIntoView({block:'nearest',inline:'center'});drawMap();if(page==='finish')updMaster();if(QUEST){if(page==='quest')QUEST.start();else QUEST.stop();}};

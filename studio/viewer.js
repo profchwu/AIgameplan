@@ -11,6 +11,8 @@ const loader=new GLTFLoader().setMeshoptDecoder(window.MeshoptDecoder);
 const clay=new T.MeshStandardMaterial({color:0xced6dd,roughness:.78,side:T.DoubleSide});
 let yaw=0,pitch=.065,zoom=1,focus='body',moving=false,visible=true,frame=0,last=0;
 const size=new T.Vector2();
+let surface='lit';
+const light=$('#light');
 const figures=[],camera=new T.OrthographicCamera(-1,1,1,-1,.01,10);
 function draw(t){
  frame=0;
@@ -35,7 +37,12 @@ function draw(t){
   camera.position.setFromSphericalCoords(2.7,Math.PI/2-pitch,yaw).add(target);
   camera.lookAt(target);camera.updateProjectionMatrix();
   item.key.intensity=item.id==='blender'&&!grey.checked?3.2:2.12;
-  scene.overrideMaterial=grey.checked||item.id==='tripo'?clay:null;
+  scene.overrideMaterial=grey.checked?clay:null;
+  if(item.id==='tripo'){
+   const angle=Number(light.value)*Math.PI/230;
+   item.key.position.set(5*Math.sin(angle),4,5*Math.cos(angle));
+   if(!grey.checked)scene.overrideMaterial=surface==='gray'?clay:surface==='flat'?item.flat:null;
+  }
   renderer.render(scene,camera);
  }
  if(moving)render();
@@ -55,7 +62,8 @@ function add(id,obj){
  const key=new T.DirectionalLight(0xfff0da,2.12),rim=new T.DirectionalLight(0xcde9ff,2.44);
  key.position.set(-3,4,4);rim.position.set(2,2,-3);
  scene.add(key,rim,new T.HemisphereLight(0xe7f3ff,0xffdfcf,1.52));
- figures.push({id,scene,panel,head,key});
+ const flat=id==='tripo'?new T.MeshBasicMaterial({map:obj.getObjectByProperty('isMesh',true).material.map,side:T.DoubleSide}):null;
+ figures.push({id,scene,panel,head,key,flat});
  panel.textContent='';
  $('#'+id+' small').textContent=n.toLocaleString('en-US')+' 個三角面';
  $('#status').textContent=figures.length===3?'三個模型已載入，可同步旋轉':'已載入 '+figures.length+' / 3';
@@ -63,13 +71,24 @@ function add(id,obj){
 }
 const failed=id=>{ $('#'+id+' .viewport').textContent='載入失敗，請重新整理'; };
 try{add('three',createResponder())}catch(e){failed('three');console.error(e)}
-for(const [id,name] of [['tripo','tripo25'],['blender','blender']]){
+for(const [id,name] of [['tripo','tripo25-color'],['blender','blender']]){
  loader.load('media/hero-'+name+'.glb',g=>add(id,g.scene),undefined,()=>failed(id));
 }
 const clamp=(v,min,max)=>Math.min(max,Math.max(min,v));
 function auto(on){moving=on;spin.setAttribute('aria-pressed',String(on));spin.textContent=on?'停止旋轉':'自動旋轉';render()}
 spin.onclick=()=>auto(!moving);
-grey.onchange=render;
+function updateSurface(){
+ const mode=grey.checked?'gray':surface;
+ for(const b of all('[data-surface]'))b.setAttribute('aria-pressed',String(b.dataset.surface===mode));
+ $('#tripo footer').textContent={gray:'灰模 · 無貼圖',flat:'AI 底色 · 無光照',lit:'AI 貼圖 · PBR 光照'}[mode];
+ light.disabled=mode==='flat';
+ render();
+}
+grey.onchange=updateSurface;
+light.oninput=render;
+for(const b of all('[data-surface]'))b.onclick=()=>{
+ grey.checked=false;surface=b.dataset.surface;updateSurface();
+};
 for(const b of all('#orbit [data-angle]'))b.onclick=()=>{
  auto(false);yaw=Number(b.dataset.angle)*Math.PI/180;pitch=0;zoom=1;render();
 };

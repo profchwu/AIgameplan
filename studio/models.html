@@ -60,16 +60,23 @@ small{display:block;line-height:1.5;color:#58556c}textarea{width:100%}code{overf
 <div id="orbit"><button data-angle="0">正面</button><button data-angle="45">斜側</button><button data-angle="90">側面</button><button data-angle="180">背面</button><button id="spin" aria-pressed="false">自動旋轉</button>
 <label><input type="checkbox" id="clay">統一灰模</label></div>
 <div class="bar"><div class="bar" style="margin:0"><button data-focus="body" aria-pressed="true">全身</button><button data-focus="face" aria-pressed="false">看臉</button><button data-focus="gear" aria-pressed="false">裝備</button><button data-focus="shoes" aria-pressed="false">鞋子</button><button id="closer" aria-label="放大">＋</button><button id="farther" aria-label="縮小">−</button></div><span id="status" role="status">載入中，請使用支援 WebGL 2 的瀏覽器</span></div>
+<div class="bar" role="group" aria-label="Tripo 材質實驗" style="margin:0 0 12px;color:#fff">
+<strong>Tripo 2.5</strong>
+<button data-surface="gray" aria-pressed="false">灰模</button>
+<button data-surface="flat" aria-pressed="false">AI 彩色貼圖</button>
+<button data-surface="lit" aria-pressed="true">PBR 光照</button>
+<label style="display:flex;gap:6px;align-items:center">光源方向<input type="range" id="light" min="-100" max="100" value="-38" style="accent-color:#ffd369;width:104px"></label>
+</div>
 <div id="deck">
 <canvas id="stage" aria-hidden="true"></canvas>
 <article id="three"><div><h3>Three.js</h3><small>讀取中</small></div><div class="viewport" tabindex="0" aria-label="Three.js 模型，拖曳或按方向鍵旋轉">載入中…</div><footer>程式建模 · 可旋轉</footer></article>
 <article id="blender"><div><h3>Blender</h3><small>讀取中</small></div><div class="viewport" tabindex="0" aria-label="Blender 模型，拖曳或按方向鍵旋轉">載入中…</div><footer>北校門主角 · 可旋轉</footer></article>
-<article id="tripo"><div><h3>Tripo HD 2.5</h3><small>讀取中</small></div><div class="viewport" tabindex="0" aria-label="Tripo HD 2.5 模型，拖曳或按方向鍵旋轉">載入中…</div><footer>單圖生成 · 可旋轉</footer></article>
+<article id="tripo"><div><h3>Tripo HD 2.5</h3><small>讀取中</small></div><div class="viewport" tabindex="0" aria-label="Tripo HD 2.5 模型，拖曳或按方向鍵旋轉">載入中…</div><footer>AI 貼圖 · PBR 光照</footer></article>
 <article><div><h3>Meshy 7.5</h3><small>面數未開放</small></div><a class="preview" href="media/hero-meshy75.png"><img src="media/hero-meshy75.png" alt="Meshy 7.5 固定預覽，點開原圖"></a><footer>官方預覽 · 固定角度</footer></article>
 </div>
 <p>拖曳任一 3D 模型，三個視角會一起轉動。用滾輪或雙指縮放，按「全身」重設。Meshy 7.5 無免費匯出檔，固定預覽不跟著旋轉。</p>
 </section>
-<script src="../vendor/meshopt_decoder.js"></script><script type="module" src="viewer.js?v=four1"></script>
+<script src="../vendor/meshopt_decoder.js"></script><script type="module" src="viewer.js?v=color25a"></script>
 <h2>怎麼看出工具的差別？</h2>
 <p>這四件作品共用角色設定，製作方式與姿勢各異。Three.js 負責顯示前三欄，只有第一欄的造型也用 Three.js 寫成。三角面數反映網格密度，不能直接當成精緻度分數。</p>
 <div style="overflow:auto"><table style="width:100%;min-width:560px;text-align:left;border-spacing:12px;background:#fff;border-radius:14px;line-height:1.55">
@@ -83,7 +90,7 @@ small{display:block;line-height:1.5;color:#58556c}textarea{width:100%}code{overf
 <div class="labgrid">
 <article><h3>Three.js ／ 程式塑形</h3><p>輪廓截面建立臉型，曲線建立髮束、背帶和手指。轉到側面，看指節與無線電是否相碰。修改一個截面數值會怎樣？</p><a href="responder.js">查看建模原始碼</a></article>
 <article><h3>Blender ／ 北校門舊版</h3><p>沿用專案程式建立的角色網格，在 Blender 固定待機姿勢後匯出。比較原材質與灰模，檢查眼睛、髮型和衣服皺摺有多少靠貼圖表現。</p></article>
-<article><h3>Tripo ／ 單張圖重建</h3><p>可旋轉的是免費匯出的 HD 2.5。轉到背面觀察系統自行推測的裝備，切到近拍檢查眉眼。下方另列 HD 3.5 的原廠預覽。</p></article>
+<article><h3>Tripo ／ 單張圖重建</h3><p>選「看臉」，依序切換灰模、AI 彩色貼圖與 PBR 光照。拖動光源，觀察鼻樑與衣褶上的明暗。這份 GLB 只有底色貼圖，PBR 使用固定粗糙度 0.5、金屬度 0，沒有另附法線或粗糙度貼圖。下方另列 HD 3.5 的原廠預覽。</p></article>
 <article><h3>Meshy ／ 單張圖重建</h3><p>7.5 的預覽可以看肩帶和衣服輪廓，但看不到背部和網格。請將無法判斷的項目留白，避免用預覽解析度推論模型品質。</p></article></div>
 <p>三個立體模型共用 Three.js 相機與燈光，按身高對齊。各自的製作時間、姿勢和參考資料不同。三角面數只能描述幾何量，不能單獨代表精緻度。</p>
 <h2>回到定裝圖，比較兩款 AI 原廠預覽</h2>
@@ -101,7 +108,7 @@ small{display:block;line-height:1.5;color:#58556c}textarea{width:100%}code{overf
 </div>
 <p><b>3D 檔案檢查</b>　這次 Meshy 7.5 僅傳回原廠檢視器可讀的預覽，Tripo HD 3.5 則在 GLB 匯出時回報帳戶未開通。請勿將放大圖片解讀為旋轉模型。<a href="https://help.meshy.ai/en/articles/11854507-how-to-share-model-url">Meshy 分享步驟</a> · <a href="https://github.com/Tripo-Developer/Tripo-Studio-MCP/blob/main/skills/tripo-studio-mcp/references/credit-rules.md">Tripo 匯出條件</a></p>
 <details><summary>實測條件、點數與圖像來源</summary>
-<p>將原創定裝稿裁出一人，兩個 MCP 上傳同一個 PNG。追加的 Tripo HD 2.5 使用相同輸入，餘額 170 → 155，已成功匯出。保留原姿勢，不另做貼圖、修模或綁骨。Meshy 7.5 使用預設幾何設定，免費餘額 120 → 100。Tripo HD 3.5 使用標準幾何，免費餘額 200 → 170。不同平台的點數單價和方案不同，不能直接比較價格。</p>
+<p>將原創定裝稿裁出一人，兩個 MCP 上傳同一個 PNG。追加的 Tripo HD 2.5 使用相同輸入，餘額 170 → 155，已成功匯出。再以同一張 PNG 為 2.5 做標準貼圖並移除烘焙光照，免費餘額 155 → 145。原始灰模與彩色版均為 239,782 個三角面。下方雙圖評分仍使用未上色的原廠預覽。Meshy 7.5 使用預設幾何設定，免費餘額 120 → 100。Tripo HD 3.5 使用標準幾何，免費餘額 200 → 170。不同平台的點數單價和方案不同，不能直接比較價格。</p>
 <p>中圖由 Meshy 7.5 生成，依 <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> 署名 Meshy。右圖由 Tripo Studio HD 3.5 生成，供本頁教學比較。兩張預覽均保留原檔，頁面僅切換檢視範圍。左圖為實際上傳的全身裁切，另兩張為生成後的模型預覽。</p></details>
 <div class="labgrid">
 <article><h3>Meshy</h3><p>先查帳戶的生成點數與可下載模型。免費方案對模型版本、貼圖和下載另有限制。只有預覽時，不能推斷網格適合綁骨。</p><small>免費作品依 CC BY 4.0 署名。<a href="https://help.meshy.ai/en/articles/15696428-what-is-included-on-the-free-plan">查閱方案與授權</a> · <a href="https://www.meshy.ai/mcp">MCP 串接</a></small></article>
