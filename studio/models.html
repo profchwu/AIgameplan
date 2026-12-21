@@ -1,8 +1,12 @@
 <!doctype html>
 <html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Meshy × Tripo｜AI 遊戲製作教學</title>
-<link rel="stylesheet" href="studio.css">
+<title>3D 建模比較 · Meshy × Tripo｜AI 遊戲製作教學</title>
+<link rel="stylesheet" href="studio.css?v=tabs">
+<script>if(window.self!==window.top && new URLSearchParams(location.search).has('embed'))document.documentElement.classList.add('embedded')</script>
 <style>
+.embedded header{display:none}.embedded main{padding-top:2px}.embedded #hero3d{height:clamp(380px,54vw,570px)}
+.embedded body{display:flow-root}
+
 main{padding:26px 0}h1{font-size:clamp(28px,5vw,54px);line-height:1.23;margin:14px 0}
 .labgrid,.frames{display:grid;grid-template-columns:1fr 1fr;gap:16px}.frames{grid-template-columns:repeat(3,1fr)}
 .labgrid article,.slot,.panel{background:white;padding:18px;border:2px solid #211f36;border-radius:16px;min-width:0}
@@ -33,7 +37,7 @@ small{display:block;line-height:1.5;color:#58556c}textarea{width:100%}code{overf
 #orbit button{font-size:15px;padding:8px 14px}#status{color:#087776;font-weight:bold;font-size:14px}
 @media(max-width:760px){#live{grid-template-columns:1fr}#hero3d{height:425px}}
 </style></head><body>
-<header><div><a class="brand" href="./#lab">← 教師實作課</a><nav><a href="#compare">盲測評分</a><a href="../index.html">開發任務地圖</a></nav></div></header>
+<header><div><a class="brand" href="../index.html">← 開發任務地圖</a><nav><a href="./#1">六堂教案</a><a href="./#lab">實機比較</a><a class="model-tab" href="#live" aria-current="page">3D 建模比較</a><a href="./#maker">遊戲製作器</a><a href="./#review">交件評量</a><a href="../course.html">投影片 ↗</a></nav></div></header>
 <main><div class="eyebrow">角色建模實驗　／　兩人一組 · 25 分鐘</div>
 <h1>關掉貼圖，還認得主角嗎？</h1>
 <p>同一張 620 × 1024 像素的原創主角正面全身圖，各生成一次無貼圖模型。先看臉，再看伸出的手。哪些形狀真的看得清楚？</p>
