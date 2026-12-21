@@ -556,6 +556,7 @@ function renderTech(){
  <p>${esc(state.f.gametype)}　${rec.why}</p><p class="optnote">${state.tech||state.deluxe?'已保留手動選項，其餘依遊戲類型更新。':'已自動勾選。換遊戲類型時會重新推薦。'} 選擇會帶入 AI 素材與完整開發提示詞。</p>
  <fieldset><legend>開發框架 · 單選</legend><div class="techgrid">${picks.map(choice).join('')}</div><details><summary>其他框架</summary><div class="techgrid">${all.filter(k=>!picks.includes(k)).map(choice).join('')}</div></details></fieldset>
  <game-lab engine="${engine}"></game-lab>
+ <p><a class="btn" href="studio/models.html">角色建模實驗　Meshy × Tripo ↗</a>　同一張定裝圖，怎麼看出臉型和網格的差別？</p>
  <fieldset><legend>配套工具 · 可複選</legend><div class="techgrid">${Object.entries(TOOLKIT).sort(([a],[b])=>Number(preferred.includes(b))-Number(preferred.includes(a))).map(([k,n])=>`<label><input type="checkbox" data-tool="${k}" ${tools.includes(k)?'checked':''}>${n}</label>`).join('')}</div></fieldset>
  <div class="techfoot"><b>${ENGINES[engine][0]}${deluxe?' · 精緻版':''}</b>　<a href="#s7">AI 素材</a>　<a href="#finish">查看完整提示詞 →</a></div>`;
 }

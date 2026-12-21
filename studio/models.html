@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Meshy × Tripo｜AI 遊戲製作教學</title>
+<link rel="stylesheet" href="studio.css">
+<style>
+main{padding:26px 0}h1{font-size:clamp(28px,5vw,54px);line-height:1.23;margin:14px 0}
+.labgrid,.frames{display:grid;grid-template-columns:1fr 1fr;gap:16px}.frames{grid-template-columns:repeat(3,1fr)}
+.labgrid article,.slot,.panel{background:white;padding:18px;border:2px solid #211f36;border-radius:16px;min-width:0}
+.labgrid article:first-child{border-top:8px solid #097976}.labgrid article:last-child{border-top:8px solid #ea673d}
+.labgrid h3{margin:0}.slot{padding:10px;text-align:center;cursor:pointer}.slot span{display:block;font-size:14px}
+.slot img{background:#eceae4;display:block;width:100%;aspect-ratio:4/5;object-fit:contain;border-radius:9px;margin:8px auto}.slot:focus-within{outline:3px solid #086669}.slot input{width:100%;font-size:12px}
+.panel{margin:22px 0}#angles{display:flex;flex-wrap:wrap;gap:9px;margin:12px 0}#angles button[aria-pressed=true]{background:#086669;color:white}
+.rubric{display:grid;grid-template-columns:1fr 76px 76px;align-items:center;gap:8px;margin:12px 0}.rubric select{padding:7px;min-width:0;width:100%;color:#201f34;background:white}
+small{display:block;line-height:1.5;color:#58556c}textarea{width:100%}code{overflow-wrap:anywhere}#totals{font-weight:800;color:#086669}
+@media(max-width:670px){.labgrid{grid-template-columns:1fr}.frames{grid-template-columns:1fr 1fr;gap:6px}.slot:first-child{grid-column:1/-1}.slot:first-child img{aspect-ratio:2}.slot{padding:6px}.rubric{grid-template-columns:1fr 54px 54px}.panel{padding:10px}}
+</style></head><body>
+<header><div><a class="brand" href="./#lab">← 教師實作課</a><nav><a href="#compare">盲測評分</a><a href="../index.html">開發任務地圖</a></nav></div></header>
+<main><div class="eyebrow">角色建模實驗　／　兩人一組 · 25 分鐘</div>
+<h1>關掉貼圖，還認得主角嗎？</h1>
+<p>同一張定裝圖交給 Meshy 和 Tripo。把角色轉到側面，觀察鼻尖和下巴有沒有立體輪廓，再看斜背帶是否黏到外套。這次比較的是建模工具，兩個模型都用同一個檢視器。</p>
+<div class="labgrid">
+<article><h3>Meshy</h3><p>先查帳戶的生成點數與可下載模型。免費方案對模型版本、貼圖和下載另有限制。只有預覽時，不能推斷網格適合綁骨。</p><small>免費作品依 CC BY 4.0 署名。<a href="https://help.meshy.ai/en/articles/15696428-what-is-included-on-the-free-plan">查閱方案與授權</a> · <a href="https://www.meshy.ai/mcp">MCP 串接</a></small></article>
+<article><h3>Tripo Studio</h3><p>Studio MCP 可用免費帳戶及每期 200 點，開發者 API 另外計費。免費作品會公開且不可商用，避開學生照片、未公開角色與第三方素材。</p><small><a href="https://www.tripo3d.ai/help/billing/free-plan-features-and-trial-information">查閱免費限制</a> · <a href="https://www.tripo3d.ai/blog/tripo-studio-mcp">MCP 串接</a></small></article>
+</div>
+<h2>01　製作兩份可比較的樣本</h2>
+<ol><li><b>選圖，5 分鐘。</b> 用可公開的原創角色。從多視圖定裝稿只取正面全身，兩邊上傳相同 PNG。保留側面設定圖供驗收，不要放進生成輸入。</li>
+<li><b>生成，10 分鐘。</b> 每種工具只做一次單圖建模。記下模型版本、點數和是否可匯出。選相同姿勢、面數目標，避免自動改姿勢。沒有相同設定就註明差異。</li>
+<li><b>盲測，10 分鐘。</b> 甲將兩個模型隨機命名 A、B，記下對應。用 Blender 同一盞燈、同一正交相機與灰色材質，依序轉 0°、45°、90° 截圖，讓乙評分。只有平台預覽就標明，無法觀察的項目留白。</li></ol>
+<details><summary>給 AI 的指令與 Codex 串接方法</summary>
+<p>請先檢查免費額度及匯出權限。使用同一份原創角色正面全身 PNG，各生成一次無貼圖模型。保留髮型、下顎、外套、背帶和鞋底比例。不要補購點數、重試或自動修模。列出兩邊實際設定與不能比較的項目，依正面、45°、側面截圖提供證據。</p>
+<p>使用教師帳戶完成瀏覽器授權。不要把密鑰寫入網頁或交件檔。</p>
+<code>codex mcp add tripo --url https://msapi.tripo3d.ai/mcp</code><br><code>codex mcp add meshy --url https://mcp.meshy.ai/mcp</code></details>
+<div class="panel" id="compare"><h2>02　看圖找證據</h2>
+<p>這是課堂練習表。每個角度可放入三張圖。圖片只在此分頁顯示，重新整理前請下載紀錄。</p>
+<div id="angles"></div><div id="views"></div>
+<p><b>0</b> 明顯變形　<b>1</b> 輪廓正確但需要修整　<b>2</b> 與設定一致　<b>—</b> 缺少證據</p>
+<div class="rubric" id="rubric"><b>檢查項目</b><b>Ａ</b><b>Ｂ</b></div>
+<p id="totals" aria-live="polite"></p>
+<label>揭曉後記錄工具、版本、點數與可見缺陷<textarea id="notes" rows="4" placeholder="例如：A 的鼻尖在正面清楚，側面卻和嘴唇齊平。下一輪只改輸入角度。"></textarea></label>
+<button id="save">下載比較紀錄</button></div>
+<h2>03　哪一個值得帶進遊戲？</h2>
+<p>若臉部輪廓得 0 分，先修模型再做貼圖。若手臂與軀幹黏連，先拆開網格再綁骨。最後把可匯出的模型帶入同一個 UE5 場景，以同一套跑步、轉身和開火動作檢查肩膀與膝蓋。單次結果只代表這張輸入圖與這組設定。</p>
+</main><script src="models.js"></script></body></html>
