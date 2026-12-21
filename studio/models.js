@@ -55,7 +55,8 @@ detailsByPart.forEach(([part,a,b,note],i)=>{
  const button=document.createElement('button');
  button.textContent=part;button.setAttribute('aria-pressed',String(i===0));
  button.onclick=()=>{
-  previews[0].setAttribute('viewBox',a);previews[1].setAttribute('viewBox',b);
+  const source=['-92 -8 804 1000','175 -20 253 315','110 114 459 571','381 259 253 315','84 520 446 554'];
+  previews[0].setAttribute('viewBox',source[i]);previews[1].setAttribute('viewBox',a);previews[2].setAttribute('viewBox',b);
   el('observation').textContent=note;
   for(const item of el('focus').children)item.setAttribute('aria-pressed',String(item===button));
  };
