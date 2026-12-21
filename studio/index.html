@@ -1,11 +1,8 @@
 <!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AI 教育遊戲製作實作課｜開發任務地圖</title><link rel="icon" href="../favicon.svg"><link rel="stylesheet" href="studio.css?v=tabs"><script defer src="gallery.js?v=arcade1"></script><script defer src="lessons.js?v=arcade1"></script><script defer src="maker.js"></script><script defer src="studio.js"></script></head>
 <body>
-<header><div><a class="brand" href="../index.html">← 開發任務地圖</a><nav><a href="#1">六堂教案</a><a href="#lab">實機比較</a><a class="model-tab" href="models.html?v=color25a">3D 建模比較</a><a href="#maker">遊戲製作器</a><a href="#review">交件評量</a><a href="../course.html">投影片 ↗</a></nav></div></header>
+<header><div><a class="brand" href="../index.html">← 開發任務地圖</a><nav><a href="#1">六堂教案</a><a href="#lab">實機比較</a><a href="#maker">遊戲製作器</a><a href="#review">交件評量</a><a href="../course.html">投影片 ↗</a><a class="model-tab" href="models.html?v=color25a">3D 建模比較</a></nav></div></header>
 <section class="hero"><div><div class="text"><strong>教師實作課　／　6 堂 × 90 分鐘</strong><h1>用 AI 做出<br>第一款教育遊戲</h1><p>從校園實機畫面學會選框架，再把一張夜市收據做成能玩、能解釋錯誤、能交給同學測試的三關遊戲。</p><a class="btn" href="#1">開始第一堂 →</a> <a class="btn minor" href="#maker">直接動手做</a></div><figure><img src="media/pcfine.webp" alt="PlayCanvas 竹師中庭實機"><figcaption>實機案例　／　PlayCanvas ＋ Blender</figcaption></figure></div></section>
 <main>
-<article class="challenge" id="model-demo"><div class="eyebrow">同圖實測　／　原創遊戲角色</div><h2>Three.js、Blender、Tripo 與 Meshy 建模比較</h2>
-<a href="models.html?v=color25a#live"><img style="width:100%;border-radius:12px" src="media/hero-tools.webp?v=color25a" alt="實機比較，由左到右依序是 Three.js、Blender、Tripo HD 2.5 和 Meshy 7.5"></a>
-<p>前三欄可同步旋轉，Meshy 7.5 提供固定預覽。　<a href="models.html?v=color25a#live">進入四工具比較 →</a></p></article>
 <details class="prep"><summary>開課準備、單堂體驗與設備不足的替代方案</summary><h3>適用對象</h3><p>師培生、在職教師和初學者。以國小高年級數學為教學案例，學員須能操作瀏覽器和儲存檔案。每兩人一組，操作與觀察輪替。課前先試玩原版，確定教室能下載 HTML，並準備投影機、紙筆及一台不同尺寸的測試裝置。</p><h3>只有 90 分鐘</h3><p>10 分鐘算收據 → 15 分鐘比較兩個框架 → 30 分鐘改三題並下載 → 20 分鐘交換試玩 → 15 分鐘說明一項改動。交 index.html 和一次錯誤修正紀錄。</p><h3>沒有 AI 帳號或臨時斷網</h3><p>先下載三關遊戲與列印任務單。使用紙卡走一次作答流程，再用純文字編輯器修改下載檔的 game.rounds。不能下載的裝置可直接在製作器試玩，交匿名截圖。課堂使用 AI 時請按校方規範操作，只提交虛構資料。</p><p><a href="../course.html#38">看既有教學影片</a>　<a href="../index.html#ws">設定線上學習單</a>　<a href="sources.html">實機素材說明</a></p></details>
 <section id="lesson"><div class="row"><h2>六堂實作教案</h2><button id="print">列印本堂任務單</button></div><div id="tabs"></div><div id="body"></div></section>
 <section id="lab"><div class="eyebrow">LAB　01</div><h2>同一棟樓，換個框架會更好嗎？</h2><p>先看同一個引擎的兩種美術，再換成同模型的兩個引擎。一次只改一件事，才知道改善從哪裡來。</p><game-lab></game-lab>
@@ -28,4 +25,7 @@
 <section id="review"><div class="eyebrow">FINAL　／　100 分</div><h2>作品交件與互評</h2><p>每項依證據給滿分、半分或零分。分數不代表學生的學習成效。即使作品得分高，缺授權或含個資的檔案仍須修正後才能公開。</p><div id="rubric"></div>
 <div class="row"><b id="total" aria-live="polite"></b><button id="record">下載評量紀錄</button></div>
 <label>給作者的具體建議<textarea id="comment" rows="3" placeholder="我在第幾關做了什麼？預期與實際結果差在哪？請勿填真實姓名。"></textarea></label><p>評分與修改暫留在本頁，重整前請下載檔案。</p></section>
+<article class="challenge" id="model-demo"><div class="eyebrow">同圖實測　／　原創遊戲角色</div><h2>Three.js、Blender、Tripo 與 Meshy 建模比較</h2>
+<a href="models.html?v=color25a#live"><img style="width:100%;border-radius:12px" src="media/hero-tools.webp?v=color25a" alt="實機比較，由左到右依序是 Three.js、Blender、Tripo HD 2.5 和 Meshy 7.5"></a>
+<p>前三欄可同步旋轉，Meshy 7.5 提供固定預覽。　<a href="models.html?v=color25a#live">進入四工具比較 →</a></p></article>
 </main><footer>AI 教育遊戲開發任務地圖　·　國立清華大學數理教育研究所 吳智鴻教授　·　<a href="../index.html">回到任務地圖</a></footer><div id="sheet"></div></body></html>

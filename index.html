@@ -48,7 +48,7 @@ nav a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visi
 section.step,#finish{display:none}
 section.step.cur,#finish.cur{display:block}
 .pager{display:flex;justify-content:space-between;gap:10px;margin-top:28px;padding-top:18px;border-top:1px solid var(--line)}
-#t-models{background:#0b6266;color:white;font-weight:750}
+#t-models{font-weight:600}
 #t-models.cur{background:#ffda63;color:#211f34}
 #models{display:none}#models.cur{display:block}
 #models iframe{display:block;border:0;width:100%;height:720px}
@@ -609,6 +609,22 @@ const deluxeBrief=S=>`請以遊戲美術總監、3D 建模師、燈光師、動�
 先完成 20 × 20 公尺可玩樣區，驗收前不擴充其他區域。以 1920 × 1080、60 FPS 為目標，註明測試裝置、瀏覽器、實測幀率和最長幀時間。交付相同鏡位的前後對照與實機錄影，包含連續跑動、轉向和互動。逐項檢查模型、材質、光影、構圖、動畫和鏡頭穩定性。概念圖須獨立標示，不得充作實機。逐項列明素材來源、授權及署名，確認可公開使用後才發布。`;
 const deluxeText=S=>S.pe?.['s7-4']?.trim()||deluxeBrief(S);
 const deluxeChoice=()=>`<div class="tool deluxe"><label><input type="checkbox" data-deluxe ${state.deluxe?'checked':''}> <b>2.5D 精緻版 · PlayCanvas＋Blender</b></label><span>勾選後，完整開發提示詞會加入「AI 素材」關的建模、光影、動畫與驗收要求，改用多檔專案。取消勾選可回到單檔版。</span><span>目前套用　<b data-stack-summary></b>　<a href="#s2">調整框架與工具</a></span></div>`;
+const releaseAudit=repo=>`請對我指定的 GitHub 儲存庫進行發布前檢查。
+儲存庫：${repo}
+先確認目標、分支、提交版本與待發布目錄。若無法讀取，列出缺少的權限或檔案並停止，不要把未查項目列為通過。
+
+1. 資安風險
+檢查程式碼與發布成品是否暴露金鑰、使用有已知風險的相依套件、缺少必要的權限控管或輸入處理。
+2. 隱私稽核
+追蹤學生姓名、作答紀錄與成績的蒐集、儲存、外傳及刪除流程。檢查範例資料、截圖、日誌與第三方追蹤，報告中遮蔽個資及密鑰。
+3. 著作權
+逐項查核教材、題庫、圖像、音樂、音效、字型、影片、3D 模型與程式套件。列出來源、授權證據、公開散布條件與署名。來源不明者標為待確認，不推定已獲授權。
+4. 內容偏差（Bias）與正確性
+檢查角色設定、語言與題目有無刻板印象、歧視或排除特定族群。依教學目標核對知識、答案、解析與計分，附可追溯的依據。
+
+請修正上述不適合的內容。在獲授權的工作副本做最小修改，保留原功能並執行回歸測試。無法確認的授權、事實或需要人工處理的事項請明列，勿自行發布、覆寫歷史或公開敏感資料。
+
+請提出檢查報告與建議。列出版本、檢查範圍及限制，按四類逐項記錄「風險等級｜檔案與位置｜證據與影響｜修正前後｜複查方法與結果｜後續建議」。最後列出尚未解決的問題，給出「可發布／暫緩發布」及理由。重大風險未排除或必要證據不足時暫緩發布。`;
 const STEPS=[
 {id:'s1',short:'單元對象',title:'選擇單元、對象',lead:'先決定教誰、教什麼、玩完要學會什麼，遊戲才不會偏離教學目標。這裡填的內容會帶進後面所有提示詞。',
  fields:[['subject','學科／領域','例：自然'],['grade','年級／對象','例：國小五年級，28 人'],['unit','單元名稱','例：植物的構造與功能'],['time','遊玩時間','建議 5–15 分鐘'],['goals','學習目標（1–3 項）','用「學生能…」開頭，可對應課綱學習表現與學習內容','w'],['prior','先備知識與常見迷思','學生已會什麼？常錯在哪？','w'],['context','使用情境','課堂引起動機／課中練習／課後複習'],['device','使用設備','平板／Chromebook／手機']],
@@ -642,10 +658,10 @@ const STEPS=[
  fields:[['svdim','評量構面','可複選'],['svwhy','選擇理論的理由（對應哪個研究問題或學習目標）','','w']],
  checks:['已決定要評量的構面（認知／情意／技能／UI…）','已選定依據的理論，並能說明理由','已依評量目的選定 2–3 個量表','總題數約 20–30 題，10 分鐘內可答完','前後測要比較的量表（動機、自我效能）題目完全相同','已用 Google Scholar 核對文獻','問卷已經指導教授或專家審閱'],
  prompts:[ ['組合問卷並規劃分析',()=>`你是教育研究法專家。我要評估一個給${v('grade','年級')}${v('subject','學科')}使用的教育遊戲。\n請幫我組合問卷，包含：${svNames()}。\n要求：\n1. 每題中英對照，用 5 點 Likert 量表，用詞適合${v('grade','學生')}閱讀程度\n2. 標示每題構面與是否為反向題\n3. 列出每個量表的原始引用來源（APA 第 7 版），只列你確定存在的文獻\n4. 轉成可貼入 Google 表單的格式\n5. 說明分析方法：Cronbach's α、前後測比較（成對樣本 t 檢定或 Wilcoxon 符號等級檢定）、效果量`]]},
-{id:'s8',short:'發布平台',title:'規劃發布平台',lead:'建議：遊戲本體放 GitHub Pages 或 Netlify，再把網址嵌入 Google Sites 當課程入口，兼顧穩定與管理方便。',custom:'plat',
- fields:[['url','遊戲網址','上線後填入']],
- checks:['已在學生實際使用的設備上測試','已在學校網路環境測試（有些學校會擋特定網域）','已製作短網址與 QR Code','程式碼與公開頁面中沒有學生個資或後台密鑰'],
- prompts:[['一步步教我發布',()=>`我是沒有程式背景的老師，手上有一個${stackFor(state).engine==='html'?'單檔 HTML 的':ENGINES[stackFor(state).engine][0]+' 匯出的多檔'}網頁遊戲。\n請一步一步教我用「${v('platform','GitHub Pages')}」發布，每一步告訴我要點哪個按鈕。\n發布後再教我：1. 如何嵌入 Google Sites 2. 如何更新檔案 3. 如何做成 QR Code 讓學生掃描。`]]},
+{id:'s8',short:'發布平台',title:'發布前檢查與部署',lead:'先選平台，填入 GitHub 儲存庫網址，把檢查提示詞交給有專案存取權的 AI。人工核對報告、修正並複查後，再依部署步驟上線。本頁只產生指令，不會連線掃描或代為發布。',custom:'plat',
+ fields:[['auditRepo','GitHub 儲存庫網址（勿含權杖）','https://github.com/帳號/專案'],['url','遊戲網址','上線後填入'],['auditReport','發布檢查報告摘要與建議（僅填去識別化內容，會隨學習單匯出）','版本與範圍、四類發現、修正及複查證據、未解問題、發布決定與理由',true]],
+ checks:['已在學生實際使用的設備上測試','已在學校網路環境測試（有些學校會擋特定網域）','已製作短網址與 QR Code','程式碼與公開頁面中沒有學生個資或後台密鑰','資安｜已複查存取權限、相依套件與發布檔案','隱私｜已確認學生資料的用途、傳送對象與保存期限','著作權｜已逐項核對教材和素材的公開授權與署名','內容｜已複核偏差、知識、答案與計分','已檢閱報告，阻擋發布的問題均已解決並完成複查'],
+ prompts:[['一步步教我發布',()=>`我是沒有程式背景的老師，手上有一個${stackFor(state).engine==='html'?'單檔 HTML 的':ENGINES[stackFor(state).engine][0]+' 匯出的多檔'}網頁遊戲。\n請一步一步教我用「${v('platform','GitHub Pages')}」發布，每一步告訴我要點哪個按鈕。\n發布後再教我：1. 如何嵌入 Google Sites 2. 如何更新檔案 3. 如何做成 QR Code 讓學生掃描。`],['發布前檢查、修正與報告',()=>releaseAudit(v('auditRepo','請填 GitHub 儲存庫網址'))]]},
 {id:'s9',short:'試玩修正',title:'試玩測試與修正',lead:'上線前至少讓 3–5 位學生或同事試玩，把發現的問題交給 AI 修正，並要求它不要動到正常的功能。',
  fields:[['bug1','試玩問題 1','例：平板上拖曳沒有反應','w'],['bug2','試玩問題 2','例：第 2 關太難，多數學生卡關','w'],['bug3','試玩問題 3','','w']],
  checks:['沒有會卡住的 bug','難度適中：多數學生能過關但需要思考','學生不看說明也知道怎麼玩'],
@@ -1391,7 +1407,9 @@ $('#steps').innerHTML=STEPS.map((s,i)=>`<section class="step band" id="${s.id}">
  ${s.prompts.map((p,j)=>`<div class="prompt" id="pw-${s.id}-${j}"><div class="ph"><span>AI 提示詞：${p[0]}<em class="edtag" hidden>已編修</em></span><span class="pbtns"><button data-pedit="${s.id}-${j}">✏️ 編修</button><button data-preset="${s.id}-${j}" hidden>還原自動產生</button><button data-copy="${s.id}-${j}">複製</button></span></div><pre id="p-${s.id}-${j}"></pre><textarea class="pedit" id="pe-${s.id}-${j}" data-pe="${s.id}-${j}" hidden aria-label="編修提示詞"></textarea></div>`).join('')}
  <div class="pager">${i?`<a class="btn" href="#${STEPS[i-1].id}">← 上一關：${STEPS[i-1].short}</a>`:'<span></span>'}<a class="btn pri" href="#${i<STEPS.length-1?STEPS[i+1].id:'finish'}">${i<STEPS.length-1?'下一關：'+STEPS[i+1].short+' →':'前往匯出 →'}</a></div>
 </div></section>`).join('');
-$('#tabs').innerHTML='<a href="#models" id="t-models" aria-controls="models">3D 建模比較</a>'+STEPS.map((s,i)=>`<a href="#${s.id}" id="t-${s.id}">${i+1} ${s.short}</a>`).join('')+'<a href="#finish">匯出／列印</a>';
+// Keep the existing deployment prompt's saved edit key (s8-0).
+$('#pw-s8-0').before($('#pw-s8-1'));
+$('#tabs').innerHTML=STEPS.map((s,i)=>`<a href="#${s.id}" id="t-${s.id}">${i+1} ${s.short}</a>`).join('')+'<a href="#finish">匯出／列印</a><a href="#models" id="t-models" aria-controls="models">3D 建模比較</a>';
 
 $('#deluxeFinish').innerHTML=deluxeChoice();
 document.addEventListener('change',e=>{
@@ -1557,7 +1575,7 @@ ${opt('ecd','請依學習目標，為每個目標設計能觀察到的遊戲行�
 - 分析方法：${opt('analysis','成對樣本 t 檢定、效果量 Cohen’s d、標準化學習增益 g')}
 - 每一題標註對應的學習目標與迷思代碼，讓老師能算出「各目標答對率」與「迷思錯誤率前後變化」。
 `;
- o+=H('發布')+`- 發布平台：${F('platform','GitHub Pages、Netlify 等')}
+ o+=H('發布')+`- 發布前請先完成下列檢查。若尚無儲存庫，先列出本機可查項目與待查項目。\n${releaseAudit(F('auditRepo','GitHub 儲存庫網址'))}\n\n- 發布平台：${F('platform','GitHub Pages、Netlify 等')}
 - 程式完成後，用條列步驟教我把 ${engine==='html'?'index.html':'完整 Web 匯出目錄（保留所有相對路徑）'} 發布到這個平台（寫給完全沒有經驗的老師看）。${(()=>{const P=PLAT.find(x=>x[0]===S.f.platform);if(!P)return '';const c=P[2];return `\n- 平台能力：${PLATCOLS.map((n,k)=>n+' '+c[k]).join('、')}（✓ 支援、△ 有條件、✗ 不支援、— 平台代管）。${c[4]==='✓'?'若需要呼叫 AI API，請把金鑰放在平台的 Secrets／環境變數，前端只呼叫自己的後端。':c[4]==='△'?'若需要呼叫 AI API，請先說明這個平台如何安全存放金鑰（例如 Secrets 設定）；確認之前不要把任何金鑰寫進前端程式。':'這個平台只能放前端程式，不能安全存放 AI API 金鑰；請不要在程式中放任何金鑰。若遊戲需要 AI，請告訴我替代做法。'}`;})()}
 `;
  o+=H('完成後請自我檢查並回報')+`- [ ] 前測 → 遊戲 → 後測${sel.length?' → 問卷':''} → 結束畫面，全程能走完、沒有錯誤
