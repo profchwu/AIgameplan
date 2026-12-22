@@ -48,13 +48,10 @@ nav a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visi
 section.step,#finish{display:none}
 section.step.cur,#finish.cur{display:block}
 .pager{display:flex;justify-content:space-between;gap:10px;margin-top:28px;padding-top:18px;border-top:1px solid var(--line)}
-#t-models{font-weight:600}
-#t-models.cur{background:#ffda63;color:#211f34}
 #models{display:none}#models.cur{display:block}
 #models iframe{display:block;border:0;width:100%;height:720px}
 #models .model-bar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:16px 4%;max-width:1230px;margin:auto}
 #models h2{margin:0;font-size:24px}
-body:has(#models.cur) header #map,body:has(#models.cur) header .hud{display:none}
 nav a.cur{outline:2px solid var(--ink);outline-offset:1px;font-weight:700}
 .sh{display:flex;gap:14px;align-items:center;margin-bottom:6px}
 .num{flex:none;width:48px;height:48px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font:800 24px "Baloo 2",sans-serif}
@@ -350,13 +347,13 @@ game-lab{display:block;min-width:0}#tech{scroll-margin-top:82px;margin:18px 0;pa
   <p class="devline"><b>國立清華大學數理教育研究所 吳智鴻教授開發</b><span>版本 v4.7.1</span><span>更新 2026-11-30</span></p>
   <h1>AI 教育遊戲開發任務地圖</h1>
   <p class="headlinks"><a class="hbtn pri" href="#s1">▶ 從第 1 關開始</a><a class="hbtn" href="studio/">六堂遊戲實作課</a><a class="hbtn" href="course.html">🎓 課程教材</a><a class="hbtn" href="course.html#38">▶ 教學影片</a><a class="hbtn" href="examples/finance/">🎮 範例遊戲</a><button class="hbtn" id="loadEx" type="button">載入理財範例</button><button class="hbtn" id="tourBtn" type="button">新手導覽</button></p>
-  <div class="toolrow"><span class="tl">獨立工具</span><a class="tool-a" href="#ws"><b>📝 課堂學習單</b><small>一鍵產生上課用學習單</small></a><a class="tool-a" href="#an"><b>📊 成效分析</b><small>上傳 CSV 算前後測</small></a><a class="tool-a" href="#rand"><b>🎲 隨機遊戲</b><small>只填單元，隨機產生提示詞</small></a><a class="tool-a" href="#quest"><b>🏮 任務江湖</b><small>Gather 風 RPG：找 10 位 NPC 完成規劃</small></a></div>
+  <div class="toolrow"><span class="tl">獨立工具</span><a class="tool-a" href="#ws"><b>📝 課堂學習單</b><small>一鍵產生上課用學習單</small></a><a class="tool-a" href="#an"><b>📊 成效分析</b><small>上傳 CSV 算前後測</small></a><a class="tool-a" href="#rand"><b>🎲 隨機遊戲</b><small>只填單元，隨機產生提示詞</small></a><a class="tool-a" href="#quest"><b>🏮 任務江湖</b><small>Gather 風 RPG：找 10 位 NPC 完成規劃</small></a><a class="tool-a" id="t-models" href="#models" aria-controls="models"><b>🧊 3D 建模比較</b><small>旋轉主角，比較四種工具</small></a></div>
   <p class="sub">十個關卡帶你從選單元走到上線與成效分析，一關一頁。勾完一關的檢核項目就算過關；你填的資料會自動帶進每一關的 AI 提示詞。</p>
   <div class="hud"><span class="big" id="pct">0%</span><span id="cleared">已過 0 / 10 關</span><span id="hudExp" class="hudexp"></span><span id="saveNote"></span></div>
   <div class="fig" id="map"><svg id="mapSvg" role="img" aria-label="十個關卡的進度地圖"></svg></div>
  </div>
 </header>
-<nav class="tabs" aria-label="關卡與建模比較"><div class="scroll" id="tabs"></div></nav>
+<nav class="tabs" aria-label="十關任務與匯出"><div class="scroll" id="tabs"></div></nav>
 <main id="steps"></main>
 <section id="models" aria-labelledby="models-heading">
  <div class="model-bar"><h2 id="models-heading">3D 建模比較</h2><a class="btn" href="studio/models.html?v=color25a" target="_blank" rel="noopener">獨立開啟 ↗</a></div>
@@ -942,7 +939,7 @@ const runAnalysis=txt=>{try{const rows=parseCSV(txt);if(!rows.length)throw 0;con
 /* ===== 11. 新手導覽與載入範例 ===== */
 const EXAMPLE={"f": {"subject": "數學", "grade": "國小六年級，26 人", "unit": "小學生理財：百分率、折扣、利息與投資風險", "time": "10–15 分鐘", "goals": "學生能用百分率計算利潤與售價。\n學生能計算打折後的價格並比較不同方案。\n學生能分辨並計算單利與複利。\n學生能說出存款與投資的差別，以及分散風險的意義。", "prior": "已學過小數乘法與百分率的意義；常把「打八折」誤以為減去 80%，也常忘記把利潤加回成本。", "context": "課中練習、分組競賽", "device": "平板", "gametype": "經營模擬（商店、農場、餐廳）", "story": "在夜市擺攤三天，從開攤定價、週年慶打折，到把賺到的錢存進銀行或投資", "role": "玩家是夜市攤位的小老闆，答對題目就能賺錢", "control": "點選", "levels": "3 天（定價 → 折扣 → 存錢與投資），共 10 題", "score": "答對加分、星等評分", "limit": "生命值", "right": "音效、加分特效、稱讚語", "wrong": "給提示、顯示解析", "reward": "星等", "ending": "總分、錯題回顧、再玩一次", "preN": "5", "postN": "5", "qtype": "選擇題", "bank": "自編題目、AI 生成後人工核對", "storage": "不儲存，截圖繳交", "style": "扁平向量", "keywords": "flat vector illustration, clean shapes", "palette": "#1F2340（夜空）、#FFCF3A（燈籠）、#E8473B（攤位）", "font": "思源黑體 Noto Sans TC", "hero": "綁頭巾的夜市小老闆，熱情、愛算數，口頭禪「算清楚才不會虧本！」", "ratio": "自適應", "ui": "開始按鈕、分數列、生命值、進度條、過關畫面", "tCode": "Claude", "tImg": "ChatGPT 圖像", "tSound": "Suno", "tVoice": "", "platform": "GitHub Pages", "url": "https://profchwu.github.io/AIgameplan/examples/finance/", "bug1": "第 2 天比較兩種折扣的題目，AI 給的正確答案錯了（應該是 B 方案 63 元較便宜）", "bug2": "手機直向時攤位插圖太大，選項被擠到畫面下方", "bug3": "", "ecd": "目標 1 用百分率算利潤與售價 → 第 1 天定價任務 → 各題對錯、作答時間、提示次數 → 後測利潤題答對率 ≥ 80%\n目標 2 計算折扣並比較方案 → 第 2 天折扣任務 → 各題對錯、是否選「減去 80%」迷思選項 → 迷思選項比例由前測到後測下降\n目標 3 計算單利與複利 → 第 3 天存錢任務 → 各題對錯、嘗試次數 → 後測利息題答對率 ≥ 75%\n目標 4 說出分散風險的意義 → 第 3 天投資題 → 是否選分散投資、作答時間 → 答對率 ≥ 90%", "logvars": "座號／組別、前測總分、後測總分、各題對錯（對應學習目標）、遊戲得分／星等、每題作答時間、提示使用次數、錯誤選項（對應迷思）、總遊玩時間、問卷各題分數", "svdim": "情意（動機、態度、自我效能）、介面 UI／UX（可用性）", "svwhy": "研究問題一「遊戲能否提升理財學習動機」→ 情意構面，依 ARCS 動機模式選 IMMS；研究問題二「國小六年級能否順利操作」→ 介面構面，用 SUS。", "theory": "Kirkpatrick 四層次評鑑模式、ARCS 動機模式", "design": "單組前後測設計", "analysis": "成對樣本 t 檢定（前後測）、效果量 Cohen’s d、標準化學習增益 g（Hake, 1998）、迷思錯誤率前後變化、問卷構面平均數與信度（Cronbach’s α）", "r1": "10 分鐘就有可玩的原型，題目、解析與插圖一次產生", "r2": "逐題驗算時發現 1 題答案錯誤，題目數值也要符合六年級課本", "r3": "加入全班排行榜，並把成績自動送到 Google 試算表"}, "c": {}, "sv": ["arcs", "sus"]};
 const loadExample=()=>{state={f:{...EXAMPLE.f},c:{},sv:[...EXAMPLE.sv]};STEPS.forEach(s=>s.checks.forEach((c,j)=>state.c[s.id+'-'+j]=true));save();location.hash='#s1';location.reload();};
-const TOUR=[['① 從第 1 關走到第 10 關','先依序完成十個關卡，一關一頁。多數選項直接<b>勾選</b>；空白欄位按 <kbd>Tab</kbd> 帶入預設值，不用打字。'],['② 自動變成提示詞','你填的內容會帶進每一關的 AI 提示詞；最後「匯出」頁會整合成<b>一則完整開發提示詞</b>，貼給 AI 就能做出遊戲。'],['③ 三個獨立工具','頁首「獨立工具」：<b>課堂學習單</b>（上課用，個人或分組）、<b>成效分析</b>（上傳遊戲 CSV 算前後測）、<b>隨機遊戲</b>（只填單元，隨機產生完整提示詞）。建議先從第 1 關走到第 10 關。']];
+const TOUR=[['① 從第 1 關走到第 10 關','先依序完成十個關卡，一關一頁。多數選項直接<b>勾選</b>；空白欄位按 <kbd>Tab</kbd> 帶入預設值，不用打字。'],['② 自動變成提示詞','你填的內容會帶進每一關的 AI 提示詞；最後「匯出」頁會整合成<b>一則完整開發提示詞</b>，貼給 AI 就能做出遊戲。'],['③ 五個獨立工具','頁首「獨立工具」：<b>課堂學習單</b>（上課用，個人或分組）、<b>成效分析</b>（上傳遊戲 CSV 算前後測）、<b>隨機遊戲</b>（只填單元，隨機產生完整提示詞）、<b>任務江湖</b>（探索地圖完成規劃）、<b>3D 建模比較</b>（旋轉角色，觀察網格與貼圖）。建議先從第 1 關走到第 10 關。']];
 const showTour=()=>{let i=0;const ov=document.createElement('div');ov.className='qrov';const draw=()=>{ov.innerHTML=`<div class="qrbox tour"><p class="qrs">新手導覽 ${i+1} / ${TOUR.length}</p><h3>${TOUR[i][0]}</h3><p>${TOUR[i][1]}</p><div class="mpbtns" style="justify-content:center"><button id="tEx">載入理財範例看看</button>${i<TOUR.length-1?'<button class="pri" id="tNext">下一步</button>':'<button class="pri" id="tDone">開始使用</button>'}<button id="tSkip">略過</button></div></div>`;};draw();document.body.appendChild(ov);
  ov.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='tNext'){i++;draw();}else if(b.id==='tEx'){localStorage.setItem('aiEduTour','1');loadExample();}else{localStorage.setItem('aiEduTour','1');ov.remove();}});};
 
@@ -1409,7 +1406,7 @@ $('#steps').innerHTML=STEPS.map((s,i)=>`<section class="step band" id="${s.id}">
 </div></section>`).join('');
 // Keep the existing deployment prompt's saved edit key (s8-0).
 $('#pw-s8-0').before($('#pw-s8-1'));
-$('#tabs').innerHTML=STEPS.map((s,i)=>`<a href="#${s.id}" id="t-${s.id}">${i+1} ${s.short}</a>`).join('')+'<a href="#finish">匯出／列印</a><a href="#models" id="t-models" aria-controls="models">3D 建模比較</a>';
+$('#tabs').innerHTML=STEPS.map((s,i)=>`<a href="#${s.id}" id="t-${s.id}">${i+1} ${s.short}</a>`).join('')+'<a href="#finish">匯出／列印</a>';
 
 $('#deluxeFinish').innerHTML=deluxeChoice();
 document.addEventListener('change',e=>{
@@ -1465,7 +1462,7 @@ function showModels(active){
   if(!modelFrame.hasAttribute('src'))modelFrame.src='studio/models.html?embed=1&v=color25a';
  }else tab.removeAttribute('aria-current');
 }
-const show=()=>{renderTech();renderPrompts();const h=location.hash.slice(1);page=(STEPS.some(s=>s.id===h)||['finish','ws','an','rand','quest','models'].includes(h))?h:'s1';document.body.classList.toggle('toolmode',['ws','an','rand','quest'].includes(page));document.body.classList.toggle('qmode',page==='quest');document.querySelectorAll('.tool-a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+page));document.querySelectorAll('section.step,#finish,#ws,#an,#rand,#quest,#models').forEach(x=>x.classList.toggle('cur',x.id===page));document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('cur',a.getAttribute('href')==='#'+page));showModels(page==='models');const t=$('#t-'+page)||document.querySelector(`nav a[href="#${page}"]`);t&&t.scrollIntoView&&t.scrollIntoView({block:'nearest',inline:'center'});drawMap();if(page==='finish')updMaster();if(QUEST){if(page==='quest')QUEST.start();else QUEST.stop();}};
+const show=()=>{renderTech();renderPrompts();const h=location.hash.slice(1);page=(STEPS.some(s=>s.id===h)||['finish','ws','an','rand','quest','models'].includes(h))?h:'s1';document.body.classList.toggle('toolmode',['ws','an','rand','quest','models'].includes(page));document.body.classList.toggle('qmode',page==='quest');document.querySelectorAll('.tool-a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+page));document.querySelectorAll('section.step,#finish,#ws,#an,#rand,#quest,#models').forEach(x=>x.classList.toggle('cur',x.id===page));document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('cur',a.getAttribute('href')==='#'+page));showModels(page==='models');const t=$('#t-'+page)||document.querySelector(`nav a[href="#${page}"]`);t&&t.scrollIntoView&&t.scrollIntoView({block:'nearest',inline:'center'});drawMap();if(page==='finish')updMaster();if(QUEST){if(page==='quest')QUEST.start();else QUEST.stop();}};
 const done=s=>s.checks.every((c,j)=>state.c[s.id+'-'+j]);
 const frac=s=>s.checks.filter((c,j)=>state.c[s.id+'-'+j]).length/s.checks.length;
 const svg=$('#mapSvg');
