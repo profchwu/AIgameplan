@@ -17,7 +17,7 @@
 ## 素材依據及邊界
 
 - 主角為專案核准的原創 AI 定裝圖。Blender 主角使用專案製作的網格和貼圖，Quaternius 動作來源包附 CC0。Three.js 角色以程式製作。地圖與地形另標示 OpenStreetMap、內政部 2025 年 DTM 及授權。環境採專案畫面與有來源紀錄的開放素材，見[素材頁](../studio/sources.html)。
-- Meshy 7.5 原模型由 Meshy 7 產生 2K 貼圖，展示官方靜態預覽，並保留灰模與署名。[Meshy 方案說明](https://help.meshy.ai/en/articles/15696428-what-is-included-on-the-free-plan)列明 CC BY 4.0。合成比較縮圖有縮放與裁切。署名不代表原廠背書。
+- Meshy 7.5 原模型由 Meshy 7 產生 2K 貼圖，展示官方靜態預覽，另提供由使用者點擊開啟的[官方互動模型](https://www.meshy.ai/zh-Hant/3d-models/01a29c0e-7be1-73fc-ba9a-7f6463df681e)，不傳送來源網址。外部頁面會顯示作者及作品資訊，並保留灰模與署名。[Meshy 方案說明](https://help.meshy.ai/en/articles/15696428-what-is-included-on-the-free-plan)列明 CC BY 4.0。合成比較縮圖有縮放與裁切。署名不代表原廠背書。
 - 本次以 [Tripo 條款 5.2.1](https://www.tripo3d.ai/terms) 對免費輸出的公開許可為依據，僅處理本專案自有輸入及輸出。第三方權利與原始輸入並未因此授予公眾。這份檢查不替其他商業用途背書。
 - 媒體的權利判斷基於作者聲明、專案來源、供應商條款與抽查。未逐幀鑑定或對全部歷史提交重作法律審查。無法由本次網站更新刪除舊版 Git 歷史、他人下載副本或停用另行建立的 Apps Script。若曾部署外部端點，管理者仍須查核其存取與留存政策。
 
@@ -57,7 +57,7 @@
 |---|---|
 |中　第三方程式|已從 [docx](https://github.com/dolanmiu/docx/blob/master/LICENSE) 與 [qrcode](https://github.com/soldair/node-qrcode/blob/master/license) 補回 MIT 文字。Three.js、meshoptimizer、model-viewer、Phaser、A-Frame 隨附授權，散布時一併保留。仍須核對實際打包版本及內含依賴。|
 |中　教案、題庫、量表與圖片|34 張課程 JPG、25 張 WebP、5 張 PNG、1 張 SVG。專案有自製畫面與生成素材說明。歷史截圖可能保留舊版操作。課前核對教師署名、校名使用、圖像原始來源、問卷翻譯及重製權。引用文獻不能代替量表授權。|
-|中　模型與 Meshy 預覽|3 個 GLB 為 Blender 主角、Tripo 灰模與彩色模型。Meshy 7.5 原造型使用原創定裝圖與 Meshy 7 生成 2K 貼圖，開啟 PBR，10 個免費點數。任務 01a29c0e-7be1-73fc-ba9a-7f6463df681e。僅取得官方 512 像素預覽，站內已標示 Meshy 和 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)，並保留灰模。無法驗證 Meshy 的材質通道與背面。依 [Meshy 免費方案](https://help.meshy.ai/en/articles/15696428-what-is-included-on-the-free-plan) 署名。|
+|中　模型與 Meshy 預覽|3 個 GLB 為 Blender 主角、Tripo 灰模與彩色模型。Meshy 7.5 原造型使用原創定裝圖與 Meshy 7 生成 2K 貼圖，開啟 PBR，10 個免費點數。任務 01a29c0e-7be1-73fc-ba9a-7f6463df681e。僅取得官方 512 像素預覽，站內已標示 Meshy 和 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)，並保留灰模。已在未登入的 Chrome 旋轉至背面。無法驗證 Meshy 的材質通道。依 [Meshy 免費方案](https://help.meshy.ai/en/articles/15696428-what-is-included-on-the-free-plan) 署名。|
 |待確認　Tripo 與 Blender|查閱 [Tripo 條款 5.2.1](https://www.tripo3d.ai/terms) 與[商用說明](https://www.tripo3d.ai/help/privacy-policy/how-to-use-tripo-models-commercially)，兩者措辭有差異。封存生成當日條款及原創輸入證明，商用前另核對。Blender 主角及校園來源見[實機來源](../studio/sources.html)，仍應保存 Quaternius、地圖、地形、材質與字型來源紀錄。|
 |待確認　影片、配音與音樂|ffprobe 檢查 9 支 MP4。studio/media/v2 至 v9 無音軌，course/video/tutorial.mp4 有 AAC。專案說明列出 MeloTTS，需另確認實際聲音模型、配音輸出及是否有外部配樂。未逐幀、逐秒聽審。|
 

@@ -1011,7 +1011,7 @@ function showModels(active){
  const tab=$('#t-models');
  if(active){
   tab.setAttribute('aria-current','page');
-  if(!modelFrame.hasAttribute('src'))modelFrame.src='studio/models.html?embed=1&v=public27';
+  if(!modelFrame.hasAttribute('src'))modelFrame.src='studio/models.html?embed=1&v=orbit28';
  }else tab.removeAttribute('aria-current');
 }
 const show=()=>{renderTech();renderPrompts();const h=location.hash.slice(1);page=(STEPS.some(s=>s.id===h)||['finish','ws','an','rand','quest','models'].includes(h))?h:'s1';document.body.classList.toggle('toolmode',['ws','an','rand','quest','models'].includes(page));document.body.classList.toggle('qmode',page==='quest');document.querySelectorAll('.tool-a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+page));document.querySelectorAll('section.step,#finish,#ws,#an,#rand,#quest,#models').forEach(x=>x.classList.toggle('cur',x.id===page));document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('cur',a.getAttribute('href')==='#'+page));showModels(page==='models');const t=$('#t-'+page)||document.querySelector(`nav a[href="#${page}"]`);t&&t.scrollIntoView&&t.scrollIntoView({block:'nearest',inline:'center'});drawMap();if(page==='finish')updMaster();if(QUEST){if(page==='quest')QUEST.start();else QUEST.stop();}};
