@@ -39,7 +39,7 @@ function draw(t){
   item.key.intensity=item.id==='blender'&&!grey.checked?3.2:2.12;
   scene.overrideMaterial=grey.checked?clay:null;
   if(item.id==='tripo'){
-   const angle=Number(light.value)*Math.PI/230;
+   const angle=grey.checked?-Math.atan(3/4):Number(light.value)*Math.PI/230;
    item.key.position.set(5*Math.sin(angle),4,5*Math.cos(angle));
    if(!grey.checked)scene.overrideMaterial=surface==='gray'?clay:surface==='flat'?item.flat:null;
   }
@@ -78,13 +78,29 @@ const clamp=(v,min,max)=>Math.min(max,Math.max(min,v));
 function auto(on){moving=on;spin.setAttribute('aria-pressed',String(on));spin.textContent=on?'停止旋轉':'自動旋轉';render()}
 spin.onclick=()=>auto(!moving);
 function updateSurface(){
+ updateMeshy();
  const mode=grey.checked?'gray':surface;
  for(const b of all('[data-surface]'))b.setAttribute('aria-pressed',String(b.dataset.surface===mode));
  $('#tripo footer').textContent={gray:'灰模 · 無貼圖',flat:'AI 底色 · 無光照',lit:'AI 貼圖 · PBR 光照'}[mode];
- light.disabled=mode==='flat';
+ light.disabled=grey.checked||mode==='flat';
  render();
 }
+let meshyColor=true;
+function updateMeshy(){
+ const color=meshyColor&&!grey.checked;
+ const link=$('#meshy .preview'),img=link.querySelector('img');
+ link.href=img.src=color?'media/hero-meshy75-color.png':'media/hero-meshy75.png';
+ img.alt=color?'Meshy 7.5 彩色預覽，點開原圖':'Meshy 7.5 灰模預覽，點開原圖';
+ $('#meshy footer').textContent=color?'Meshy · 2K 貼圖':'Meshy · 原始灰模';
+ for(const b of all('[data-meshy]'))b.setAttribute('aria-pressed',String(b.dataset.meshy===(color?'color':'gray')));
+}
+for(const b of all('[data-meshy]'))b.onclick=()=>{
+ meshyColor=b.dataset.meshy==='color';
+ if(meshyColor)grey.checked=false;
+ updateSurface();
+};
 grey.onchange=updateSurface;
+updateSurface();
 light.oninput=render;
 for(const b of all('[data-surface]'))b.onclick=()=>{
  grey.checked=false;surface=b.dataset.surface;updateSurface();

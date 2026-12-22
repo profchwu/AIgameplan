@@ -2,8 +2,8 @@
 
 | 檔案 | 套件 | 版本 | 授權 | 用途 |
 | --- | --- | --- | --- | --- |
-| docx.iife.js | [docx](https://github.com/dolanmiu/docx) | 9.x | MIT | 在瀏覽器產生 .docx 學習單 |
-| qrcode.min.js | [qrcode](https://github.com/soldair/node-qrcode) | 1.x | MIT | 產生學習單連結的 QR Code |
+| docx.iife.js | [docx](https://github.com/dolanmiu/docx) | 9.x | MIT · docx-LICENSE.txt | 在瀏覽器產生 .docx 學習單 |
+| qrcode.min.js | [qrcode](https://github.com/soldair/node-qrcode) | 1.x | MIT · qrcode-LICENSE.txt | 產生學習單連結的 QR Code |
 | model-viewer.min.js | [@google/model-viewer](https://github.com/google/model-viewer) | 4.1.0 | Apache-2.0 · model-viewer-LICENSE.txt | 檢視 GLB |
 | meshopt_decoder.js | [meshoptimizer](https://github.com/zeux/meshoptimizer) | 0.23.0 | MIT · meshopt-LICENSE.md | 解碼模型 |
 

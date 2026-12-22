@@ -67,16 +67,19 @@ small{display:block;line-height:1.5;color:#58556c}textarea{width:100%}code{overf
 <button data-surface="lit" aria-pressed="true">PBR 光照</button>
 <label style="display:flex;gap:6px;align-items:center">光源方向<input type="range" id="light" min="-100" max="100" value="-38" style="accent-color:#ffd369;width:104px"></label>
 </div>
+<div class="bar" role="group" aria-label="Meshy 預覽切換"><strong style="color:white">Meshy 7.5</strong>
+<button data-meshy="gray" aria-pressed="false">原始灰模</button><button data-meshy="color" aria-pressed="true">彩色貼圖</button>
+<small style="color:#eee">固定視角 · 點圖可看原始預覽</small></div>
 <div id="deck">
 <canvas id="stage" aria-hidden="true"></canvas>
 <article id="three"><div><h3>Three.js</h3><small>讀取中</small></div><div class="viewport" tabindex="0" aria-label="Three.js 模型，拖曳或按方向鍵旋轉">載入中…</div><footer>程式建模 · 可旋轉</footer></article>
 <article id="blender"><div><h3>Blender</h3><small>讀取中</small></div><div class="viewport" tabindex="0" aria-label="Blender 模型，拖曳或按方向鍵旋轉">載入中…</div><footer>北校門主角 · 可旋轉</footer></article>
 <article id="tripo"><div><h3>Tripo HD 2.5</h3><small>讀取中</small></div><div class="viewport" tabindex="0" aria-label="Tripo HD 2.5 模型，拖曳或按方向鍵旋轉">載入中…</div><footer>AI 貼圖 · PBR 光照</footer></article>
-<article><div><h3>Meshy 7.5</h3><small>面數未開放</small></div><a class="preview" href="media/hero-meshy75.png"><img src="media/hero-meshy75.png" alt="Meshy 7.5 固定預覽，點開原圖"></a><footer>官方預覽 · 固定角度</footer></article>
+<article id="meshy"><div><h3>Meshy 7.5</h3><small>固定預覽 · 面數未知</small></div><a class="preview" href="media/hero-meshy75-color.png"><img src="media/hero-meshy75-color.png" alt="Meshy 7.5 彩色預覽，點開原圖"></a><footer>Meshy · 2K 貼圖</footer></article>
 </div>
-<p>拖曳任一 3D 模型，三個視角會一起轉動。用滾輪或雙指縮放，按「全身」重設。Meshy 7.5 無免費匯出檔，固定預覽不跟著旋轉。</p>
+<p>拖曳任一 3D 模型，三個視角會一起轉動。用滾輪或雙指縮放，按「全身」重設。Meshy 這次未取得 GLB，兩張官方預覽只可切換，無法跟著旋轉或調光。</p>
 </section>
-<script src="../vendor/meshopt_decoder.js"></script><script type="module" src="viewer.js?v=color25a"></script>
+<script src="../vendor/meshopt_decoder.js"></script><script type="module" src="viewer.js?v=review26"></script>
 <h2>怎麼看出工具的差別？</h2>
 <p>這四件作品共用角色設定，製作方式與姿勢各異。Three.js 負責顯示前三欄，只有第一欄的造型也用 Three.js 寫成。三角面數反映網格密度，不能直接當成精緻度分數。</p>
 <div style="overflow:auto"><table style="width:100%;min-width:560px;text-align:left;border-spacing:12px;background:#fff;border-radius:14px;line-height:1.55">
@@ -91,8 +94,8 @@ small{display:block;line-height:1.5;color:#58556c}textarea{width:100%}code{overf
 <article><h3>Three.js ／ 程式塑形</h3><p>輪廓截面建立臉型，曲線建立髮束、背帶和手指。轉到側面，看指節與無線電是否相碰。修改一個截面數值會怎樣？</p><a href="responder.js">查看建模原始碼</a></article>
 <article><h3>Blender ／ 北校門舊版</h3><p>沿用專案程式建立的角色網格，在 Blender 固定待機姿勢後匯出。比較原材質與灰模，檢查眼睛、髮型和衣服皺摺有多少靠貼圖表現。</p></article>
 <article><h3>Tripo ／ 單張圖重建</h3><p>選「看臉」，依序切換灰模、AI 彩色貼圖與 PBR 光照。拖動光源，觀察鼻樑與衣褶上的明暗。這份 GLB 只有底色貼圖，PBR 使用固定粗糙度 0.5、金屬度 0，沒有另附法線或粗糙度貼圖。下方另列 HD 3.5 的原廠預覽。</p></article>
-<article><h3>Meshy ／ 單張圖重建</h3><p>7.5 的預覽可以看肩帶和衣服輪廓，但看不到背部和網格。請將無法判斷的項目留白，避免用預覽解析度推論模型品質。</p></article></div>
-<p>三個立體模型共用 Three.js 相機與燈光，按身高對齊。各自的製作時間、姿勢和參考資料不同。三角面數只能描述幾何量，不能單獨代表精緻度。</p>
+<article><h3>Meshy ／ 單張圖重建</h3><p>沿用 Meshy 7.5 幾何，使用原定裝圖與 Meshy 7 貼圖模型，選擇 2K、開啟 PBR，消耗 10 個免費點數。畫面是 512 × 512 預覽，請觀察肩帶與外套的分界，無法由此檢驗材質通道、背部或網格。請將無法判斷的項目留白，避免用預覽解析度推論模型品質。</p></article></div>
+<p>三個立體模型按身高對齊並同步視角。彩色模式的燈光設定有差異，請勾選統一灰模比較輪廓。各自的製作時間、姿勢和參考資料不同。三角面數只能描述幾何量，不能單獨代表精緻度。</p>
 <h2>回到定裝圖，比較兩款 AI 原廠預覽</h2>
 <div id="case">
 <div id="focus" role="group" aria-label="比較部位"></div>
@@ -109,10 +112,10 @@ small{display:block;line-height:1.5;color:#58556c}textarea{width:100%}code{overf
 <p><b>3D 檔案檢查</b>　這次 Meshy 7.5 僅傳回原廠檢視器可讀的預覽，Tripo HD 3.5 則在 GLB 匯出時回報帳戶未開通。請勿將放大圖片解讀為旋轉模型。<a href="https://help.meshy.ai/en/articles/11854507-how-to-share-model-url">Meshy 分享步驟</a> · <a href="https://github.com/Tripo-Developer/Tripo-Studio-MCP/blob/main/skills/tripo-studio-mcp/references/credit-rules.md">Tripo 匯出條件</a></p>
 <details><summary>實測條件、點數與圖像來源</summary>
 <p>將原創定裝稿裁出一人，兩個 MCP 上傳同一個 PNG。追加的 Tripo HD 2.5 使用相同輸入，餘額 170 → 155，已成功匯出。再以同一張 PNG 為 2.5 做標準貼圖並移除烘焙光照，免費餘額 155 → 145。原始灰模與彩色版均為 239,782 個三角面。下方雙圖評分仍使用未上色的原廠預覽。Meshy 7.5 使用預設幾何設定，免費餘額 120 → 100。Tripo HD 3.5 使用標準幾何，免費餘額 200 → 170。不同平台的點數單價和方案不同，不能直接比較價格。</p>
-<p>中圖由 Meshy 7.5 生成，依 <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> 署名 Meshy。右圖由 Tripo Studio HD 3.5 生成，供本頁教學比較。兩張預覽均保留原檔，頁面僅切換檢視範圍。左圖為實際上傳的全身裁切，另兩張為生成後的模型預覽。</p></details>
+<p>上方灰模、彩色預覽與下方灰模對照圖均使用 <a href="https://www.meshy.ai/">Meshy</a> 生成的主角預覽（原創定裝稿，未修改原圖），依 <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> 署名 Meshy。右圖由 Tripo Studio HD 3.5 生成，供本頁教學比較。兩張預覽均保留原檔，頁面僅切換檢視範圍。左圖為實際上傳的全身裁切，另兩張為生成後的模型預覽。</p></details>
 <div class="labgrid">
 <article><h3>Meshy</h3><p>先查帳戶的生成點數與可下載模型。免費方案對模型版本、貼圖和下載另有限制。只有預覽時，不能推斷網格適合綁骨。</p><small>免費作品依 CC BY 4.0 署名。<a href="https://help.meshy.ai/en/articles/15696428-what-is-included-on-the-free-plan">查閱方案與授權</a> · <a href="https://www.meshy.ai/mcp">MCP 串接</a></small></article>
-<article><h3>Tripo Studio</h3><p>Studio MCP 可用免費帳戶及每期 200 點，開發者 API 另外計費。免費輸出預設公開。方案說明標示非商用，<a href="https://www.tripo3d.ai/terms">條款第 5.2.1 節</a>另列公開授權，並排除原始輸入。商用前請核對適用條款，避免上傳學生照片。</p><small><a href="https://www.tripo3d.ai/help/billing/free-plan-features-and-trial-information">查閱免費限制</a> · <a href="https://www.tripo3d.ai/blog/tripo-studio-mcp">MCP 串接</a></small></article>
+<article><h3>Tripo Studio</h3><p>本次 Studio MCP 測試帳戶的起始免費額度為 200 點，開發者 API 另外計費。免費輸出預設公開。方案說明標示非商用，<a href="https://www.tripo3d.ai/terms">條款第 5.2.1 節</a>另列公開授權，並排除原始輸入。商用前請核對適用條款，避免上傳學生照片。</p><small><a href="https://www.tripo3d.ai/help/billing/free-plan-features-and-trial-information">查閱免費限制</a> · <a href="https://www.tripo3d.ai/blog/tripo-studio-mcp">MCP 串接</a></small></article>
 </div>
 <h2>01　製作兩份可比較的樣本</h2>
 <ol><li><b>選圖，5 分鐘。</b> 用可公開的原創角色。從多視圖定裝稿只取正面全身，兩邊上傳相同 PNG。保留側面設定圖供驗收，不要放進生成輸入。</li>
@@ -132,4 +135,4 @@ small{display:block;line-height:1.5;color:#58556c}textarea{width:100%}code{overf
 <button id="save">下載比較紀錄</button></div>
 <h2>03　哪一個值得帶進遊戲？</h2>
 <p>若臉部輪廓得 0 分，先修模型再做貼圖。若手臂與軀幹黏連，先拆開網格再綁骨。最後把可匯出的模型帶入同一個 UE5 場景，以同一套跑步、轉身和開火動作檢查肩膀與膝蓋。單次結果只代表這張輸入圖與這組設定。</p>
-</main><script src="models.js?v=hero2"></script></body></html>
+</main><script src="models.js?v=review26"></script></body></html>
