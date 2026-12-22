@@ -1,12 +1,14 @@
-# 第三方套件
+# 公開版元件
 
-| 檔案 | 套件 | 版本 | 授權 | 用途 |
-| --- | --- | --- | --- | --- |
-| docx.iife.js | [docx](https://github.com/dolanmiu/docx) | 9.x | MIT · docx-LICENSE.txt | 在瀏覽器產生 .docx 學習單 |
-| qrcode.min.js | [qrcode](https://github.com/soldair/node-qrcode) | 1.x | MIT · qrcode-LICENSE.txt | 產生學習單連結的 QR Code |
-| model-viewer.min.js | [@google/model-viewer](https://github.com/google/model-viewer) | 4.1.0 | Apache-2.0 · model-viewer-LICENSE.txt | 檢視 GLB |
-| meshopt_decoder.js | [meshoptimizer](https://github.com/zeux/meshoptimizer) | 0.23.0 | MIT · meshopt-LICENSE.md | 解碼模型 |
+發佈檔的版本與來源可查閱 [package-lock.json](package-lock.json) 及 [NOTICE.txt](NOTICE.txt)。套件安裝及檢查須在隔離建置資料夾執行，勿把 node_modules 加入網站。
 
-前兩個檔案只在使用者按下對應按鈕時才載入。教學影片的中文配音以 [MeloTTS](https://github.com/myshell-ai/MeloTTS)（MIT，透過 sherpa-onnx 離線執行）產生。
+|程式|版本|用途|
+|---|---|---|
+|docx|9.19.0|官方 index.iife.js，本機產生 Word|
+|qrcode|1.5.4|使用 esbuild 將 lib/browser.js 封裝成 QRCode，含授權註解|
+|three|0.180.0|官方核心與三個範例模組，僅修正匯入位置與空白|
+|meshoptimizer|0.23.0|GLB 解碼|
+|aframe|1.8.0|官方網頁發行檔，校園尋寶|
+|phaser|3.90.0|官方網頁發行檔，夜市接金幣|
 
-Three.js r180（MIT，見 three/LICENSE）使用官方核心模組和 GLTFLoader、RoundedBoxGeometry、BufferGeometryUtils。範例模組匯入路徑改為本機相對路徑。
+教學影片只保留專案錄製畫面與字幕。網站不再載入外部字型。

@@ -1,13 +1,13 @@
 <!DOCTYPE html>
 <html lang="zh-Hant">
-<head>
-<meta charset="utf-8">
+<head><meta charset="utf-8"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'; frame-src 'self'; connect-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; font-src 'self' data:; worker-src 'self' blob:; script-src 'self' 'wasm-unsafe-eval'">
+
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>用 AI 開發教育遊戲｜十階段規劃與小學生理財遊戲範例｜課程教材</title>
 <meta name="description" content="課程教材：AI 教育遊戲開發十個規劃階段的重點與 AI 輔助方式，並以小學生理財遊戲「夜市小老闆」示範從規劃到上線的完整過程。國立清華大學數理教育研究所 吳智鴻教授開發。">
 <meta name="author" content="吳智鴻（國立清華大學數理教育研究所）">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@800&family=Noto+Sans+TC:wght@400;700;900&display=swap" rel="stylesheet">
+
+
 <style>
 /* VOICE classroom slide deck, bright and friendly, one idea per slide
    IDEA a 16:9 presentation: every slide pairs a drawn picture with a few lines of text
@@ -215,7 +215,7 @@ video{width:100%;border-radius:14px;border:2px solid #1d1b2e;background:#000}
  <div class="auth">國立清華大學數理教育研究所 吳智鴻教授開發<i>v4.5</i></div>
 <div class="t n" style="--c:var(--pink)"><span class="kicker" style="--k:var(--pink)">階段 7 / 10</span><h2 style="font-size:42px">遊戲後問卷</h2>
 <span class="lbl">重點</span><ul><li>先選構面：認知、情意、技能、介面 UI、遊戲體驗、科技接受</li><li>再選理論（ARCS、認知負荷、TAM…），最後選量表</li><li>寫出理由：對應哪個研究問題</li></ul>
-<span class="lbl" style="--c:var(--ink)">AI 怎麼幫你</span><ul><li>把選定量表做成遊戲後問卷頁</li><li>規劃信度與前後比較的分析</li></ul>
+<span class="lbl" style="--c:var(--ink)">AI 怎麼幫你</span><ul><li>將自編練習做成問卷頁，研究用量表另查授權</li><li>規劃信度與前後比較的分析</li></ul>
 <div class="out"><b>產出：</b>構面、理論、量表與選擇理由</div></div><figure class="shot"><img src="course/img/site-s5.jpg" alt="網站第 7 關畫面（理財範例）" loading="lazy"><figcaption>網站第 7 關畫面（理財範例）</figcaption></figure>
  <div class="foot"><span>Copyright (c) 2026~ National Tsing Hua University, Professor Chih-Hung Wu</span><span>13 / 41</span></div>
 </section>
@@ -392,7 +392,7 @@ video{width:100%;border-radius:14px;border:2px solid #1d1b2e;background:#000}
 <section class="slide " data-title="成效">
  <div class="auth">國立清華大學數理教育研究所 吳智鴻教授開發<i>v4.5</i></div>
 <div class="t n"><span class="kicker" style="--k:var(--coral)">範例｜階段 10 成效</span><h2>結算畫面＝<br>成效資料</h2>
-<ul><li>前測 → 後測分數、三天收入、星等</li><li>錯題回顧附解析</li><li>遊戲後 ARCS 小問卷（1–5 分）</li><li>學生截圖繳交；老師整理成班級前後測比較</li></ul></div><div class="duo"><figure><img src="course/img/game-survey.jpg" alt="遊戲後問卷" loading="lazy"><figcaption>遊戲後問卷</figcaption></figure><figure><img src="course/img/game-end.jpg" alt="收攤結算" loading="lazy"><figcaption>收攤結算</figcaption></figure></div>
+<ul><li>前測 → 後測分數、三天收入、星等</li><li>錯題回顧附解析</li><li>課堂自編動機題（1–5 分）</li><li>學生截圖繳交；老師整理成班級前後測比較</li></ul></div><div class="duo"><figure><img src="course/img/game-survey.jpg" alt="遊戲後問卷" loading="lazy"><figcaption>遊戲後問卷</figcaption></figure><figure><img src="course/img/game-end.jpg" alt="收攤結算" loading="lazy"><figcaption>收攤結算</figcaption></figure></div>
  <div class="foot"><span>Copyright (c) 2026~ National Tsing Hua University, Professor Chih-Hung Wu</span><span>32 / 41</span></div>
 </section>
 <section class="slide " data-title="上線">
@@ -422,15 +422,15 @@ video{width:100%;border-radius:14px;border:2px solid #1d1b2e;background:#000}
 </section>
 <section class="slide " data-title="收件分析">
  <div class="auth">國立清華大學數理教育研究所 吳智鴻教授開發<i>v4.5</i></div>
-<div class="t n"><span class="kicker" style="--k:var(--pur)">收件與分析</span><h2>繳交到試算表<br>一鍵算成效</h2>
-<ul><li>教師依校方政策部署新版收件程式，先用虛構資料測試</li><li>只填代號，核對網址後繳交。同一草稿重送更新原列，換裝置會新增一列</li><li><b>成效分析小工具</b>：本機讀取去識別化 CSV，自動算前後測、學習增益 g、效果量 d、t 檢定與各目標答對率</li></ul></div>
-<div class="duo"><figure><img src="course/img/site-ws-gas.jpg" alt="收件到 Google 試算表" loading="lazy"><figcaption>舊版示意。部署請依新版收件說明。</figcaption></figure><figure><img src="course/img/site-an.jpg" alt="成效分析小工具" loading="lazy"><figcaption>成效分析小工具</figcaption></figure></div>
+<div class="t n"><span class="kicker" style="--k:var(--pur)">收件與分析</span><h2>本機完成學習單<br>再分析成效</h2>
+<ul><li>使用課堂代號。公開版不連線收件，教師另指定繳交平台</li><li>下載 Word 或 PDF 後繳交，共用電腦請清除草稿</li><li><b>成效分析小工具</b>：本機讀取去識別化 CSV，自動算前後測、學習增益 g、效果量 d、t 檢定與各目標答對率</li></ul></div>
+<div class="duo"><figure><img src="course/img/site-ws-gen.jpg" alt="製作課堂學習單" loading="lazy"><figcaption>學習單設定（舊版示意）</figcaption></figure><figure><img src="course/img/site-an.jpg" alt="成效分析小工具" loading="lazy"><figcaption>成效分析小工具</figcaption></figure></div>
  <div class="foot"><span>Copyright (c) 2026~ National Tsing Hua University, Professor Chih-Hung Wu</span><span>37 / 41</span></div>
 </section>
 <section class="slide wide" data-title="教學影片">
  <div class="auth">國立清華大學數理教育研究所 吳智鴻教授開發<i>v4.5</i></div>
-<div class="t wide" style="width:1136px"><span class="kicker" style="--k:var(--pur)">教學影片</span><h2 style="margin-bottom:10px">影片：十階段規劃與理財遊戲範例</h2>
-<video controls preload="metadata" src="course/video/tutorial.mp4" poster="course/img/video-poster.jpg" style="height:490px"></video></div>
+<div class="t wide" style="width:1136px"><span class="kicker" style="--k:var(--pur)">教學影片</span><h2 style="margin-bottom:10px">十階段規劃與理財遊戲範例（舊版無聲字幕）</h2>
+<video controls preload="metadata" src="course/video/tutorial.mp4?v=silent27" poster="course/img/video-poster.jpg" style="height:490px"></video></div>
  <div class="foot"><span>Copyright (c) 2026~ National Tsing Hua University, Professor Chih-Hung Wu</span><span>38 / 41</span></div>
 </section>
 <section class="slide wide" data-title="課程流程">
@@ -476,38 +476,6 @@ video{width:100%;border-radius:14px;border:2px solid #1d1b2e;background:#000}
  <a href="./">回網站</a>
 </div>
 <div class="toast" id="toast" role="status"></div>
-<script>
-{
-const deck=document.getElementById('deck');const S=[...deck.querySelectorAll('.slide')];const N=S.length;let i=0;
-const isOv=()=>document.body.classList.contains('ov');
-const fit=()=>{if(isOv())return;const k=Math.min(innerWidth/1280,(innerHeight-56)/720)*0.98;S.forEach(s=>{s.style.transform=`scale(${k})`;});};
-const go=n=>{i=Math.max(0,Math.min(N-1,n));S.forEach((s,j)=>s.classList.toggle('cur',j===i));document.getElementById('count').textContent=`${i+1} / ${N}`;document.getElementById('prog').style.width=((i+1)/N*100)+'%';if(location.hash!=='#'+(i+1))history.replaceState(null,'','#'+(i+1));};
-const fromHash=()=>{const n=parseInt(location.hash.slice(1),10);go(isNaN(n)?0:n-1);};
-let tt;const toast=m=>{const t=document.getElementById('toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),1500);};
-const ov=on=>{document.body.classList.toggle('ov',on);
- if(on){S.forEach((s,j)=>{const w=document.createElement('div');w.className='wrapov'+(j===i?' cur':'');s.before(w);w.append(s);s.style.transform='';});document.getElementById('ovBtn').textContent='返回簡報';}
- else{S.forEach(s=>{const w=s.parentElement;if(w.classList.contains('wrapov')){w.before(s);w.remove();}});document.getElementById('ovBtn').textContent='總覽';fit();go(i);}};
-document.getElementById('prev').onclick=()=>go(i-1);
-document.getElementById('next').onclick=()=>go(i+1);
-document.getElementById('ovBtn').onclick=()=>ov(!isOv());
-document.getElementById('fsBtn').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen();}catch(e){toast('此瀏覽器不支援全螢幕');}};
-document.getElementById('prBtn').onclick=()=>{if(isOv())ov(false);try{window.print();}catch(e){toast('請用瀏覽器選單的「列印」');}};
-deck.addEventListener('click',async e=>{const c=e.target.closest('.copy');
- if(c){e.stopPropagation();const p=c.parentElement.cloneNode(true);p.querySelector('.copy').remove();const txt=p.textContent.trim();try{await navigator.clipboard.writeText(txt);toast('已複製');}catch(_){const a=document.createElement('textarea');a.value=txt;document.body.append(a);a.select();let ok=false;try{ok=document.execCommand('copy')}catch(__){}a.remove();toast(ok?'已複製':'請手動選取文字');}return;}
- if(isOv()){const s=e.target.closest('.slide');if(s){i=S.indexOf(s);ov(false);}}});
-addEventListener('keydown',e=>{if(e.target.closest('input,textarea'))return;const k=e.key;
- if(['ArrowRight','PageDown',' ','Enter'].includes(k)&&!e.target.closest('button')){e.preventDefault();go(i+1);}
- else if(['ArrowLeft','PageUp'].includes(k)){e.preventDefault();go(i-1);}
- else if(k==='ArrowRight'){go(i+1);}
- else if(k==='Home')go(0);else if(k==='End')go(N-1);
- else if(k==='o'||k==='O')ov(!isOv());
- else if(k==='f'||k==='F')document.getElementById('fsBtn').click();
- else if(k==='Escape'&&isOv())ov(false);});
-let sx=null;deck.addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{passive:true});deck.addEventListener('touchend',e=>{if(sx===null||isOv())return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>50)go(i+(dx<0?1:-1));sx=null;});
-addEventListener('resize',fit);addEventListener('hashchange',fromHash);
-addEventListener('beforeprint',()=>{S.forEach(s=>s.style.transform='none');});addEventListener('afterprint',fit);
-fit();fromHash();
-}
-</script>
+<script src="course-page.js?v=public27"></script>
 </body>
 </html>

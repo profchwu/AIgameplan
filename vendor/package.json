@@ -1,0 +1,1 @@
+{"name":"aigameplan-audit","version":"1.0.0","private":true,"dependencies":{"aframe":"1.8.0","docx":"9.19.0","meshoptimizer":"0.23.0","phaser":"3.90.0","qrcode":"1.5.4","three":"0.180.0"},"devDependencies":{"esbuild":"0.28.2"}}

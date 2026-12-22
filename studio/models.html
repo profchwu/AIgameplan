@@ -1,8 +1,8 @@
 <!doctype html>
-<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'; frame-src 'self'; connect-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; font-src 'self' data:; worker-src 'self' blob:; script-src 'self' 'wasm-unsafe-eval'"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>3D 建模比較 · Three.js、Blender、Tripo 與 Meshy｜AI 遊戲製作教學</title>
 <link rel="stylesheet" href="studio.css?v=tabs">
-<script>if(window.self!==window.top && new URLSearchParams(location.search).has('embed'))document.documentElement.classList.add('embedded')</script>
+<script src="models-page.js?v=public27"></script>
 <style>
 .embedded header{display:none}.embedded main{padding-top:2px}.embedded #hero3d{height:clamp(380px,54vw,570px)}
 .embedded body{display:flow-root}
@@ -75,11 +75,11 @@ small{display:block;line-height:1.5;color:#58556c}textarea{width:100%}code{overf
 <article id="three"><div><h3>Three.js</h3><small>讀取中</small></div><div class="viewport" tabindex="0" aria-label="Three.js 模型，拖曳或按方向鍵旋轉">載入中…</div><footer>程式建模 · 可旋轉</footer></article>
 <article id="blender"><div><h3>Blender</h3><small>讀取中</small></div><div class="viewport" tabindex="0" aria-label="Blender 模型，拖曳或按方向鍵旋轉">載入中…</div><footer>北校門主角 · 可旋轉</footer></article>
 <article id="tripo"><div><h3>Tripo HD 2.5</h3><small>讀取中</small></div><div class="viewport" tabindex="0" aria-label="Tripo HD 2.5 模型，拖曳或按方向鍵旋轉">載入中…</div><footer>AI 貼圖 · PBR 光照</footer></article>
-<article id="meshy"><div><h3>Meshy 7.5</h3><small>固定預覽 · 面數未知</small></div><a class="preview" href="media/hero-meshy75-color.png"><img src="media/hero-meshy75-color.png" alt="Meshy 7.5 彩色預覽，點開原圖"></a><footer>Meshy · 2K 貼圖</footer></article>
+<article id="meshy"><div><h3>Meshy 7.5</h3><small><a href="#meshy-color">看上色前後對照 ↓</a></small></div><a class="preview" href="media/hero-meshy75-color.png"><img src="media/hero-meshy75-color.png" alt="Meshy 7.5 彩色預覽，點開原圖"></a><footer>Meshy · 2K 貼圖</footer></article>
 </div>
 <p>拖曳任一 3D 模型，三個視角會一起轉動。用滾輪或雙指縮放，按「全身」重設。Meshy 這次未取得 GLB，兩張官方預覽只可切換，無法跟著旋轉或調光。</p>
 </section>
-<script src="../vendor/meshopt_decoder.js"></script><script type="module" src="viewer.js?v=review26"></script>
+<script src="../vendor/meshopt_decoder.js"></script><script type="module" src="viewer.js?v=public27"></script>
 <h2>怎麼看出工具的差別？</h2>
 <p>這四件作品共用角色設定，製作方式與姿勢各異。Three.js 負責顯示前三欄，只有第一欄的造型也用 Three.js 寫成。三角面數反映網格密度，不能直接當成精緻度分數。</p>
 <div style="overflow:auto"><table style="width:100%;min-width:560px;text-align:left;border-spacing:12px;background:#fff;border-radius:14px;line-height:1.55">
@@ -96,7 +96,14 @@ small{display:block;line-height:1.5;color:#58556c}textarea{width:100%}code{overf
 <article><h3>Tripo ／ 單張圖重建</h3><p>選「看臉」，依序切換灰模、AI 彩色貼圖與 PBR 光照。拖動光源，觀察鼻樑與衣褶上的明暗。這份 GLB 只有底色貼圖，PBR 使用固定粗糙度 0.5、金屬度 0，沒有另附法線或粗糙度貼圖。下方另列 HD 3.5 的原廠預覽。</p></article>
 <article><h3>Meshy ／ 單張圖重建</h3><p>沿用 Meshy 7.5 幾何，使用原定裝圖與 Meshy 7 貼圖模型，選擇 2K、開啟 PBR，消耗 10 個免費點數。畫面是 512 × 512 預覽，請觀察肩帶與外套的分界，無法由此檢驗材質通道、背部或網格。請將無法判斷的項目留白，避免用預覽解析度推論模型品質。</p></article></div>
 <p>三個立體模型按身高對齊並同步視角。彩色模式的燈光設定有差異，請勾選統一灰模比較輪廓。各自的製作時間、姿勢和參考資料不同。三角面數只能描述幾何量，不能單獨代表精緻度。</p>
-<h2>回到定裝圖，比較兩款 AI 原廠預覽</h2>
+<section id="meshy-color" style="scroll-margin-top:90px">
+<h2>Meshy 7.5 上色前後</h2>
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:940px;margin:auto">
+<figure style="margin:0"><a href="media/hero-meshy75.png"><img width="512" height="512" style="width:100%;height:auto;background:#303644;border-radius:14px" src="media/hero-meshy75.png" alt="Meshy 同一主角原始灰模"></a><figcaption><b>原始灰模</b></figcaption></figure>
+<figure style="margin:0"><a href="media/hero-meshy75-color.png"><img width="512" height="512" style="width:100%;height:auto;background:#303644;border-radius:14px" src="media/hero-meshy75-color.png" alt="Meshy 主角彩色貼圖，藍綠外套與棕黃色背包"></a><figcaption><b>彩色貼圖</b></figcaption></figure>
+</div>
+<p>兩張皆為 Meshy 官方固定視角預覽。留意上色後的眉眼、背帶和外套接縫。按圖片可看原圖。</p></section>
+<h2>灰模觀察練習 · 定裝圖與兩款未上色預覽</h2>
 <div id="case">
 <div id="focus" role="group" aria-label="比較部位"></div>
 <div class="pair">
@@ -111,7 +118,7 @@ small{display:block;line-height:1.5;color:#58556c}textarea{width:100%}code{overf
 </div>
 <p><b>3D 檔案檢查</b>　這次 Meshy 7.5 僅傳回原廠檢視器可讀的預覽，Tripo HD 3.5 則在 GLB 匯出時回報帳戶未開通。請勿將放大圖片解讀為旋轉模型。<a href="https://help.meshy.ai/en/articles/11854507-how-to-share-model-url">Meshy 分享步驟</a> · <a href="https://github.com/Tripo-Developer/Tripo-Studio-MCP/blob/main/skills/tripo-studio-mcp/references/credit-rules.md">Tripo 匯出條件</a></p>
 <details><summary>實測條件、點數與圖像來源</summary>
-<p>將原創定裝稿裁出一人，兩個 MCP 上傳同一個 PNG。追加的 Tripo HD 2.5 使用相同輸入，餘額 170 → 155，已成功匯出。再以同一張 PNG 為 2.5 做標準貼圖並移除烘焙光照，免費餘額 155 → 145。原始灰模與彩色版均為 239,782 個三角面。下方雙圖評分仍使用未上色的原廠預覽。Meshy 7.5 使用預設幾何設定，免費餘額 120 → 100。Tripo HD 3.5 使用標準幾何，免費餘額 200 → 170。不同平台的點數單價和方案不同，不能直接比較價格。</p>
+<p>將原創定裝稿裁出一人，兩個 MCP 上傳同一個 PNG。追加的 Tripo HD 2.5 使用相同輸入，餘額 170 → 155，已成功匯出。再以同一張 PNG 為 2.5 做標準貼圖並移除烘焙光照，免費餘額 155 → 145。原始灰模與彩色版均為 239,782 個三角面。下方灰模觀察練習使用未上色的原廠預覽。Meshy 7.5 使用預設幾何設定，免費餘額 120 → 100。Tripo HD 3.5 使用標準幾何，免費餘額 200 → 170。不同平台的點數單價和方案不同，不能直接比較價格。</p>
 <p>上方灰模、彩色預覽與下方灰模對照圖均使用 <a href="https://www.meshy.ai/">Meshy</a> 生成的主角預覽（原創定裝稿，未修改原圖），依 <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> 署名 Meshy。右圖由 Tripo Studio HD 3.5 生成，供本頁教學比較。兩張預覽均保留原檔，頁面僅切換檢視範圍。左圖為實際上傳的全身裁切，另兩張為生成後的模型預覽。</p></details>
 <div class="labgrid">
 <article><h3>Meshy</h3><p>先查帳戶的生成點數與可下載模型。免費方案對模型版本、貼圖和下載另有限制。只有預覽時，不能推斷網格適合綁骨。</p><small>免費作品依 CC BY 4.0 署名。<a href="https://help.meshy.ai/en/articles/15696428-what-is-included-on-the-free-plan">查閱方案與授權</a> · <a href="https://www.meshy.ai/mcp">MCP 串接</a></small></article>
@@ -135,4 +142,4 @@ small{display:block;line-height:1.5;color:#58556c}textarea{width:100%}code{overf
 <button id="save">下載比較紀錄</button></div>
 <h2>03　哪一個值得帶進遊戲？</h2>
 <p>若臉部輪廓得 0 分，先修模型再做貼圖。若手臂與軀幹黏連，先拆開網格再綁骨。最後把可匯出的模型帶入同一個 UE5 場景，以同一套跑步、轉身和開火動作檢查肩膀與膝蓋。單次結果只代表這張輸入圖與這組設定。</p>
-</main><script src="models.js?v=review26"></script></body></html>
+</main><script src="models.js?v=public27"></script></body></html>
